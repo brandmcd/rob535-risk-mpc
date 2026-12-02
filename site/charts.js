@@ -226,9 +226,11 @@ export function harder(key) {
     ylab: "fraction reaching the goal", xmax: xm, ymax: 1.0, xfmt: (v) => (100 * v).toFixed(0) + "%", legendRows: 2 });
   const n = rows[0].n;
   document.getElementById("cap-h1").innerHTML = `<b>Fig. 6.</b> ${T.title}, ${n} goals per setting, 95% Wilson intervals. The risk MPC stays under the dotted line; the baselines collide even at τ = 0.05.`;
-  document.getElementById("cap-h2").innerHTML = key === "lidar"
-    ? "<b>Fig. 7.</b> At 1.6% collisions the risk MPC reaches 66% of the goals; the baselines reach 38% and 33%. Above about 7% the curves meet."
-    : `<b>Fig. 7.</b> ${T.title}: where the curves overlap the baselines finish slightly more often, but only the risk MPC gets under 2% collisions.`;
+  document.getElementById("cap-h2").innerHTML = {
+    lidar: "<b>Fig. 7.</b> At 1.6% collisions the risk MPC reaches 66% of the goals; the baselines reach 38% and 33%. Above about 7% the curves meet.",
+    fbocc: `<b>Fig. 7.</b> ${T.title}: where the curves overlap the baselines finish slightly more often, but only the risk MPC gets under 2% collisions.`,
+    fbocc_val: "<b>Fig. 7.</b> On scenes FB-OCC never trained on, the risk MPC reaches more goals at every collision rate: 66% against 46&ndash;47% at about 6.5%, and 83% against 67% at about 14%.",
+  }[key];
   if (harder.seen) { a(); b(); } else onVisible(document.getElementById("chart-h1"), () => { harder.seen = true; a(); b(); });
 }
 
