@@ -61,6 +61,7 @@ plt.rcParams.update({
 COL_W, TEXT_W = 3.5, 7.16                    # IEEE column and page width, inches
 # Okabe-Ito colors, the same three as experiments/method_figs.py and example_figs.py
 RISK, SPARROWS, ARMTD = "#0072B2", "#D55E00", "#009E73"
+INDEP = "#CC79A7"                            # Okabe-Ito reddish purple: independent-cell chance-constrained MPC
 LW, MS, ELW = 1.0, 3.6, 0.5
 FS = 8                                       # direct labels, points
 TAU = "0.3"                                  # tau labels shared by the two baselines
@@ -328,13 +329,22 @@ def nusc_closed_loop():
 
 # ---------------------------------------------------------------- nuScenes, harder goals
 
+# Extra runs on the same sampled goals: baselines at thresholds below 0.05 (results/lowtau) and the
+# independent-cell chance-constrained baseline (results/indep, variant "indep").
+EXTRA = {"results/goals_sampled/lidar": ["results/lowtau/mini_lidar.csv", "results/indep/mini_lidar.csv"],
+         "results/goals_sampled/fbocc": ["results/lowtau/mini_fbocc.csv", "results/indep/mini_fbocc.csv"],
+         "results/fbocc_val_goals_sampled": ["results/lowtau/val_a.csv", "results/lowtau/val_b.csv", "results/indep/val.csv"]}
+
+
 def merged(base):
-    """nusc.csv in base, else the per-setting parts written by the Great Lakes array."""
+    """nusc.csv in base, else the per-setting parts written by the Great Lakes array, plus the extra runs."""
     import glob
     if os.path.exists(f"{base}/nusc.csv"):
-        return read(f"{base}/nusc.csv")
-    parts = sorted(glob.glob(f"{base}/parts/nusc_*.csv"))
-    return read(*parts) if parts else None
+        paths = [f"{base}/nusc.csv"]
+    else:
+        paths = sorted(glob.glob(f"{base}/parts/nusc_*.csv"))
+    paths += [q for q in EXTRA.get(base, []) if os.path.exists(q)]
+    return read(*paths) if paths else None
 
 
 def nusc_harder():
@@ -353,8 +363,9 @@ def nusc_harder():
         if df is None:
             continue
         t = nusc_table(df)
+        t.loc[(t["mode"] == "risk") & (t.variant == "indep"), "mode"] = "indep"
         t = t[(t["mode"] != "risk") | (t.variant == "path")]
-        if t[t["mode"] == "risk"].param.nunique() < 7 or t[t["mode"] != "risk"].param.nunique() < 8:
+        if t[t["mode"] == "risk"].param.nunique() < 7 or t[t["mode"].isin(["sparrows", "armtd"])].param.nunique() < 8:
             print(f"nusc_harder_paper: skipping {title}, incomplete")
             continue
         data.append((title, t))
@@ -363,15 +374,24 @@ def nusc_harder():
     fig, ax = plt.subplots(2, m, figsize=(TEXT_W, 3.45), squeeze=False)
     fig.subplots_adjust(left=0.075, right=0.985, bottom=0.11, top=0.94, wspace=0.28, hspace=0.5)
     ymax = max(float(t.hi.max()) for _, t in data)
+    series = dict(PLANNERS, indep=(INDEP, "v", "white", ":", "independent cells (chance-constrained)"))
     for k, (title, t) in enumerate(data):
         a, b = ax[0, k], ax[1, k]
         a.plot([0, 0.5], [0, 0.5], "k:", lw=0.7)
-        for mode, (c, mk, mfc, ls, name) in PLANNERS.items():
+        for mode, (c, mk, mfc, ls, name) in series.items():
+            if mode not in set(t["mode"]):
+                continue
             s = t[t["mode"] == mode].sort_values("param")
             a.errorbar(s.param, s.rate, yerr=[s.rate - s.lo, s.hi - s.rate], fmt=mk, ls=ls, color=c, mfc=mfc,
                        mew=0.7, ms=MS, lw=LW, elinewidth=ELW, ecolor=light(c), zorder=3 if mode == "risk" else 2)
             b.plot(s.rate, s.reach, mk, ls=ls, color=c, mfc=mfc, mew=0.7, ms=MS, lw=LW, zorder=3 if mode == "risk" else 2)
-        a.set(xlim=(0, 0.72), ylim=(0, min(0.5, ymax * 1.1)), xticks=[0, 0.2, 0.4, 0.6])
+        a.set(xlim=(0, 0.92), ylim=(0, min(0.5, ymax * 1.1)), xticks=[0, 0.2, 0.4, 0.6, 0.8])
+        if "val" in title and os.path.exists("results/ref_val_sampled/oracle.csv"):
+            o = nusc_table(read("results/ref_val_sampled/oracle.csv"))
+            o = o[o["mode"] == "sparrows"].iloc[0]
+            b.plot([o.rate], [o.reach], "*", color="0.35", ms=MS + 3, mew=0, clip_on=False, zorder=4)
+            b.annotate("SPARROWS-style, true map", (o.rate, o.reach), textcoords="offset points", xytext=(6, 2),
+                       ha="left", va="bottom", fontsize=FS - 1, color="0.35")
         a.set_title(title, fontsize=FS + 1)
         b.set(xlim=(0, None), ylim=(0, 1.02))
         panel_letter(a, "(" + "abcdef"[k] + ")")
@@ -383,8 +403,8 @@ def nusc_harder():
     note(ax[0, 0], r"$y=\delta$", (0.17, min(0.5, ymax * 1.1) * 0.93), ha="left", va="top")
     handles = [Line2D([], [], marker=mk, ls=ls, color=c, mfc=mfc, mew=0.7, ms=MS, lw=LW,
                       label=name + (" (temperature + path scale)" if mode == "risk" else ""))
-               for mode, (c, mk, mfc, ls, name) in PLANNERS.items()]
-    fig.legend(handles=handles, loc="upper center", ncol=3, frameon=False, fontsize=FS, bbox_to_anchor=(0.5, 1.005))
+               for mode, (c, mk, mfc, ls, name) in series.items()]
+    fig.legend(handles=handles, loc="upper center", ncol=4, frameon=False, fontsize=FS, bbox_to_anchor=(0.5, 1.005))
     fig.subplots_adjust(top=0.865)
     save(fig, "nusc_harder_paper")
 
