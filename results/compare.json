@@ -1,0 +1,860 @@
+{
+ "matched_risk": {
+  "maps": 1000,
+  "reach": {
+   "risk": [
+    {
+     "risk": 0.005,
+     "reach": 0.6791826709906741,
+     "lo": 0.5687165536111445,
+     "hi": 0.7626798997752796
+    },
+    {
+     "risk": 0.01,
+     "reach": 0.8294113001817282,
+     "lo": 0.798847536191542,
+     "hi": 0.8639709977734904
+    },
+    {
+     "risk": 0.02,
+     "reach": 0.9200851502913294,
+     "lo": 0.9000238681301619,
+     "hi": 0.9447003450608362
+    },
+    {
+     "risk": 0.03,
+     "reach": 0.9715726600813156,
+     "lo": 0.9541819373125507,
+     "hi": 0.985437634033213
+    },
+    {
+     "risk": 0.05,
+     "reach": NaN,
+     "lo": NaN,
+     "hi": NaN
+    }
+   ],
+   "sparrows": [
+    {
+     "risk": 0.005,
+     "reach": NaN,
+     "lo": 0.9347304065070308,
+     "hi": 0.9617839610406198
+    },
+    {
+     "risk": 0.01,
+     "reach": 0.9502993794667495,
+     "lo": 0.9350649909275479,
+     "hi": 0.9628253237942245
+    },
+    {
+     "risk": 0.02,
+     "reach": 0.959413790535285,
+     "lo": 0.9476011228582221,
+     "hi": 0.970577370895348
+    },
+    {
+     "risk": 0.03,
+     "reach": 0.9624986257059315,
+     "lo": 0.9512573606003357,
+     "hi": 0.9727743449100803
+    },
+    {
+     "risk": 0.05,
+     "reach": 0.9680042423122985,
+     "lo": 0.9571236496137521,
+     "hi": 0.9776970463392104
+    }
+   ],
+   "armtd": [
+    {
+     "risk": 0.005,
+     "reach": NaN,
+     "lo": NaN,
+     "hi": NaN
+    },
+    {
+     "risk": 0.01,
+     "reach": NaN,
+     "lo": 0.9353055045569487,
+     "hi": 0.9615725750316875
+    },
+    {
+     "risk": 0.02,
+     "reach": 0.9543179138822184,
+     "lo": 0.9396516220925817,
+     "hi": 0.9676275977024418
+    },
+    {
+     "risk": 0.03,
+     "reach": 0.9590866467110167,
+     "lo": 0.9462852659061944,
+     "hi": 0.9706813910380218
+    },
+    {
+     "risk": 0.05,
+     "reach": 0.9663263947721249,
+     "lo": 0.9552284947690645,
+     "hi": 0.9769129869410622
+    }
+   ]
+  },
+  "risk_minus_baseline": {
+   "sparrows": [
+    {
+     "risk": 0.005,
+     "diff": NaN,
+     "lo": -0.3808669052757657,
+     "hi": -0.18187216564317565
+    },
+    {
+     "risk": 0.01,
+     "diff": -0.12088807928502132,
+     "lo": -0.15097060962283965,
+     "hi": -0.08918612781687105
+    },
+    {
+     "risk": 0.02,
+     "diff": -0.03932864024395555,
+     "lo": -0.05964081385942495,
+     "hi": -0.015990112016896388
+    },
+    {
+     "risk": 0.03,
+     "diff": 0.009074034375384121,
+     "lo": -0.00893375889928566,
+     "hi": 0.021857602752860562
+    },
+    {
+     "risk": 0.05,
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN
+    }
+   ],
+   "armtd": [
+    {
+     "risk": 0.005,
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN
+    },
+    {
+     "risk": 0.01,
+     "diff": NaN,
+     "lo": -0.14391208396330998,
+     "hi": -0.08138807259077095
+    },
+    {
+     "risk": 0.02,
+     "diff": -0.034232763590889004,
+     "lo": -0.055599760581589046,
+     "hi": -0.010604278399479227
+    },
+    {
+     "risk": 0.03,
+     "diff": 0.012486013370298865,
+     "lo": -0.004523300040252881,
+     "hi": 0.0266129465310999
+    },
+    {
+     "risk": 0.05,
+     "diff": NaN,
+     "lo": NaN,
+     "hi": NaN
+    }
+   ]
+  }
+ },
+ "miscalibration": [
+  {
+   "mode": "armtd",
+   "param": 0.1,
+   "map_T": 0.5,
+   "corrected": false,
+   "n": 1000,
+   "true_risk": 0.1071,
+   "reach": 0.983
+  },
+  {
+   "mode": "armtd",
+   "param": 0.1,
+   "map_T": 0.5,
+   "corrected": true,
+   "n": 1000,
+   "true_risk": 0.0266,
+   "reach": 0.958
+  },
+  {
+   "mode": "armtd",
+   "param": 0.1,
+   "map_T": 1.0,
+   "corrected": false,
+   "n": 1000,
+   "true_risk": 0.0213,
+   "reach": 0.956
+  },
+  {
+   "mode": "armtd",
+   "param": 0.1,
+   "map_T": 2.0,
+   "corrected": true,
+   "n": 1000,
+   "true_risk": 0.0266,
+   "reach": 0.958
+  },
+  {
+   "mode": "armtd",
+   "param": 0.1,
+   "map_T": 2.0,
+   "corrected": false,
+   "n": 1000,
+   "true_risk": 0.013,
+   "reach": 0.93
+  },
+  {
+   "mode": "armtd",
+   "param": 0.3,
+   "map_T": 0.5,
+   "corrected": false,
+   "n": 1000,
+   "true_risk": 0.2366,
+   "reach": 0.998
+  },
+  {
+   "mode": "armtd",
+   "param": 0.3,
+   "map_T": 0.5,
+   "corrected": true,
+   "n": 1000,
+   "true_risk": 0.1565,
+   "reach": 0.987
+  },
+  {
+   "mode": "armtd",
+   "param": 0.3,
+   "map_T": 1.0,
+   "corrected": false,
+   "n": 1000,
+   "true_risk": 0.1486,
+   "reach": 0.985
+  },
+  {
+   "mode": "armtd",
+   "param": 0.3,
+   "map_T": 2.0,
+   "corrected": true,
+   "n": 1000,
+   "true_risk": 0.1565,
+   "reach": 0.987
+  },
+  {
+   "mode": "armtd",
+   "param": 0.3,
+   "map_T": 2.0,
+   "corrected": false,
+   "n": 1000,
+   "true_risk": 0.0483,
+   "reach": 0.967
+  },
+  {
+   "mode": "risk",
+   "param": 0.05,
+   "map_T": 0.5,
+   "corrected": false,
+   "n": 1000,
+   "true_risk": 0.0467,
+   "reach": 0.894
+  },
+  {
+   "mode": "risk",
+   "param": 0.05,
+   "map_T": 0.5,
+   "corrected": true,
+   "n": 1000,
+   "true_risk": 0.0063,
+   "reach": 0.764
+  },
+  {
+   "mode": "risk",
+   "param": 0.05,
+   "map_T": 1.0,
+   "corrected": false,
+   "n": 1000,
+   "true_risk": 0.0077,
+   "reach": 0.797
+  },
+  {
+   "mode": "risk",
+   "param": 0.05,
+   "map_T": 2.0,
+   "corrected": true,
+   "n": 1000,
+   "true_risk": 0.0086,
+   "reach": 0.803
+  },
+  {
+   "mode": "risk",
+   "param": 0.05,
+   "map_T": 2.0,
+   "corrected": false,
+   "n": 1000,
+   "true_risk": 0.0003,
+   "reach": 0.695
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.1,
+   "map_T": 0.5,
+   "corrected": false,
+   "n": 1000,
+   "true_risk": 0.1053,
+   "reach": 0.98
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.1,
+   "map_T": 0.5,
+   "corrected": true,
+   "n": 1000,
+   "true_risk": 0.0236,
+   "reach": 0.961
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.1,
+   "map_T": 1.0,
+   "corrected": false,
+   "n": 1000,
+   "true_risk": 0.0187,
+   "reach": 0.959
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.1,
+   "map_T": 2.0,
+   "corrected": true,
+   "n": 1000,
+   "true_risk": 0.0236,
+   "reach": 0.961
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.1,
+   "map_T": 2.0,
+   "corrected": false,
+   "n": 1000,
+   "true_risk": 0.0016,
+   "reach": 0.936
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.3,
+   "map_T": 0.5,
+   "corrected": false,
+   "n": 1000,
+   "true_risk": 0.2375,
+   "reach": 0.997
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.3,
+   "map_T": 0.5,
+   "corrected": true,
+   "n": 1000,
+   "true_risk": 0.1568,
+   "reach": 0.987
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.3,
+   "map_T": 1.0,
+   "corrected": false,
+   "n": 1000,
+   "true_risk": 0.1497,
+   "reach": 0.985
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.3,
+   "map_T": 2.0,
+   "corrected": true,
+   "n": 1000,
+   "true_risk": 0.1568,
+   "reach": 0.987
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.3,
+   "map_T": 2.0,
+   "corrected": false,
+   "n": 1000,
+   "true_risk": 0.0455,
+   "reach": 0.968
+  }
+ ],
+ "nusc_dense_lidar": [
+  {
+   "mode": "armtd",
+   "param": 0.05,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.5417
+  },
+  {
+   "mode": "armtd",
+   "param": 0.1,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.8854
+  },
+  {
+   "mode": "armtd",
+   "param": 0.15,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.9062
+  },
+  {
+   "mode": "armtd",
+   "param": 0.2,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.9375
+  },
+  {
+   "mode": "armtd",
+   "param": 0.3,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.9792
+  },
+  {
+   "mode": "armtd",
+   "param": 0.4,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.9896
+  },
+  {
+   "mode": "armtd",
+   "param": 0.5,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.9896
+  },
+  {
+   "mode": "armtd",
+   "param": 0.7,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 1.0
+  },
+  {
+   "mode": "risk",
+   "param": 0.02,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.0625
+  },
+  {
+   "mode": "risk",
+   "param": 0.05,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.1979
+  },
+  {
+   "mode": "risk",
+   "param": 0.1,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.6354
+  },
+  {
+   "mode": "risk",
+   "param": 0.15,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.7812
+  },
+  {
+   "mode": "risk",
+   "param": 0.2,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.9479
+  },
+  {
+   "mode": "risk",
+   "param": 0.3,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.9792
+  },
+  {
+   "mode": "risk",
+   "param": 0.5,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 1.0
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.05,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.5833
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.1,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.8958
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.15,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.9167
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.2,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.9479
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.3,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.9896
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.4,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 1.0
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.5,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.9896
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.7,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 1.0
+  }
+ ],
+ "nusc_dense_fbocc": [
+  {
+   "mode": "armtd",
+   "param": 0.05,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.5
+  },
+  {
+   "mode": "armtd",
+   "param": 0.1,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.5833
+  },
+  {
+   "mode": "armtd",
+   "param": 0.15,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.5833
+  },
+  {
+   "mode": "armtd",
+   "param": 0.2,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.625
+  },
+  {
+   "mode": "armtd",
+   "param": 0.3,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.6458
+  },
+  {
+   "mode": "armtd",
+   "param": 0.4,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.6667
+  },
+  {
+   "mode": "armtd",
+   "param": 0.5,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.6667
+  },
+  {
+   "mode": "armtd",
+   "param": 0.7,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.6979
+  },
+  {
+   "mode": "risk",
+   "param": 0.02,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.1562
+  },
+  {
+   "mode": "risk",
+   "param": 0.05,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.5
+  },
+  {
+   "mode": "risk",
+   "param": 0.1,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.6146
+  },
+  {
+   "mode": "risk",
+   "param": 0.15,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.6354
+  },
+  {
+   "mode": "risk",
+   "param": 0.2,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.6771
+  },
+  {
+   "mode": "risk",
+   "param": 0.3,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.75
+  },
+  {
+   "mode": "risk",
+   "param": 0.5,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.9479
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.05,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.5938
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.1,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.6667
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.15,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.6771
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.2,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.6979
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.3,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.7083
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.4,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.7188
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.5,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.7188
+  },
+  {
+   "mode": "sparrows",
+   "param": 0.7,
+   "n": 96,
+   "collisions": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0385,
+   "reach": 0.7812
+  }
+ ]
+}
