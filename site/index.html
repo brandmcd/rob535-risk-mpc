@@ -8,15 +8,16 @@
 <meta property="og:title" content="Risk-Budgeted MPC on Learned Occupancy">
 <meta property="og:description" content="Does a car planning on a learned occupancy map get the collision rate it asked for?">
 <meta property="og:image" content="img/risk_model.png">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="viewer.css">
 </head>
 <body>
 
 <header class="hero">
-  <p class="venue">ROB 535 / NAVARCH 565 &middot; Team 37 &middot; University of Michigan &middot; Fall 2026</p>
+  <p class="venue"><span>ROB 535 / NAVARCH 565 &middot; Team 37</span> <span>University of Michigan &middot; Fall 2026</span></p>
   <h1>Risk-Budgeted MPC on Learned Occupancy</h1>
-  <p class="authors">Brandon McDonald &middot; Anuj Arora &middot; Brian Demsich</p>
+  <p class="authors"><span>Brandon McDonald</span> <span>Anuj Arora</span> <span>Brian Demsich</span></p>
   <nav class="links" aria-label="Project links">
     <a class="btn" href="https://github.com/brandmcd/rob535-risk-mpc">Code</a>
     <a class="btn" href="#synthetic">Results</a>
@@ -63,6 +64,33 @@
     <img src="img/risk_model.png" alt="Occupancy map, hazard field, and a planned path accumulating hazard H = 0.39" loading="lazy">
     <figcaption><b>Fig. 1.</b> Counting a blob as one object gives a path risk of 0.32 instead of 0.99.</figcaption>
   </figure>
+  <div class="eq" role="group" aria-label="The MPC problem solved every 0.2 seconds">
+    <p class="eq-title">Every 0.2 s the MPC solves (1) over the next 20 steps (4 s)</p>
+    <div class="eq-line">
+      <span class="eq-op">minimize over a<sub>k</sub>, &phi;<sub>k</sub></span>
+      <span class="term"><span class="tex">&Sigma;<sub>k</sub> C(c<sub>k</sub>) + 5&thinsp;C(c<sub>20</sub>)</span><span class="lab">follow the route to the goal</span></span>
+      <span class="eq-op">+</span>
+      <span class="term"><span class="tex">&Sigma;<sub>k</sub> 0.05&thinsp;a<sub>k</sub><sup>2</sup> + 2&thinsp;&phi;<sub>k</sub><sup>2</sup> + 0.5&thinsp;&Vert;&Delta;u<sub>k</sub>&Vert;<sup>2</sup></span><span class="lab">gentle, smooth inputs</span></span>
+    </div>
+    <div class="eq-line">
+      <span class="eq-op">subject to</span>
+      <span class="term"><span class="tex">x<sub>k+1</sub> = f(x<sub>k</sub>, u<sub>k</sub>)</span><span class="lab">kinematic bicycle model</span></span>
+    </div>
+    <div class="eq-line budget">
+      <span class="term"><span class="tex">&Sigma;<sub>k</sub> G(f<sub>k</sub>)&thinsp;&Delta;s<sub>k</sub></span><span class="lab">hazard of the 4 s plan</span></span>
+      <span class="eq-op">+</span>
+      <span class="term"><span class="tex">R(f<sub>20</sub>)</span><span class="lab">least hazard from the plan's end to the goal</span></span>
+      <span class="eq-op">&le;</span>
+      <span class="term"><span class="tex">&minus;log(1 &minus; &delta;)</span><span class="lab">whole-drive budget</span></span>
+      <span class="eq-op">&minus;</span>
+      <span class="term"><span class="tex">H<sub>spent</sub></span><span class="lab">hazard already driven</span></span>
+      <span class="eq-num">(1)</span>
+    </div>
+    <div class="eq-line">
+      <span class="term"><span class="tex">0 &le; v &le; 10 m/s, &minus;6 &le; a &le; 2.5 m/s<sup>2</sup>, |&phi;| &le; 0.5 rad</span><span class="lab">speed, acceleration and steering limits</span></span>
+    </div>
+    <p class="eq-key">c<sub>k</sub>: car center; f<sub>k</sub>: front edge; G: hazard per meter; a: acceleration; &phi;: steering angle. The baselines replace the blue line with: the car's circles (SPARROWS) or swept box (ARMTD) stay clear of every cell with p &gt; &tau;.</p>
+  </div>
   <div class="meter-demo" aria-label="Hazard budget">
     <div class="meter-row"><span>hazard spent / budget</span><div class="meter"><div id="meter-fill"></div></div></div>
     <p class="note">Every 0.2 s the MPC plans 4 s ahead within what's left of the budget; if nothing fits, it brakes.</p>

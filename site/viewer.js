@@ -1,6 +1,6 @@
 const palette = {risk: '#0072B2', sparrows: '#D55E00', armtd: '#009E73'};
 const names = {risk: 'Risk MPC', sparrows: 'SPARROWS', armtd: 'ARMTD'};
-const red = '#CC79A7';
+const contactColor = '#CC79A7';
 const label = r => names[r.planner] + ' ' + (r.planner === 'risk' ? 'δ' : 'τ') + '=' + r.param;
 const yes = value => value ? 'Yes' : 'No';
 const bytes = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
@@ -103,22 +103,32 @@ function setup(root,d,defaults,title) {
     const base=palette[r.planner], index=family.indexOf(r);
     const primary=family.findIndex(s=>s.param===(r.planner==='risk'?0.05:0.3));
     if(index===primary) return base;
-    const gain=index<primary?0.68:1.26;
-    return 'rgb('+[1,3,5].map(k=>Math.min(255,Math.round(parseInt(base.slice(k,k+2),16)*gain))).join(',')+')';
+    const gain=index<primary?0.65:1;
+    const lift=index>primary?0.19:0;
+    return 'rgb('+[1,3,5].map(k=>Math.min(255,Math.round(parseInt(base.slice(k,k+2),16)*gain*(1-lift)+255*lift))).join(',')+')';
   });
   const chips=node('div',root,null,'sv-chips');
   chips.setAttribute('role','group');
   chips.setAttribute('aria-label','Pick up to three runs to compare');
   let step=0, frame=0, playing=false, sampled=null, last=0;
   let field='p_cal', truth=false;
+  const groups=new Map();
   const chipButtons=runs.map((r,i)=>{
-    const b=button(chips,label(r),()=>{
+    if(!groups.has(r.planner)){
+      const group=node('div',chips,null,'sv-family');
+      group.setAttribute('role','group');
+      group.setAttribute('aria-label',names[r.planner]);
+      node('span',group,names[r.planner]);
+      groups.set(r.planner,group);
+    }
+    const b=button(groups.get(r.planner),(r.planner==='risk'?'δ':'τ')+'='+r.param,()=>{
       // a fourth pick replaces the oldest; the last selected run stays
       if(selected.has(i)) { if(selected.size>1) selected.delete(i); }
       else { if(selected.size>=3) selected.delete([...selected][0]); selected.add(i); }
       if(!road && selected.size===1) field=runs[[...selected][0]].planner==='risk'?'p_cal':'p_raw';
       reset();
     });
+    b.setAttribute('aria-label',label(r));
     b.style.setProperty('--run',colors[i]);
     return b;
   });
@@ -126,33 +136,55 @@ function setup(root,d,defaults,title) {
   const canvas=node('canvas',viewport);
   canvas.setAttribute('role','img');
   canvas.setAttribute('aria-label',title+' occupancy map, vehicle poses and planned paths');
-  canvas.style.aspectRatio=w+' / '+h;
+  canvas.style.setProperty('--map-aspect',w+' / '+h);
   const ctx=canvas.getContext('2d');
   const tools=node('div',root,null,'sv-toolbar');
+  const narrow=window.matchMedia('(max-width:560px)');
+  let cameraChoice=null, cameraCleanup=()=>{};
   let fieldInput;
   if(road) {
     button(tools,'Sample a world',()=>{sampled=d.obstacles.map(o=>Math.random()<o.q);reset();});
     const clear=button(tools,'Probability view',()=>{sampled=null;reset();});
     clear.className='sv-clear';
-    const zoom=button(tools,'Zoom road',()=>{
-      zoom.setAttribute('aria-pressed',String(viewport.classList.toggle('sv-zoom')));
+    const camera=button(tools,'Follow car',()=>{
+      cameraChoice=!(cameraChoice ?? narrow.matches);
+      updateCamera();
     });
-    zoom.setAttribute('aria-pressed','false');
+    function updateCamera(){
+      const follow=cameraChoice ?? narrow.matches;
+      viewport.classList.toggle('sv-follow',follow);
+      camera.textContent=follow?'Full road':'Follow car';
+      requestAnimationFrame(draw);
+    }
+    narrow.addEventListener('change',updateCamera);
+    cameraCleanup=()=>narrow.removeEventListener('change',updateCamera);
+    updateCamera();
   } else {
     const mapLabel=node('label',tools,'Map ');
     fieldInput=node('select',mapLabel);
     for(const [key,name] of [['p_cal','Calibrated probability'],['p_raw','Raw probability']]) node('option',fieldInput,name).value=key;
     fieldInput.onchange=()=>{field=fieldInput.value;draw();};
-    const toggle=button(tools,'True labels',()=>{truth=!truth;toggle.setAttribute('aria-pressed',String(truth));draw();});
+    const toggle=button(tools,'True labels',()=>{truth=!truth;toggle.setAttribute('aria-pressed',String(truth));legend();draw();});
     toggle.setAttribute('aria-pressed','false');
     if([...selected].every(i=>runs[i].planner!=='risk')) field='p_raw';
   }
-  const keys=node('p',root,road?'Solid trail · Dashed plan · Pink outline: touched obstacle':'Solid trail · Dashed plan · Brown: true obstacle · Pink: collision · Gray margin: outside map','sv-key');
+  const keys=node('div',root,null,'sv-key');
+  function legend(){
+    keys.replaceChildren();
+    function item(mark,text){const key=node('span',keys);node('i',key,null,'sv-mark '+mark);node('span',key,text);}
+    item('trail','Trail');item('plan','Plan');
+    if(road && sampled){item('present','Present');item('absent','Absent');}
+    if(!road && truth) item('obstacle','True obstacle');
+    item(road?'touched':'collision',road && !sampled?'Touched':'Collision');
+    if(!road) item('margin','Outside map');
+  }
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let manualPause=false;
   const playbar=node('div',root,null,'sv-playbar');
-  const play=button(playbar,'Play',()=>{if(playing) pause();else start();});
+  const play=button(playbar,'Play',()=>{manualPause=playing;if(playing) pause();else start();});
   const slider=node('input',playbar);
   slider.type='range'; slider.min=0; slider.step=1; slider.setAttribute('aria-label','Playback step');
-  slider.oninput=()=>{pause();step=Number(slider.value);render();};
+  slider.oninput=()=>{manualPause=true;pause();step=Number(slider.value);render();};
   const clock=node('output',playbar);
   const speed=node('select',playbar);
   speed.setAttribute('aria-label','Playback speed');
@@ -178,13 +210,26 @@ function setup(root,d,defaults,title) {
     const ratio=window.devicePixelRatio || 1;
     const width=Math.round(rect.width*ratio), height=Math.round(rect.height*ratio);
     if(canvas.width!==width || canvas.height!==height){canvas.width=width;canvas.height=height;}
-    if(!road){
-      const poses=[...selected].map(i=>runs[i].poses[Math.min(step,runs[i].poses.length-1)]);
-      const xs=poses.map(p=>p[0]), ys=poses.map(p=>p[1]);
-      left=Math.min(...xs)-7;
-      w=Math.max(40,Math.max(...xs)+8-left,(Math.max(...ys)-Math.min(...ys)+10)*4/3);
-      h=w*3/4;right=left+w;
-      bottom=(Math.min(...ys)+Math.max(...ys)-h)/2;top=bottom+h;
+    if(road){
+      [left,right,bottom,top]=view;
+      h=top-bottom;
+      if(viewport.classList.contains('sv-follow')){
+        const xs=Array.from(selected,i=>runs[i].poses[Math.min(step,runs[i].poses.length-1)][0]);
+        w=Math.min(right-left,Math.max(h*rect.width/rect.height,Math.max(...xs)-Math.min(...xs)+12));
+        const leading=Math.max(...xs), trailing=Math.min(...xs);
+        left=Math.max(left,Math.min(right-w,trailing-4,(leading+trailing)/2-w*0.32));
+        right=left+w;
+        h=w*rect.height/rect.width;top=h/2;bottom=-top;
+      } else w=right-left;
+    } else {
+      // one fixed frame per selection: start, goal and every selected path, kept inside the map
+      const pts=[[0,0],d.goal,...[...selected].flatMap(i=>runs[i].poses)];
+      const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]);
+      const mx0=g.x0-g.res/2, mx1=mx0+g.nx*g.res, my0=g.y0-g.res/2, my1=my0+g.ny*g.res;
+      w=Math.min(mx1-mx0,Math.max(30,Math.max(...xs)-Math.min(...xs)+14,(Math.max(...ys)-Math.min(...ys)+12)*4/3));
+      h=w*3/4;
+      left=Math.min(Math.max(Math.min(...xs)-7,mx0),mx1-w);right=left+w;
+      bottom=Math.min(Math.max((Math.min(...ys)+Math.max(...ys)-h)/2,my0),my1-h);top=bottom+h;
     }
     const s=width/w;
     ctx.setTransform(s,0,0,-height/h,-left*s,top*height/h);
@@ -207,7 +252,7 @@ function setup(root,d,defaults,title) {
         const present=sampled===null || sampled[i];
         ctx.beginPath();ctx.arc(o.cx,o.cy,o.r,0,2*Math.PI);
         ctx.fillStyle=sampled?(present?'#505050':'#fff'):'rgba(38,38,38,'+o.q+')';ctx.fill();
-        ctx.strokeStyle=touched && present?red:'#888';ctx.lineWidth=touched && present?.26:.09;
+        ctx.strokeStyle=touched && present?contactColor:'#888';ctx.lineWidth=touched && present?.26:.09;
         ctx.setLineDash(present?[]:[.2,.2]);ctx.stroke();ctx.setLineDash([]);
       });
     } else {
@@ -248,7 +293,7 @@ function setup(root,d,defaults,title) {
         caption(o.cx,y,'q='+o.q.toFixed(2));
       }
     } else {
-      ctx.fillStyle=red;
+      ctx.fillStyle=contactColor;
       for(const i of selected) runs[i].hit_cells.forEach(([a,b],n)=>{
         if(times[i][n]<=step) ctx.fillRect(g.x0+(a-.5)*g.res,g.y0+(b-.5)*g.res,g.res,g.res);
       });
@@ -268,42 +313,69 @@ function setup(root,d,defaults,title) {
     slider.max=limit();
     if(fieldInput) fieldInput.value=field;
     if(road) root.querySelector('.sv-clear').hidden=sampled===null;
-    if(road && sampled) keys.textContent='Solid disk: present · Dashed disk: absent · Pink outline: sampled collision';
-    else if(road) keys.textContent='Solid trail · Dashed plan · Pink outline: touched obstacle';
+    legend();
     panels.replaceChildren();updateCards=[];
+    const table=node('table',panels,null,'sv-results');
+    table.setAttribute('aria-label','Run outcomes');
+    const header=node('tr',node('thead',table));
+    node('th',header,'Run').scope='col';
+    const body=node('tbody',table);
+    function row(name){
+      const tr=node('tr',body);node('th',tr,name).scope='row';return tr;
+    }
+    const reached=row('Reached goal'), time=row('Drive time'), outcome=row(road?'True risk':'Collided');
+    const hit=road && sampled?row('Sampled hit'):null;
+    const hazard=[...selected].some(i=>runs[i].planner==='risk')?row('Hazard spent / budget'):null;
+    const state=row('Plan status');
     for(const i of selected){
-      const r=runs[i], card=node('article',panels,null,'sv-card');
-      card.style.setProperty('--run',colors[i]);node('h4',card,label(r));
-      const stats=node('dl',card);
-      function metric(name,value){node('dt',stats,name);node('dd',stats,value);}
-      metric('Reached goal',yes(r.reached));metric('Drive time',r.time.toFixed(1)+' s');
-      metric(road?'True risk':'Collided',road?(r.true_risk*100).toFixed(1)+'%':yes(r.collided));
-      if(road && sampled) metric('Hit in sampled world',yes(r.touched.some(n=>n>=sampled.length || sampled[n])));
-      if(r.planner==='risk'){
-        const line=node('p',card,null,'sv-budget'), bar=node('progress',card);
-        bar.max=r.budget;bar.setAttribute('aria-label','Hazard spent versus budget');
-        updateCards.push(()=>{
-          const spent=r.spent[step] ?? -Math.log1p(-r.pred_risk);
-          line.textContent='Hazard spent '+spent.toFixed(3)+' / '+r.budget.toFixed(3);
-          bar.value=spent;
-        });
+      const r=runs[i], head=node('th',header);
+      head.scope='col';head.style.setProperty('--run',colors[i]);
+      node('span',head,names[r.planner]);node('small',head,(r.planner==='risk'?'δ':'τ')+'='+r.param);
+      node('td',reached,yes(r.reached));node('td',time,r.time.toFixed(1)+' s');
+      node('td',outcome,road?(r.true_risk*100).toFixed(1)+'%':yes(r.collided));
+      if(hit) node('td',hit,yes(r.touched.some(n=>n>=sampled.length || sampled[n])));
+      if(hazard){
+        const cell=node('td',hazard);
+        if(r.planner==='risk'){
+          const spentText=node('span',cell), bar=node('progress',cell);
+          bar.max=r.budget;bar.style.setProperty('--run',colors[i]);
+          bar.setAttribute('aria-label',label(r)+' hazard spent / budget');
+          updateCards.push(()=>{
+            const spent=r.spent[step] ?? -Math.log1p(-r.pred_risk);
+            spentText.textContent=spent.toFixed(3)+' / '+r.budget.toFixed(3);
+            bar.value=spent;
+          });
+        } else cell.textContent='—';
       }
-      const braking=node('p',card,null,'sv-braking');
+      const braking=node('td',state);
       updateCards.push(()=>{
-        braking.hidden=r.plans[step]!==null;
-        if(!braking.hidden){
+        braking.textContent='—';
+        if(r.plans[step]===null){
           let previous=step-1;
           while(previous>=0 && !r.plans[previous]) previous--;
-          const reuse=previous>=0 && step-previous<r.plans[previous].length-1;
-          braking.textContent=reuse?'No new feasible plan, following the previous plan':'No plan meets the constraint, braking';
+          braking.textContent=previous>=0 && step-previous<r.plans[previous].length-1?'Prior plan':'Braking';
         }
       });
     }
+    updateCards.push(()=>{state.hidden=![...selected].some(i=>runs[i].plans[step]===null);});
     render();
   }
   reset();
   const resize=new ResizeObserver(draw);resize.observe(canvas);
-  const visible='IntersectionObserver' in window ? new IntersectionObserver(entries=>{if(!entries[0].isIntersecting) pause();}) : null;
-  visible?.observe(root);
-  return ()=>{pause();resize.disconnect();visible?.disconnect();};
+  let inView=false;
+  function autoPlay(){
+    if(!inView || document.hidden || motion.matches){pause();return;}
+    if(!manualPause && !playing) start();
+  }
+  const visible='IntersectionObserver' in window ? new IntersectionObserver(([entry])=>{
+    inView=entry.isIntersecting;autoPlay();
+  }) : null;
+  visible?.observe(canvas);
+  motion.addEventListener('change',autoPlay);
+  document.addEventListener('visibilitychange',autoPlay);
+  return ()=>{
+    pause();resize.disconnect();visible?.disconnect();cameraCleanup();
+    motion.removeEventListener('change',autoPlay);
+    document.removeEventListener('visibilitychange',autoPlay);
+  };
 }

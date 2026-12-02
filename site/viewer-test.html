@@ -7,7 +7,7 @@
 import {mountSimViewer} from './viewer.js';
 for(const [id,title] of [
   ['stage1_seed3','Synthetic road · Seed 3'], ['stage1_seed10','Synthetic road · Seed 10'],
-  ['stage2_lidar_205','LiDAR U-Net · Scene 205'], ['stage2_lidar_203','LiDAR U-Net · Scene 203'],
-  ['stage2_fbocc_205','FB-OCC · Scene 205'], ['stage2_fbocc_203','FB-OCC · Scene 203']
-]) mountSimViewer(document.querySelector('main'),{src:'./data/'+id+'.json',title});
+  ['stage2_lidar_125','LiDAR U-Net · Scene 125'], ['stage2_lidar_54','LiDAR U-Net · Scene 54'],
+  ['stage2_fbocc_125','FB-OCC · Scene 125'], ['stage2_fbocc_54','FB-OCC · Scene 54']
+]) mountSimViewer(document.querySelector('main'),{src:'./data/'+id+'.json',title,defaultRuns:[{planner:'risk',param:0.05},{planner:'sparrows',param:0.3},{planner:'armtd',param:0.3}]});
 </script></body></html>

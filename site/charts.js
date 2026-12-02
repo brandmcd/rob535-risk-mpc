@@ -27,7 +27,7 @@ function ticks(lo, hi, n) {
 function lineChart(host, { series, xlab, ylab, xmax, ymax, ref, xfmt = (v) => v, yfmt = pct, legendRows }) {
   host.innerHTML = "";
   // draw at the container's own width so text stays 12-13 px on phones
-  const W = Math.round(Math.min(680, Math.max(330, host.clientWidth || 640)));
+  const W = Math.round(Math.min(680, Math.max(300, host.clientWidth || 640)));
   const H = Math.round(W < 480 ? W * 0.95 : W * 0.6);
   let rows = 1, lxw = 56;
   for (const s of series) { const w = 38 + s.label.length * 7.2; if (lxw + w > W - 16) { rows++; lxw = 56; } lxw += w; }
@@ -101,8 +101,9 @@ function lineChart(host, { series, xlab, ylab, xmax, ymax, ref, xfmt = (v) => v,
 
 function barChart(host, { groups, bars, ymax, ylab }) {
   host.innerHTML = "";
-  const W = Math.round(Math.min(680, Math.max(330, host.clientWidth || 640))), H = Math.round(W < 480 ? W * 0.85 : W * 0.53);
-  const m = { l: 56, r: 12, t: 38, b: 56 };
+  const W = Math.round(Math.min(680, Math.max(300, host.clientWidth || 640))), narrow = W < 480, H = Math.round(narrow ? W * 0.95 : W * 0.53);
+  // narrow screens: value labels run vertically, so leave room for them above the tallest bar
+  const m = { l: 56, r: 12, t: narrow ? 72 : 38, b: 56 };
   const svg = el("svg", { viewBox: `0 0 ${W} ${H}` }, host);
   const Y = (v) => H - m.b - (v / ymax) * (H - m.t - m.b);
   const g = el("g", { class: "grid" }, svg), ax = el("g", { class: "axis" }, svg);
@@ -113,22 +114,30 @@ function barChart(host, { groups, bars, ymax, ylab }) {
   el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }, ax);
   el("text", { x: 14, y: (m.t + H - m.b) / 2, transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`, "text-anchor": "middle" }, ax).textContent = ylab;
   const lg = el("g", { class: "legend" }, svg);
-  bars.forEach((b, i) => {
-    const step = (W - m.l) / bars.length;
-    el("rect", { x: m.l + i * step, y: 10, width: 14, height: 14, fill: b.color, rx: 2 }, lg);
-    el("text", { x: m.l + i * step + 20, y: 22 }, lg).textContent = b.label;
-  });
-  const gw = (W - m.l - m.r) / groups.length, bw = Math.min(34, (gw - 24) / bars.length);
+  let lx = m.l;
+  for (const b of bars) {
+    el("rect", { x: lx, y: 10, width: 14, height: 14, fill: b.color, rx: 2 }, lg);
+    el("text", { x: lx + 20, y: 22 }, lg).textContent = b.label;
+    lx += 20 + b.label.length * 7.2 + 18;
+  }
+  const gw = (W - m.l - m.r) / groups.length, bw = Math.min(44, (gw - (narrow ? 12 : 24)) / bars.length);
   const rects = [];
   groups.forEach((grp, gi) => {
     const x0 = m.l + gi * gw + (gw - bw * bars.length) / 2;
-    el("text", { x: m.l + gi * gw + gw / 2, y: H - m.b + 18, "text-anchor": "middle" }, ax).textContent = grp.label;
-    el("text", { x: m.l + gi * gw + gw / 2, y: H - m.b + 34, "text-anchor": "middle" }, ax).textContent = grp.sub;
+    el("text", { x: m.l + gi * gw + gw / 2, y: H - m.b + 18, "text-anchor": "middle" }, ax).textContent = grp.sub;
+    // one network name under each run of groups that share it
+    if (gi === 0 || groups[gi - 1].label !== grp.label) {
+      let n = 1;
+      while (groups[gi + n] && groups[gi + n].label === grp.label) n++;
+      el("text", { x: m.l + gi * gw + (n * gw) / 2, y: H - m.b + 38, "text-anchor": "middle", style: "font-weight:600" }, ax).textContent = grp.label;
+      if (gi > 0) el("line", { x1: m.l + gi * gw, x2: m.l + gi * gw, y1: H - m.b, y2: H - m.b + 42 }, ax);
+    }
     bars.forEach((b, bi) => {
       const v = grp.values[bi];
       if (v == null) return;
       const r = el("rect", { x: x0 + bi * bw + 2, width: bw - 4, y: Y(v), height: Y(0) - Y(v), fill: b.color, rx: 2 }, svg);
-      el("text", { x: x0 + bi * bw + bw / 2, y: Y(v) - 5, "text-anchor": "middle", style: "font-size:11px" }, svg).textContent = v.toFixed(3);
+      const cx = x0 + bi * bw + bw / 2, ty = Y(v) - 5;
+      el("text", narrow ? { x: cx + 4, y: ty, transform: `rotate(-90 ${cx + 4} ${ty})` } : { x: cx, y: ty, "text-anchor": "middle" }, svg).textContent = v.toFixed(3);
       rects.push(r);
     });
   });
@@ -141,7 +150,7 @@ function barChart(host, { groups, bars, ymax, ylab }) {
 }
 
 function onVisible(node, fn) {
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.disconnect(); fn(); } }), { threshold: 0.35 });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.disconnect(); fn(); } }), { threshold: 0.15 });
   io.observe(node);
 }
 

@@ -27,7 +27,7 @@ document.querySelectorAll(".card").forEach((c, i) => { c.style.transitionDelay =
   for (const [i, j, t] of [[5, 2.2, "0.35"], [11.5, 8.6, "0.90"]]) {
     const tx = document.createElementNS(NS, "text");
     tx.setAttribute("x", i * cs + cs / 2); tx.setAttribute("y", j * cs + cs / 2 + 4); tx.setAttribute("text-anchor", "middle");
-    tx.setAttribute("style", "font:600 11px system-ui;fill:#1c2127"); tx.textContent = "p=" + t;
+    tx.setAttribute("style", "font:600 13.5px system-ui;fill:#1c2127;stroke:#fff;stroke-width:3px;paint-order:stroke"); tx.textContent = "p=" + t;
     labels.push(tx); svg.appendChild(tx);
   }
   const path = document.createElementNS(NS, "path");
