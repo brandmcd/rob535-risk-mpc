@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from rmpc.calib import sigmoid  # noqa: E402
 from rmpc.maps import footprint_cells  # noqa: E402
 from rmpc.goals import make_goals  # noqa: E402
-from rmpc.nusc import ZOE, grid_of, usable  # noqa: E402
+from rmpc.nusc import RES, ZOE, grid_of, usable  # noqa: E402
 from rmpc.sim import run_episode  # noqa: E402
 
 DELTAS = [0.02, 0.05, 0.1, 0.2]
@@ -54,8 +54,10 @@ def goals_of(i, kind):
 def run(job):
     i, mode, param, variant, (goal, kind, tag, gclear) = job
     fold = int(D["fold"][i])
-    T = float(D["T"][fold]) if variant in ("cal", "path") else 1.0
-    corr_len = 1.0 / D["scale"][fold] if variant == "path" else 4.0
+    T = float(D["T"][fold]) if variant in ("cal", "path", "indep") else 1.0
+    # indep: chance-constrained baseline that counts every cell along the path as its own obstacle
+    # (Blackmore et al. 2011 style), i.e. the hazard model with the correlation length of one grid cell
+    corr_len = 1.0 / D["scale"][fold] if variant == "path" else (RES if variant == "indep" else 4.0)
     p = sigmoid(D["logits"][i].astype(np.float32) / T)
     grid = grid_of(p)
     start = np.array([0.0, 0.0, 0.0, D["speed"][i]])
@@ -86,13 +88,14 @@ def main():
     ap.add_argument("--goals", choices=["recorded", "offset", "sampled"], default="recorded")
     ap.add_argument("--speed_scale", type=float, default=1.0)
     ap.add_argument("--stride", type=int, default=1, help="keep every n-th usable scenario")
+    ap.add_argument("--variants", default="", help="risk-MPC map variants (default raw,cal and path if scaled)")
     a = ap.parse_args()
     load(a.data, a.pred, a.scale, a.speed_scale)
     idx = np.where(D["usable"])[0]
     idx = idx[::a.stride]
     if a.limit:
         idx = idx[:a.limit]
-    variants = ["raw", "cal"] + (["path"] if "scale" in D else [])
+    variants = a.variants.split(",") if a.variants else ["raw", "cal"] + (["path"] if "scale" in D else [])
     deltas, taus = [float(x) for x in a.deltas.split(",")], [float(x) for x in a.taus.split(",")]
     with Pool(a.workers, initializer=load, initargs=(a.data, a.pred, a.scale, a.speed_scale)) as pool:
         G = dict(zip(map(int, idx), pool.map(partial(goals_of, kind=a.goals), map(int, idx))))
