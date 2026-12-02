@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPC simulation viewers</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./viewer.css">
+<style>body{margin:0 auto;padding:16px;max-width:1080px;font-family:system-ui;color:#24292c}h1{font-size:1.5rem}</style></head>
+<body><main><h1>MPC simulation viewers</h1></main>
+<script type="module">
+import {mountSimViewer} from './viewer.js';
+for(const [id,title] of [
+  ['stage1_seed3','Synthetic road · Seed 3'], ['stage1_seed10','Synthetic road · Seed 10'],
+  ['stage2_lidar_205','LiDAR U-Net · Scene 205'], ['stage2_lidar_203','LiDAR U-Net · Scene 203'],
+  ['stage2_fbocc_205','FB-OCC · Scene 205'], ['stage2_fbocc_203','FB-OCC · Scene 203']
+]) mountSimViewer(document.querySelector('main'),{src:'./data/'+id+'.json',title});
+</script></body></html>
