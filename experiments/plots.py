@@ -113,7 +113,7 @@ def nusc_table(df):
     return pd.DataFrame(rows)
 
 
-def nusc(paths=("results/nusc.csv", "results/nusc_armtd.csv"), tag="", net="LiDAR net"):
+def nusc(paths=("results/nusc.csv",), tag="", net="LiDAR net"):
     if not os.path.exists(paths[0]):
         return
     df = read(*paths)
