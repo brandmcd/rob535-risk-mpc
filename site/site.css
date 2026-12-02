@@ -132,3 +132,4 @@ footer p { max-width: 560px; margin-left: auto; margin-right: auto; text-wrap: b
   .chart-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
   .chart-pair figure { margin: 16px 0; }
 }
+@media (max-width: 560px) { .eqx-math .katex { font-size: 22px; } }

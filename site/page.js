@@ -46,9 +46,13 @@ initCharts().catch((e) => console.error(e));
 (async function eqx() {
   const box = document.getElementById("eqx");
   if (!box) return;
-  const { default: katex } = await import("./vendor/katex/katex.mjs");
+  const { default: katex } = await import("./vendor/katex/katex-module.js");
   const TEX = String.raw`\htmlClass{t t-plan}{\sum_{k=0}^{N-1} G(f_k)\,\Delta s_k} + \htmlClass{t t-rtg}{R(f_N)} \le \htmlClass{t t-budget}{-\log(1-\delta)} - \htmlClass{t t-spent}{H_{\text{spent}}}`;
-  katex.render(TEX, document.getElementById("eqx-math"), { displayMode: true, throwOnError: false, trust: (c) => c.command === "\\htmlClass" });
+  // on phones, break after R(f_N) so the equation stays large instead of overflowing
+  const [lhs, rhs] = TEX.split(" \\le ");
+  const narrow = matchMedia("(max-width: 560px)").matches;
+  const tex = narrow ? String.raw`\begin{aligned}&${lhs}\\ &\le ${rhs}\end{aligned}` : TEX;
+  katex.render(tex, document.getElementById("eqx-math"), { displayMode: true, throwOnError: false, trust: (c) => c.command === "\\htmlClass" });
   const INFO = {
     plan: ["Hazard of the next 4 s", "The plan's 20 steps of 0.2 s. G is hazard per meter at the car's front edge f\u2096, built from the occupancy probabilities with nearby cells counted as one object; \u0394s\u2096 is the distance driven in step k."],
     rtg: ["Hazard still ahead", "R is the least hazard from where the plan ends to the goal. Without it the plan could spend the whole budget and leave nothing to finish the drive."],
