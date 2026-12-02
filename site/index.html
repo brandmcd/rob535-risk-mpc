@@ -36,6 +36,42 @@
   </div>
 </section>
 
+<section id="cases">
+  <h2>Real scenes: a threshold sees walls that aren't there and misses ones that are</h2>
+  <p>Four held-out nuScenes scenes that the camera network FB-OCC never trained on. The car starts where the recorded car was and drives to a goal 10&ndash;25 m ahead that passes close to an obstacle. All three planners use the same map and are set to the same overall crash rate, about 3%: risk MPC at &delta; = 0.15, both threshold planners at &tau; = 0.05.</p>
+  <div class="tabs case-tabs" role="tablist" aria-label="Scene">
+    <button role="tab" aria-selected="true" data-case="82">Threshold stops short</button>
+    <button role="tab" aria-selected="false" data-case="506">Threshold hits a truck</button>
+    <button role="tab" aria-selected="false" data-case="1630">Threshold clips a wall</button>
+    <button role="tab" aria-selected="false" data-case="173">Risk MPC crashes</button>
+  </div>
+  <figure class="cam">
+    <img id="case-cam" src="img/cam_82.jpg" alt="Front camera view of the scene" loading="lazy">
+    <figcaption id="case-text"></figcaption>
+  </figure>
+  <div class="sim-slot" id="case-slot" data-src="data/val_82.json" data-title="" data-runs="risk:0.15,sparrows:0.05,armtd:0.05"></div>
+</section>
+
+<section id="harder">
+  <h2>Over 1,536 such goals, only &delta; bounds the crash rate</h2>
+  <p>With the goal set to where the recorded car was 4 s later, the path is already clear, and no planner collided in 7,104 runs, so every run here uses a goal near an obstacle. Every goal is reachable on the labels, so a collision is the planner's doing; 5,147 of 5,169 collisions repeat on a second machine, all on labeled objects.</p>
+  <div class="tabs" role="tablist" aria-label="Network and scenes">
+    <button role="tab" aria-selected="true" data-hset="fbocc_val">FB-OCC, 110 held-out scenes</button>
+    <button role="tab" aria-selected="false" data-hset="lidar">LiDAR, mini</button>
+    <button role="tab" aria-selected="false" data-hset="fbocc">FB-OCC, mini</button>
+  </div>
+  <div class="chart-pair">
+  <figure class="chart-fig">
+    <div id="chart-h1" class="chart" role="img" aria-label="Observed collision rate at each planner setting"></div>
+    <figcaption id="cap-h1"></figcaption>
+  </figure>
+  <figure class="chart-fig">
+    <div id="chart-h2" class="chart" role="img" aria-label="Fraction reaching the goal against observed collision rate"></div>
+    <figcaption id="cap-h2"></figcaption>
+  </figure>
+  </div>
+</section>
+
 <section id="method">
   <h2>One MPC, three collision rules</h2>
   <p>All three planners share one kinematic-bicycle MPC (CasADi and IPOPT, 0.2 s steps, 4 s horizon) and one occupancy map. Only the collision rule differs. The risk MPC turns the map into a hazard per meter and caps the hazard of the whole drive. Tap a term.</p>
@@ -75,26 +111,6 @@
     <img src="img/compare_miscalibration.png" alt="True risk of each planner on overconfident, calibrated and underconfident maps" loading="lazy">
     <figcaption><b>Fig. 4.</b> On an overconfident map, &tau; = 0.1 rises from 1.9% to 10.5% true risk; the risk MPC at &delta; = 0.05 rises to 4.7% and stays under its budget.</figcaption>
   </figure>
-</section>
-
-<section id="harder">
-  <h2>Real scenes: only &delta; bounds the collision rate</h2>
-  <p>With the goal set to where the recorded car was 4 s later, the path is already clear, and no planner collided in 7,104 runs. So each run here drives to a goal 10&ndash;25 m ahead whose straight line passes within 2 m of a labeled obstacle. Every goal is reachable on the labels, so a collision is the planner's doing; 5,147 of 5,169 collisions repeat on a second machine, all on labeled objects.</p>
-  <div class="tabs" role="tablist" aria-label="Network and scenes">
-    <button role="tab" aria-selected="true" data-hset="fbocc_val">FB-OCC, 110 held-out scenes</button>
-    <button role="tab" aria-selected="false" data-hset="lidar">LiDAR, mini</button>
-    <button role="tab" aria-selected="false" data-hset="fbocc">FB-OCC, mini</button>
-  </div>
-  <div class="chart-pair">
-  <figure class="chart-fig">
-    <div id="chart-h1" class="chart" role="img" aria-label="Observed collision rate at each planner setting"></div>
-    <figcaption id="cap-h1"></figcaption>
-  </figure>
-  <figure class="chart-fig">
-    <div id="chart-h2" class="chart" role="img" aria-label="Fraction reaching the goal against observed collision rate"></div>
-    <figcaption id="cap-h2"></figcaption>
-  </figure>
-  </div>
 </section>
 
 <section id="calibration">

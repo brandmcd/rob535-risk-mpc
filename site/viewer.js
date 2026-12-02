@@ -102,7 +102,7 @@ function setup(root,d,defaults,title) {
     const family=runs.filter(s=>s.planner===r.planner);
     const base=palette[r.planner], index=family.indexOf(r);
     const primary=family.findIndex(s=>s.param===(r.planner==='risk'?0.05:0.3));
-    if(index===primary) return base;
+    if(index===primary || (primary<0 && index===0)) return base;
     const gain=index<primary?0.65:1;
     const lift=index>primary?0.19:0;
     return 'rgb('+[1,3,5].map(k=>Math.min(255,Math.round(parseInt(base.slice(k,k+2),16)*gain*(1-lift)+255*lift))).join(',')+')';
