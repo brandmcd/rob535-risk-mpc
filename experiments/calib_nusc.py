@@ -5,6 +5,7 @@ Writes results/nusc_calibration.json and figures/nusc_reliability.png.
 
     python experiments/calib_nusc.py
 """
+import argparse
 import json
 import os
 import sys
@@ -22,7 +23,12 @@ EDGES = np.array([0, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0
 
 
 def main():
-    d, p = np.load("data/stage2/samples.npz"), np.load("data/stage2/pred.npz")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", default="data/stage2/samples.npz")
+    ap.add_argument("--pred", default="data/stage2/pred.npz")
+    ap.add_argument("--results", default="results", help="folder for the json; figures go to <results>/figures")
+    a = ap.parse_args()
+    d, p = np.load(a.data), np.load(a.pred)
     seen, occ, fold = d["seen"], d["occ"], p["fold"]
     z = p["logits"].astype(np.float32)
     T = p["T"][fold][:, None, None]
@@ -33,8 +39,9 @@ def main():
     out = dict(cells=int(y.size), base_rate=float(y.mean()), T_per_fold=p["T"].round(4).tolist(),
                ece_raw=ece(raw, y, edges=EDGES), ece_cal=ece(cal, y, edges=EDGES),
                nll_raw=nll(raw), nll_cal=nll(cal))
-    os.makedirs("results", exist_ok=True)
-    os.makedirs("figures", exist_ok=True)
+    figdir = "figures" if a.results == "results" else os.path.join(a.results, "figures")
+    os.makedirs(a.results, exist_ok=True)
+    os.makedirs(figdir, exist_ok=True)
     fig, ax = plt.subplots(1, 2, figsize=(10, 4.5))
     for q, name, c in [(raw, "raw", "C3"), (cal, "temperature-scaled", "C0")]:
         conf, freq, cnt = reliability(q, y, edges=EDGES)
@@ -50,8 +57,8 @@ def main():
     ax[1].set(xlabel="predicted probability", ylabel="cells", title="Prediction histogram")
     ax[1].legend()
     plt.tight_layout()
-    plt.savefig("figures/nusc_reliability.png", dpi=150)
-    with open("results/nusc_calibration.json", "w") as f:
+    plt.savefig(os.path.join(figdir, "nusc_reliability.png"), dpi=150)
+    with open(os.path.join(a.results, "nusc_calibration.json"), "w") as f:
         json.dump(out, f, indent=1)
     print(json.dumps({k: v for k, v in out.items() if not k.startswith("bins")}, indent=1))
 

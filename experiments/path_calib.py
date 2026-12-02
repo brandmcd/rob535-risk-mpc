@@ -93,14 +93,15 @@ def main():
     ap.add_argument("--pred", default="data/stage2/pred.npz")
     ap.add_argument("--per", type=int, default=60)
     ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--results", default="results")
     a = ap.parse_args()
     load(a.data, a.pred)
     idx = np.where(D["usable"])[0]
     with Pool(a.workers, initializer=load, initargs=(a.data, a.pred)) as pool:
         rows = [r for rs in pool.imap_unordered(run, [(int(i), a.per) for i in idx]) for r in rs]
     cols = {k: np.array([r[k] for r in rows]) for k in rows[0]}
-    os.makedirs("results", exist_ok=True)
-    np.savez_compressed("results/path_calib.npz", **cols)
+    os.makedirs(a.results, exist_ok=True)
+    np.savez_compressed(os.path.join(a.results, "path_calib.npz"), **cols)
     y = cols["collided"]
     scales = {}
     for key in [k for k in cols if k.startswith("H_")]:
@@ -109,7 +110,7 @@ def main():
             tr = cols["fold"] != f
             scales[key][f] = fit_scale(cols[key][tr], y[tr])
         scales[key]["all"] = fit_scale(cols[key], y)
-    with open("results/path_scale.json", "w") as fh:
+    with open(os.path.join(a.results, "path_scale.json"), "w") as fh:
         json.dump(scales, fh, indent=1)
     print(f"{len(y)} paths, {y.mean():.3f} collide")
     print(json.dumps(scales, indent=1))

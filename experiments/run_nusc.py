@@ -1,4 +1,4 @@
-"""Stage 2: both planners on nuScenes-mini scenarios using the network's predictions.
+"""Stage 2: all planners on nuScenes-mini scenarios using the network's predictions.
 
 Goal is where the recorded car was 4 s later. Risk-MPC variants:
   raw:  raw probabilities, corr_len = 4 m
@@ -66,19 +66,24 @@ def main():
     ap.add_argument("--out", default="results/nusc.csv")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--modes", default="risk,sparrows,armtd", help="comma-separated planners to run")
+    ap.add_argument("--append", action="store_true", help="add rows to --out instead of overwriting it")
+    ap.add_argument("--scale", default="results/path_scale.json", help="path scale from path_calib.py")
     a = ap.parse_args()
-    load(a.data, a.pred)
+    load(a.data, a.pred, a.scale)
     idx = np.where(D["usable"])[0]
     if a.limit:
         idx = idx[:a.limit]
     variants = ["raw", "cal"] + (["path"] if "scale" in D else [])
     jobs = [(int(i), "risk", d, v) for i in idx for d in DELTAS for v in variants]
-    jobs += [(int(i), "threshold", t, "raw") for i in idx for t in TAUS]
+    jobs += [(int(i), m, t, "raw") for i in idx for t in TAUS for m in ("sparrows", "armtd")]
+    jobs = [j for j in jobs if j[1] in a.modes.split(",")]
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     t0 = time.time()
-    with open(a.out, "w", newline="") as f, Pool(a.workers, initializer=load, initargs=(a.data, a.pred)) as pool:
+    with open(a.out, "a" if a.append else "w", newline="") as f, Pool(a.workers, initializer=load, initargs=(a.data, a.pred, a.scale)) as pool:
         wr = csv.DictWriter(f, FIELDS)
-        wr.writeheader()
+        if not a.append:
+            wr.writeheader()
         for k, row in enumerate(pool.imap_unordered(run, jobs, chunksize=2)):
             wr.writerow(row)
             if k % 50 == 0:
