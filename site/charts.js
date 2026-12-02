@@ -179,31 +179,24 @@ function stage1() {
 }
 
 export function stage2(net) {
+  // no planner collided on the real scenes, so the comparison is progress at each setting
   const rows = S[net === "lidar" ? "nusc" : "nusc_fbocc"];
-  const pick = (k) => byMode(rows, k, (r) => (k === "risk" ? r.variant === "path" : true));
-  const series = ["risk", "sparrows", "armtd"].map((k) => ({
-    key: k, color: COL[k], label: k === "risk" ? "Risk MPC, path scale (δ)" : NAME[k],
-    // the two baselines can coincide; nudge them apart so both stay visible
-    pts: pick(k).map((r) => ({ x: r.param + (k === "sparrows" ? -0.008 : k === "armtd" ? 0.008 : 0), y: r.rate, lo: r.lo, hi: r.hi,
-      tip: `${k === "risk" ? "δ" : "τ"} = ${r.param}: ${r.collisions}/${r.n} collided` })),
-  }));
-  const a = lineChart(document.getElementById("chart-s2"), { series, xlab: "planner setting (δ or τ)",
-    ylab: "observed collision rate", xmax: 0.52, ymax: 0.16, ref: "rate = setting", xfmt: (v) => v.toFixed(1), legendRows: 2 });
-  const tr = ["risk", "sparrows", "armtd"].map((k) => ({
-    key: k, color: COL[k], label: k === "risk" ? "Risk MPC, path scale" : NAME[k],
-    pts: pick(k).map((r) => ({ x: r.rate, y: r.reach,
-      tip: `${k === "risk" ? "δ" : "τ"} = ${r.param}: ${r.collisions}/${r.n} collided, reach ${pct(r.reach)}` })),
-  }));
-  const raw = byMode(rows, "risk", (r) => r.variant === "cal");
-  tr.push({ key: "cal", color: COL.risk, dashed: true, label: "Risk MPC, temperature only",
-    pts: raw.map((r) => ({ x: r.rate, y: r.reach, tip: `δ = ${r.param} (temperature only): reach ${pct(r.reach)}` })) });
-  const b = lineChart(document.getElementById("chart-trade2"), { series: tr, xlab: "observed collision rate",
-    ylab: "fraction reaching the goal", xmax: 0.08, ymax: 1.0, xfmt: (v) => (100 * v).toFixed(0) + "%", legendRows: 2 });
-  const cap = document.getElementById("cap-s2");
-  cap.innerHTML = net === "lidar"
-    ? "<b>Fig. 5.</b> The risk MPC stays under the dotted line (worst: 2 of 91 at \u03b4 = 0.2); the baselines collide 2, 7 and 7 times at \u03c4 = 0.1, 0.3 and 0.5."
-    : "<b>Fig. 5.</b> FB-OCC over-predicts occupancy, so every planner turns cautious: no collisions in 1,638 runs.";
-  if (stage2.seen) { a(); b(); } else onVisible(document.getElementById("chart-s2"), () => { stage2.seen = true; a(); b(); });
+  const pick = (k, v) => byMode(rows, k, (r) => (k === "risk" ? r.variant === v : true));
+  const series = [
+    ...["risk", "sparrows", "armtd"].map((k) => ({
+      key: k, color: COL[k], label: k === "risk" ? "Risk MPC, path scale (\u03b4)" : NAME[k],
+      pts: pick(k, "path").map((r) => ({ x: r.param, y: r.reach,
+        tip: `${k === "risk" ? "\u03b4" : "\u03c4"} = ${r.param}: reached ${pct(r.reach)}, ${r.collisions}/${r.n} collided` })),
+    })),
+    { key: "cal", color: COL.risk, dashed: true, label: "Risk MPC, temperature only",
+      pts: pick("risk", "cal").map((r) => ({ x: r.param, y: r.reach, tip: `\u03b4 = ${r.param} (temperature only): reached ${pct(r.reach)}` })) },
+  ];
+  const a = lineChart(document.getElementById("chart-s2"), { series, xlab: "planner setting (\u03b4 or \u03c4)",
+    ylab: "fraction reaching the goal", xmax: 0.72, ymax: 1.0, xfmt: (v) => v.toFixed(1), legendRows: 2 });
+  document.getElementById("cap-s2").innerHTML = net === "lidar"
+    ? "<b>Fig. 6.</b> LiDAR map: with the fitted path scale the risk MPC finishes 95% of runs at \u03b4 = 0.2, as often as the baselines at \u03c4 = 0.2; temperature scaling alone gives 85%."
+    : "<b>Fig. 6.</b> FB-OCC map: the camera network over-predicts occupancy, so every planner stalls more; the path scale lifts the risk MPC from 26% to 68% at \u03b4 = 0.2.";
+  if (stage2.seen) a(); else onVisible(document.getElementById("chart-s2"), () => { stage2.seen = true; a(); });
 }
 
 function ece() {
@@ -215,7 +208,7 @@ function ece() {
     { label: "FB-OCC", sub: "cell", values: [CAL.fbocc.ece_raw, CAL.fbocc.ece_cal, null] },
     { label: "FB-OCC", sub: "path", values: k.map((n) => pf[n].ece) },
   ];
-  const a = barChart(document.getElementById("chart-ece"), { groups, ymax: 0.32, ylab: "ECE (lower is better)",
+  const a = barChart(document.getElementById("chart-ece"), { groups, ymax: 0.36, ylab: "ECE (lower is better)",
     bars: [{ label: "raw", color: "#9aa3ac" }, { label: "temperature", color: "#56B4E9" }, { label: "+ path scale", color: COL.risk }] });
   onVisible(document.getElementById("chart-ece"), a);
 }

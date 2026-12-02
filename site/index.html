@@ -31,8 +31,8 @@
   <p>Most planners round the map to occupied or free at a threshold &tau;. Our MPC plans on the probabilities and keeps the whole drive's collision probability under a budget &delta; you choose.</p>
   <div class="cards">
     <div class="card"><div class="big">&le; &delta;</div><p>Observed collision rate stayed under the budget in every setting.</p></div>
-    <div class="card"><div class="big">0.3&ndash;36%</div><p>True risk of the threshold planners as &tau; goes from 0.05 to 0.5.</p></div>
-    <div class="card"><div class="big">66% &rarr; 95%</div><p>Real scenes finished at &delta; = 0.2 after fitting the risk model's correlation length.</p></div>
+    <div class="card"><div class="big">0.6&ndash;35%</div><p>True risk of the threshold planners as &tau; goes from 0.05 to 0.5.</p></div>
+    <div class="card"><div class="big">64% &rarr; 95%</div><p>Real scenes finished at &delta; = 0.2 after calibrating the map and fitting the risk model's correlation length.</p></div>
   </div>
   <div class="sim-slot" data-src="data/stage1_seed3.json"
        data-title="Same road, three planners. Tap &ldquo;sample a world&rdquo; to draw which obstacles exist."
@@ -66,7 +66,7 @@
 
 <section id="synthetic">
   <h2>Synthetic roads: only &delta; bounds the true risk</h2>
-  <p>200 roads whose obstacles each exist with a known probability, so every path's true risk is exact.</p>
+  <p>1,000 roads whose obstacles each exist with a known probability, so every path's true risk is exact.</p>
   <div class="chart-pair">
   <figure class="chart-fig">
     <div id="chart-dial" class="chart" role="img" aria-label="Each planner's setting against its true collision probability"></div>
@@ -77,36 +77,38 @@
     <figcaption><b>Fig. 4.</b> At low risk the baselines finish more often, but their risk is known only after the fact.</figcaption>
   </figure>
   </div>
+  <figure class="wide">
+    <img src="img/compare_miscalibration.png" alt="True risk of each planner on overconfident, calibrated and underconfident maps" loading="lazy">
+    <figcaption><b>Fig. 5.</b> On an overconfident map, &tau; = 0.1 jumps from 1.9% to 10.5% true risk; the risk MPC at &delta; = 0.05 rises to 4.7% and stays under its budget.</figcaption>
+  </figure>
 </section>
 
 <section id="nuscenes">
-  <h2>Real scenes: the budget holds</h2>
-  <p>91 nuScenes scenarios, planned on our LiDAR network and on FB-OCC, a camera network.</p>
+  <h2>Real scenes: nobody collides, so the question is progress</h2>
+  <p>96 nuScenes scenarios, planned on our LiDAR network and on FB-OCC, a camera network. Across 7,104 runs no planner touched a labeled obstacle.</p>
   <div class="tabs" role="tablist" aria-label="Occupancy network">
     <button role="tab" aria-selected="true" data-net="lidar">LiDAR U-Net</button>
     <button role="tab" aria-selected="false" data-net="fbocc">FB-OCC cameras</button>
   </div>
-  <div class="chart-pair">
   <figure class="chart-fig">
-    <div id="chart-s2" class="chart" role="img" aria-label="Collision rate against planner setting"></div>
+    <div id="chart-s2" class="chart" role="img" aria-label="Fraction reaching the goal at each planner setting"></div>
     <figcaption id="cap-s2"></figcaption>
   </figure>
-  <figure class="chart-fig">
-    <div id="chart-trade2" class="chart" role="img" aria-label="Reach against collision rate"></div>
-    <figcaption><b>Fig. 6.</b> With the fitted path scale, the risk MPC finishes about as often as the baselines without their collisions.</figcaption>
+  <div class="sim-slot" data-src="data/stage2_lidar_54.json" data-net="lidar"
+       data-title="At &tau; = 0.1 neither baseline moves; the risk MPC reaches the goal"
+       data-title-fbocc="Same scene on the FB-OCC map: every planner reaches the goal"
+       data-runs="risk:0.2,sparrows:0.1,armtd:0.1"></div>
+  <figure class="wide">
+    <img src="img/phantom_label.png" alt="Front camera with a labeled obstacle cell on a painted lane line, next to the Occ3D label map" loading="lazy">
+    <figcaption><b>Fig. 7.</b> Before filtering, every counted collision was this one label: a 0.4 m cell on a painted lane line. We now drop isolated one-layer label specks.</figcaption>
   </figure>
-  </div>
-  <div class="sim-slot" data-src="data/stage2_lidar_125.json" data-net="lidar"
-       data-title="Both baselines hit an obstacle at &tau; = 0.3; the risk MPC doesn't"
-       data-title-fbocc="FB-OCC marks the road ahead occupied, so every planner stops"
-       data-runs="risk:0.2,sparrows:0.3,armtd:0.3"></div>
 </section>
 
 <section id="calibration">
   <h2>Calibration: per cell isn't enough</h2>
   <figure class="chart-fig">
     <div id="chart-ece" class="chart" role="img" aria-label="Calibration error at cell and path level for both networks"></div>
-    <figcaption><b>Fig. 7.</b> Calibration error, lower is better. Fitting the path scale helps both networks; temperature scaling alone fails on FB-OCC, which over-predicts occupancy.</figcaption>
+    <figcaption><b>Fig. 8.</b> Calibration error, lower is better. Fitting the path scale helps both networks; temperature scaling alone fails on FB-OCC, which over-predicts occupancy.</figcaption>
   </figure>
 </section>
 
@@ -114,7 +116,7 @@
   <h2>Limits</h2>
   <ul class="limits">
     <li>Observed risk sits well below &delta;; the budget is safe but not tight.</li>
-    <li>91 real scenarios give wide intervals (95% bounds up to 15%).</li>
+    <li>Zero real-scene collisions in 96 scenarios bounds each setting's rate only below about 4% (95%).</li>
     <li>Each scene is one frozen frame, and FB-OCC trained on 6 of the 10 scenes.</li>
   </ul>
 </section>
