@@ -71,10 +71,12 @@ def check_counts(run):
     r = [x for x in o if x["replay_collided"]]
     speck = sum(x["blob_cells"] <= 1 and x["max_layers"] <= 1 for x in r)
     small = sum(x["blob_cells"] <= 2 for x in r)
+    thin = sum(x["blob_cells"] <= 2 and x["max_layers"] <= 1 for x in r)
     cls = collections.Counter(k for x in r for k in x["classes"])
     cls = ", ".join(f"{k} {v}" for k, v in cls.most_common())
     return (f"Collision check: {len(o)} colliding runs replayed, {len(r)} collide again, {speck} on a one-cell "
-            f"one-layer label, {small} on an obstacle blob of at most two cells. Hit runs by Occ3D class: {cls}.")
+            f"one-layer label, {small} on an obstacle blob of at most two cells ({thin} of them one layer tall, "
+            f"possible label noise). Hit runs by Occ3D class: {cls}.")
 
 
 def main():
