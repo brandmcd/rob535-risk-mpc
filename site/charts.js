@@ -194,9 +194,42 @@ export function stage2(net) {
   const a = lineChart(document.getElementById("chart-s2"), { series, xlab: "planner setting (\u03b4 or \u03c4)",
     ylab: "fraction reaching the goal", xmax: 0.72, ymax: 1.0, xfmt: (v) => v.toFixed(1), legendRows: 2 });
   document.getElementById("cap-s2").innerHTML = net === "lidar"
-    ? "<b>Fig. 6.</b> LiDAR map: with the fitted path scale the risk MPC finishes 95% of runs at \u03b4 = 0.2, as often as the baselines at \u03c4 = 0.2; temperature scaling alone gives 85%."
-    : "<b>Fig. 6.</b> FB-OCC map: the camera network over-predicts occupancy, so every planner stalls more; the path scale lifts the risk MPC from 26% to 68% at \u03b4 = 0.2.";
+    ? "<b>Fig. 8.</b> LiDAR map: with the fitted path scale the risk MPC finishes 95% of runs at \u03b4 = 0.2, as often as the baselines at \u03c4 = 0.2; temperature scaling alone gives 85%."
+    : "<b>Fig. 8.</b> FB-OCC map: the camera network over-predicts occupancy, so every planner stalls more; the path scale lifts the risk MPC from 26% to 68% at \u03b4 = 0.2.";
   if (stage2.seen) a(); else onVisible(document.getElementById("chart-s2"), () => { stage2.seen = true; a(); });
+}
+
+let HARD = {};
+
+export function harder(key) {
+  const T = HARD[key];
+  if (!T) return;
+  const rows = T.sampled;
+  const lab = (k) => (k === "risk" ? "Risk MPC, path scale (δ)" : NAME[k]);
+  const sym = (k) => (k === "risk" ? "δ" : "τ");
+  const pick = (k) => byMode(rows, k, (r) => (k === "risk" ? r.variant === "path" : true));
+  const rate = ["risk", "sparrows", "armtd"].map((k) => ({
+    key: k, color: COL[k], label: lab(k),
+    pts: pick(k).map((r) => ({ x: r.param, y: r.rate, lo: r.lo, hi: r.hi,
+      tip: `${sym(k)} = ${r.param}: ${r.collisions}/${r.n} collided (${pct(r.rate)})` })),
+  }));
+  const ymax = Math.max(0.12, Math.ceil(Math.max(...rows.filter((r) => r.mode !== "risk" || r.variant === "path").map((r) => r.hi)) * 20) / 20);
+  const a = lineChart(document.getElementById("chart-h1"), { series: rate, xlab: "planner setting (δ or τ)",
+    ylab: "observed collision rate", xmax: 0.72, ymax, ref: "rate = δ", xfmt: (v) => v.toFixed(1), legendRows: 2 });
+  const trade = ["risk", "sparrows", "armtd"].map((k) => ({
+    key: k, color: COL[k], label: lab(k),
+    pts: pick(k).map((r) => ({ x: r.rate, y: r.reach,
+      tip: `${sym(k)} = ${r.param}: ${pct(r.rate)} collided, ${pct(r.reach)} reached` })),
+  }));
+  const xm = Math.ceil(Math.max(...trade.flatMap((s) => s.pts.map((p) => p.x))) * 20) / 20;
+  const b = lineChart(document.getElementById("chart-h2"), { series: trade, xlab: "observed collision rate",
+    ylab: "fraction reaching the goal", xmax: xm, ymax: 1.0, xfmt: (v) => (100 * v).toFixed(0) + "%", legendRows: 2 });
+  const n = rows[0].n;
+  document.getElementById("cap-h1").innerHTML = `<b>Fig. 6.</b> ${T.title}, ${n} goals per setting, 95% Wilson intervals. The risk MPC stays under the dotted line; the baselines collide even at τ = 0.05.`;
+  document.getElementById("cap-h2").innerHTML = key === "lidar"
+    ? "<b>Fig. 7.</b> At 1.6% collisions the risk MPC reaches 66% of the goals; the baselines reach 38% and 33%. Above about 7% the curves meet."
+    : `<b>Fig. 7.</b> ${T.title}: where the curves overlap the baselines finish slightly more often, but only the risk MPC gets under 2% collisions.`;
+  if (harder.seen) { a(); b(); } else onVisible(document.getElementById("chart-h1"), () => { harder.seen = true; a(); b(); });
 }
 
 function ece() {
@@ -216,7 +249,9 @@ function ece() {
 export async function initCharts() {
   [S, CAL.lidar, CAL.fbocc] = await Promise.all(["data/summary.json", "data/calib_lidar.json", "data/calib_fbocc.json"]
     .map((u) => fetch(u).then((r) => r.json())));
+  HARD = await fetch("data/harder.json").then((r) => r.json());
   stage1();
+  harder("lidar");
   stage2("lidar");
   ece();
 }

@@ -30,9 +30,9 @@
   <p class="q">When a car plans on a learned occupancy map, does it get the collision rate it asked for?</p>
   <p>Most planners round the map to occupied or free at a threshold &tau;. Our MPC plans on the probabilities and keeps the whole drive's collision probability under a budget &delta; you choose.</p>
   <div class="cards">
-    <div class="card"><div class="big">&le; &delta;</div><p>Observed collision rate stayed under the budget in every setting.</p></div>
+    <div class="card"><div class="big">&le; &delta;</div><p>Observed collision rate stayed under the budget in every setting, on synthetic and real scenes.</p></div>
     <div class="card"><div class="big">0.6&ndash;35%</div><p>True risk of the threshold planners as &tau; goes from 0.05 to 0.5.</p></div>
-    <div class="card"><div class="big">64% &rarr; 95%</div><p>Real scenes finished at &delta; = 0.2 after calibrating the map and fitting the risk model's correlation length.</p></div>
+    <div class="card"><div class="big">66% vs 38%</div><p>Real-scene goals reached at the same 1.6% collision rate: risk MPC against a &tau; = 0.05 threshold (LiDAR map).</p></div>
   </div>
   <div class="sim-slot" data-src="data/stage1_seed3.json"
        data-title="Same road, three planners. Tap &ldquo;sample a world&rdquo; to draw which obstacles exist."
@@ -83,9 +83,28 @@
   </figure>
 </section>
 
+<section id="harder">
+  <h2>Real scenes, goals near obstacles: only &delta; bounds the collision rate</h2>
+  <p>Each run starts at a recorded nuScenes pose and drives to a goal 10&ndash;25 m ahead whose straight line passes within 2 m of a labeled obstacle. Every goal is reachable on the labels, so a collision is the planner's doing. 794 of 810 collisions repeat on a second machine, all on labeled objects.</p>
+  <div class="tabs" role="tablist" aria-label="Network and scenes">
+    <button role="tab" aria-selected="true" data-hset="lidar">LiDAR, mini</button>
+    <button role="tab" aria-selected="false" data-hset="fbocc">FB-OCC, mini</button>
+  </div>
+  <div class="chart-pair">
+  <figure class="chart-fig">
+    <div id="chart-h1" class="chart" role="img" aria-label="Observed collision rate at each planner setting"></div>
+    <figcaption id="cap-h1"></figcaption>
+  </figure>
+  <figure class="chart-fig">
+    <div id="chart-h2" class="chart" role="img" aria-label="Fraction reaching the goal against observed collision rate"></div>
+    <figcaption id="cap-h2"></figcaption>
+  </figure>
+  </div>
+</section>
+
 <section id="nuscenes">
-  <h2>Real scenes: nobody collides, so the question is progress</h2>
-  <p>96 nuScenes scenarios, planned on our LiDAR network and on FB-OCC, a camera network. Across 7,104 runs no planner touched a labeled obstacle.</p>
+  <h2>Real scenes, recorded goals: nobody collides, so the question is progress</h2>
+  <p>With the goal set to where the recorded car was 4 s later, the path is already known to be clear. Across 7,104 runs on 96 nuScenes scenarios and two networks, no planner touched a labeled obstacle.</p>
   <div class="tabs" role="tablist" aria-label="Occupancy network">
     <button role="tab" aria-selected="true" data-net="lidar">LiDAR U-Net</button>
     <button role="tab" aria-selected="false" data-net="fbocc">FB-OCC cameras</button>
@@ -100,7 +119,7 @@
        data-runs="risk:0.2,sparrows:0.1,armtd:0.1"></div>
   <figure class="wide">
     <img src="img/phantom_label.png" alt="Front camera with a labeled obstacle cell on a painted lane line, next to the Occ3D label map" loading="lazy">
-    <figcaption><b>Fig. 7.</b> Before filtering, every counted collision was this one label: a 0.4 m cell on a painted lane line. We now drop isolated one-layer label specks.</figcaption>
+    <figcaption><b>Fig. 9.</b> Before filtering, every counted collision was this one label: a 0.4 m cell on a painted lane line. We now drop isolated one-layer label specks.</figcaption>
   </figure>
 </section>
 
@@ -108,7 +127,7 @@
   <h2>Calibration: per cell isn't enough</h2>
   <figure class="chart-fig">
     <div id="chart-ece" class="chart" role="img" aria-label="Calibration error at cell and path level for both networks"></div>
-    <figcaption><b>Fig. 8.</b> Calibration error, lower is better. Fitting the path scale helps both networks; temperature scaling alone fails on FB-OCC, which over-predicts occupancy.</figcaption>
+    <figcaption><b>Fig. 10.</b> Calibration error, lower is better. Fitting the path scale helps both networks; temperature scaling alone fails on FB-OCC, which over-predicts occupancy.</figcaption>
   </figure>
 </section>
 
@@ -116,8 +135,8 @@
   <h2>Limits</h2>
   <ul class="limits">
     <li>Observed risk sits well below &delta;; the budget is safe but not tight.</li>
-    <li>Zero real-scene collisions in 96 scenarios bounds each setting's rate only below about 4% (95%).</li>
-    <li>Each scene is one frozen frame, and FB-OCC trained on 6 of the 10 scenes.</li>
+    <li>The near-obstacle goals are chosen to be hard, so their collision rates are higher than lane following would give.</li>
+    <li>Each scene is one frozen frame. FB-OCC trained on 6 of the 10 mini scenes; the val scenes remove that overlap.</li>
   </ul>
 </section>
 

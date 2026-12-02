@@ -326,7 +326,71 @@ def nusc_closed_loop():
     save(fig, "nusc_closed_loop_paper")
 
 
+# ---------------------------------------------------------------- nuScenes, harder goals
+
+def merged(base):
+    """nusc.csv in base, else the per-setting parts written by the Great Lakes array."""
+    import glob
+    if os.path.exists(f"{base}/nusc.csv"):
+        return read(f"{base}/nusc.csv")
+    parts = sorted(glob.glob(f"{base}/parts/nusc_*.csv"))
+    return read(*parts) if parts else None
+
+
+def nusc_harder():
+    """Sampled goals (rmpc/goals.py): observed collision rate against the setting, and goal
+    reach against the collision rate, one column per network and scene set.
+
+    The risk MPC is drawn with temperature and path scaling only; the other two map variants
+    are reported in the text. A column is skipped while its runs are incomplete.
+    """
+    sets = [("LiDAR network, mini", "results/goals_sampled/lidar"),
+            ("FB-OCC, mini", "results/goals_sampled/fbocc"),
+            ("FB-OCC, val (held out)", "results/fbocc_val_goals_sampled")]
+    data = []
+    for title, base in sets:
+        df = merged(base)
+        if df is None:
+            continue
+        t = nusc_table(df)
+        t = t[(t["mode"] != "risk") | (t.variant == "path")]
+        if t[t["mode"] == "risk"].param.nunique() < 7 or t[t["mode"] != "risk"].param.nunique() < 8:
+            print(f"nusc_harder_paper: skipping {title}, incomplete")
+            continue
+        data.append((title, t))
+        print(f"nusc_harder_paper {title}\n" + t[["mode", "param", "n", "collisions", "rate", "hi", "reach"]].round(4).to_string(index=False))
+    m = len(data)
+    fig, ax = plt.subplots(2, m, figsize=(TEXT_W, 3.45), squeeze=False)
+    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.11, top=0.94, wspace=0.28, hspace=0.5)
+    ymax = max(float(t.hi.max()) for _, t in data)
+    for k, (title, t) in enumerate(data):
+        a, b = ax[0, k], ax[1, k]
+        a.plot([0, 0.5], [0, 0.5], "k:", lw=0.7)
+        for mode, (c, mk, mfc, ls, name) in PLANNERS.items():
+            s = t[t["mode"] == mode].sort_values("param")
+            a.errorbar(s.param, s.rate, yerr=[s.rate - s.lo, s.hi - s.rate], fmt=mk, ls=ls, color=c, mfc=mfc,
+                       mew=0.7, ms=MS, lw=LW, elinewidth=ELW, ecolor=light(c), zorder=3 if mode == "risk" else 2)
+            b.plot(s.rate, s.reach, mk, ls=ls, color=c, mfc=mfc, mew=0.7, ms=MS, lw=LW, zorder=3 if mode == "risk" else 2)
+        a.set(xlim=(0, 0.72), ylim=(0, min(0.5, ymax * 1.1)), xticks=[0, 0.2, 0.4, 0.6])
+        a.set_title(title, fontsize=FS + 1)
+        b.set(xlim=(0, None), ylim=(0, 1.02))
+        panel_letter(a, "(" + "abcdef"[k] + ")")
+        panel_letter(b, "(" + "abcdef"[m + k] + ")")
+        a.set_xlabel(r"planner setting ($\delta$ or $\tau$)")
+        b.set_xlabel("observed collision rate")
+    ax[0, 0].set_ylabel("observed collision rate")
+    ax[1, 0].set_ylabel("fraction reaching the goal")
+    note(ax[0, 0], r"$y=\delta$", (0.17, min(0.5, ymax * 1.1) * 0.93), ha="left", va="top")
+    handles = [Line2D([], [], marker=mk, ls=ls, color=c, mfc=mfc, mew=0.7, ms=MS, lw=LW,
+                      label=name + (" (temperature + path scale)" if mode == "risk" else ""))
+               for mode, (c, mk, mfc, ls, name) in PLANNERS.items()]
+    fig.legend(handles=handles, loc="upper center", ncol=3, frameon=False, fontsize=FS, bbox_to_anchor=(0.5, 1.005))
+    fig.subplots_adjust(top=0.865)
+    save(fig, "nusc_harder_paper")
+
+
 if __name__ == "__main__":
     synthetic_tradeoff()
     nusc_calibration()
     nusc_closed_loop()
+    nusc_harder()

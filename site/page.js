@@ -1,4 +1,9 @@
-import { initCharts, stage2 } from "./charts.js";
+import { initCharts, stage2, harder } from "./charts.js";
+
+document.querySelectorAll(".tabs button[data-hset]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".tabs button[data-hset]").forEach((x) => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+  harder(b.dataset.hset);
+}));
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -8,8 +13,8 @@ document.querySelectorAll(".card").forEach((c, i) => { c.style.transitionDelay =
 
 // Network tabs switch the stage 2 charts and the stage 2 viewers.
 const viewers = new Map();
-document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
-  document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+document.querySelectorAll(".tabs button[data-net]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".tabs button[data-net]").forEach((x) => x.setAttribute("aria-selected", x === b ? "true" : "false"));
   const net = b.dataset.net;
   stage2(net);
   document.querySelectorAll(".sim-slot[data-net]").forEach((slot) => {
