@@ -1,4 +1,5 @@
-"""Figures and summary tables from results/synthetic.csv and results/nusc.csv.
+"""Figures and summary tables from results/synthetic*.csv and results/nusc*.csv, plus the
+FB-OCC stage 2 results in results/fbocc/ when present.
 
     python experiments/plots.py
 """
@@ -18,6 +19,18 @@ from rmpc.calib import wilson  # noqa: E402
 
 os.makedirs("figures", exist_ok=True)
 summary = {}
+PLANNERS = [("risk", "C0", "o", "risk-budgeted MPC (delta)"), ("sparrows", "C4", "s", "SPARROWS-style (tau)"),
+            ("armtd", "C2", "D", "ARMTD-style (tau)")]
+# nuScenes mini scenes the FB-OCC checkpoint never trained on: 0103, 0553, 0796, 0916
+CLEAN_SCENES = [1, 2, 5, 6]
+
+
+def read(*paths):
+    """Concatenate the CSVs that exist; runs before Dec 1 called the SPARROWS-style planner 'threshold'."""
+    dfs = [pd.read_csv(p) for p in paths if os.path.exists(p)]
+    df = pd.concat(dfs, ignore_index=True)
+    df["mode"] = df["mode"].replace({"threshold": "sparrows"})
+    return df
 
 
 def boot_ci(x, n=2000, seed=0):
@@ -28,7 +41,7 @@ def boot_ci(x, n=2000, seed=0):
 
 
 def synthetic():
-    df = pd.read_csv("results/synthetic.csv")
+    df = read("results/synthetic.csv", "results/synthetic_armtd.csv")
     base = df[df.map_T == 1.0]
     rows = []
     for (mode, param), g in base.groupby(["mode", "param"]):
@@ -41,10 +54,12 @@ def synthetic():
     summary["synthetic"] = t.round(4).to_dict("records")
 
     fig, ax = plt.subplots(1, 2, figsize=(11, 4.5))
-    for mode, c, mk in [("risk", "C0", "o"), ("threshold", "C3", "s")]:
+    for mode, c, mk, name in PLANNERS:
         s = t[t["mode"] == mode]
+        if s.empty:
+            continue
         ax[0].errorbar(s.true_risk, s.reach, xerr=[s.true_risk - s.lo, s.hi - s.true_risk], fmt=mk + "-",
-                       color=c, label="risk-budgeted MPC (delta)" if mode == "risk" else "threshold MPC (tau)")
+                       color=c, label=name)
         for _, r in s.iterrows():
             ax[0].annotate(f"{r.param:g}", (r.true_risk, r.reach), textcoords="offset points", xytext=(4, 4),
                            fontsize=8, color=c)
@@ -87,10 +102,7 @@ VARIANTS = [("raw", "C3", "raw net, l = 4 m"), ("cal", "C1", "temperature-scaled
             ("path", "C0", "temperature + path scale")]
 
 
-def nusc():
-    if not os.path.exists("results/nusc.csv"):
-        return
-    df = pd.read_csv("results/nusc.csv")
+def nusc_table(df):
     rows = []
     for (mode, param, var), g in df.groupby(["mode", "param", "variant"]):
         k, n = int(g.collided.sum()), len(g)
@@ -98,8 +110,16 @@ def nusc():
         rows.append(dict(mode=mode, param=param, variant=var, n=n, collisions=k, rate=k / n, lo=lo, hi=hi,
                          pred_risk=g.pred_risk.mean(), reach=g.reached.mean(), corr_len=g.corr_len.mean(),
                          time=g[g.reached == 1].time.mean(), path_len=g.path_len.mean()))
-    t = pd.DataFrame(rows)
-    summary["nusc"] = t.round(4).to_dict("records")
+    return pd.DataFrame(rows)
+
+
+def nusc(paths=("results/nusc.csv", "results/nusc_armtd.csv"), tag="", net="LiDAR net"):
+    if not os.path.exists(paths[0]):
+        return
+    df = read(*paths)
+    t = nusc_table(df)
+    summary["nusc" + tag] = t.round(4).to_dict("records")
+    summary["nusc" + tag + "_clean_scenes"] = nusc_table(df[df.scene.isin(CLEAN_SCENES)]).round(4).to_dict("records")
     fig, ax = plt.subplots(1, 2, figsize=(11, 4.5))
     for var, c, name in VARIANTS:
         s = t[(t["mode"] == "risk") & (t.variant == var)]
@@ -112,26 +132,30 @@ def nusc():
     lim = [0, t[t["mode"] == "risk"].param.max() * 1.1]
     ax[0].plot(lim, lim, "k:", lw=0.8, label="budget")
     ax[0].set(xlabel="risk budget delta", ylabel="collision rate (Occ3D labels)",
-              title=f"Stage 2: nuScenes mini, {int(t.n.max())} scenarios")
+              title=f"Stage 2 ({net}): nuScenes mini, {int(t.n.max())} scenarios")
     ax[0].legend(fontsize=7)
-    s = t[t["mode"] == "threshold"]
-    ax[1].plot(s.rate, s.reach, "s-", color="C2", label="threshold MPC (tau)")
-    for _, r in s.iterrows():
-        ax[1].annotate(f"{r.param:g}", (r.rate, r.reach), textcoords="offset points", xytext=(4, 4), fontsize=8)
+    for mode, c, mk, name in PLANNERS[1:]:
+        s = t[t["mode"] == mode]
+        if s.empty:
+            continue
+        ax[1].plot(s.rate, s.reach, mk + "-", color=c, label=name)
+        for _, r in s.iterrows():
+            ax[1].annotate(f"{r.param:g}", (r.rate, r.reach), textcoords="offset points", xytext=(4, 4),
+                           fontsize=8, color=c)
     ax[1].set(xlabel="collision rate", ylabel="fraction reaching the goal", title="Stage 2: safety vs progress")
     ax[1].legend(fontsize=7)
     plt.tight_layout()
-    plt.savefig("figures/nusc_planning.png", dpi=150)
+    plt.savefig(f"figures/nusc_planning{tag}.png", dpi=150)
 
 
 PATH_EDGES = np.array([0, 0.02, 0.05, 0.1, 0.2, 0.4, 0.6, 0.8, 0.95, 1.0])
 
 
-def path_level():
-    if not os.path.exists("results/path_calib.npz"):
+def path_level(res="results", tag=""):
+    if not os.path.exists(f"{res}/path_calib.npz"):
         return
-    d = np.load("results/path_calib.npz")
-    with open("results/path_scale.json") as f:
+    d = np.load(f"{res}/path_calib.npz")
+    with open(f"{res}/path_scale.json") as f:
         sc = json.load(f)
     y, fold = d["collided"], d["fold"]
     s_fold = np.array([sc["H_max_cal"][str(f)] for f in fold])
@@ -159,14 +183,16 @@ def path_level():
            title=f"Path-level reliability, {len(y)} rollouts")
     ax.legend(fontsize=7)
     plt.tight_layout()
-    plt.savefig("figures/path_reliability.png", dpi=150)
-    summary["path_level"] = out
+    plt.savefig(f"figures/path_reliability{tag}.png", dpi=150)
+    summary["path_level" + tag] = out
 
 
 if __name__ == "__main__":
     synthetic()
     path_level()
     nusc()
+    path_level("results/fbocc", "_fbocc")
+    nusc(("results/fbocc/nusc.csv",), "_fbocc", "FB-OCC cameras")
     with open("results/summary.json", "w") as f:
         json.dump(summary, f, indent=1, default=float)
     for k, v in summary.items():
