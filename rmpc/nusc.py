@@ -63,16 +63,22 @@ def pose_matrix(rec):
 
 
 class NuScenes:
-    def __init__(self, root, occ_root, version="v1.0-mini"):
+    def __init__(self, root, occ_root, version="v1.0-mini", scene_names=None):
+        """scene_names keeps only those scenes (and their sample data), which keeps the
+        trainval tables small enough to hold in memory."""
         self.root, self.occ_root = root, occ_root
 
         def load(t):
             with open(os.path.join(root, version, t + ".json")) as f:
                 return json.load(f)
         self.scenes = load("scene")
-        self.samples = {s["token"]: s for s in load("sample")}
-        self.sd = {s["token"]: s for s in load("sample_data")}
-        self.ego = {e["token"]: e for e in load("ego_pose")}
+        if scene_names is not None:
+            self.scenes = [s for s in self.scenes if s["name"] in set(scene_names)]
+        keep = {s["token"] for s in self.scenes}
+        self.samples = {s["token"]: s for s in load("sample") if s["scene_token"] in keep}
+        self.sd = {s["token"]: s for s in load("sample_data") if s["sample_token"] in self.samples}
+        need = {s["ego_pose_token"] for s in self.sd.values()}
+        self.ego = {e["token"]: e for e in load("ego_pose") if e["token"] in need}
         self.cs = {c["token"]: c for c in load("calibrated_sensor")}
         self.scene_name = {s["token"]: s["name"] for s in self.scenes}
         self.lidar_key = {}

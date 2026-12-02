@@ -4,7 +4,9 @@ Goal is where the recorded car was 4 s later. Risk-MPC variants:
   raw:  raw probabilities, corr_len = 4 m
   cal:  temperature-scaled, corr_len = 4 m
   path: temperature-scaled, corr_len = 1 / s from path_calib.py
-Writes results/nusc.csv.
+--goals picks the goal set (rmpc/goals.py): recorded (default, as before), offset (lane
+change at 4 s and about 8 s) or sampled (10-25 m ahead, near obstacles when possible).
+--speed_scale multiplies the recorded start speed. Writes results/nusc.csv.
 
     python experiments/run_nusc.py --workers 3
 """
@@ -14,6 +16,7 @@ import json
 import os
 import sys
 import time
+from functools import partial
 from multiprocessing import Pool
 
 import numpy as np
@@ -21,34 +24,42 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from rmpc.calib import sigmoid  # noqa: E402
 from rmpc.maps import footprint_cells  # noqa: E402
+from rmpc.goals import make_goals  # noqa: E402
 from rmpc.nusc import ZOE, grid_of, usable  # noqa: E402
 from rmpc.sim import run_episode  # noqa: E402
 
 DELTAS = [0.02, 0.05, 0.1, 0.2]
 TAUS = [0.1, 0.3, 0.5]
 FIELDS = ["idx", "scene", "mode", "param", "variant", "T", "corr_len", "reached", "time", "path_len",
-          "pred_risk", "collided", "hit_cells", "fails", "over", "solve_time"]
+          "pred_risk", "collided", "hit_cells", "fails", "over", "solve_time", "goal_kind", "goal_tag",
+          "gx", "gy", "goal_clear"]
 D = {}
 
 
-def load(data, pred, scale_file="results/path_scale.json"):
+def load(data, pred, scale_file="results/path_scale.json", speed_scale=1.0):
     d, p = np.load(data), np.load(pred)
     if os.path.exists(scale_file):
         with open(scale_file) as f:
             D["scale"] = {int(k): v for k, v in json.load(f)["H_max_cal"].items() if k != "all"}
-    D.update(occ=d["occ"], seen=d["seen"], speed=d["speed"], goal=d["goal"], scene=d["scene"],
+    D.update(occ=d["occ"], seen=d["seen"], speed=d["speed"] * speed_scale, goal=d["goal"], scene=d["scene"],
+             track=d["track"],
              logits=p["logits"], fold=p["fold"], T=p["T"], usable=usable(d))
 
 
+def goals_of(i, kind):
+    return [(g, kind, tag, c) for g, tag, c in
+            make_goals(kind, D["occ"][i], D["seen"][i], D["goal"][i], D["track"][i], seed=i)]
+
+
 def run(job):
-    i, mode, param, variant = job
+    i, mode, param, variant, (goal, kind, tag, gclear) = job
     fold = int(D["fold"][i])
     T = float(D["T"][fold]) if variant in ("cal", "path") else 1.0
     corr_len = 1.0 / D["scale"][fold] if variant == "path" else 4.0
     p = sigmoid(D["logits"][i].astype(np.float32) / T)
     grid = grid_of(p)
     start = np.array([0.0, 0.0, 0.0, D["speed"][i]])
-    r = run_episode(grid, start, D["goal"][i], mode, param, car=ZOE, t_max=12.0, corr_len=corr_len)
+    r = run_episode(grid, start, goal, mode, param, car=ZOE, t_max=12.0, corr_len=corr_len)
     swept = footprint_cells(grid, r["poses"], ZOE)
     hits = int((swept & D["occ"][i]).sum())
     seg = np.diff(r["poses"][:, :2], axis=0)
@@ -56,7 +67,8 @@ def run(job):
                 T=round(T, 4), corr_len=round(corr_len, 3), reached=int(r["reached"]), time=round(r["time"], 2),
                 path_len=round(float(np.hypot(*seg.T).sum()), 2), pred_risk=round(r["pred_risk"], 5),
                 collided=int(hits > 0), hit_cells=hits, fails=r["fails"], over=r["over"],
-                solve_time=round(r["solve_time"], 4))
+                solve_time=round(r["solve_time"], 4), goal_kind=kind, goal_tag=tag,
+                gx=round(float(goal[0]), 2), gy=round(float(goal[1]), 2), goal_clear=round(float(gclear), 2))
 
 
 def main():
@@ -71,19 +83,24 @@ def main():
     ap.add_argument("--scale", default="results/path_scale.json", help="path scale from path_calib.py")
     ap.add_argument("--deltas", default=",".join(map(str, DELTAS)))
     ap.add_argument("--taus", default=",".join(map(str, TAUS)))
+    ap.add_argument("--goals", choices=["recorded", "offset", "sampled"], default="recorded")
+    ap.add_argument("--speed_scale", type=float, default=1.0)
     a = ap.parse_args()
-    load(a.data, a.pred, a.scale)
+    load(a.data, a.pred, a.scale, a.speed_scale)
     idx = np.where(D["usable"])[0]
     if a.limit:
         idx = idx[:a.limit]
     variants = ["raw", "cal"] + (["path"] if "scale" in D else [])
     deltas, taus = [float(x) for x in a.deltas.split(",")], [float(x) for x in a.taus.split(",")]
-    jobs = [(int(i), "risk", d, v) for i in idx for d in deltas for v in variants]
-    jobs += [(int(i), m, t, "raw") for i in idx for t in taus for m in ("sparrows", "armtd")]
+    with Pool(a.workers, initializer=load, initargs=(a.data, a.pred, a.scale, a.speed_scale)) as pool:
+        G = dict(zip(map(int, idx), pool.map(partial(goals_of, kind=a.goals), map(int, idx))))
+    print(sum(map(len, G.values())), "goals over", len(idx), "scenarios", flush=True)
+    jobs = [(int(i), "risk", d, v, g) for i in idx for g in G[int(i)] for d in deltas for v in variants]
+    jobs += [(int(i), m, t, "raw", g) for i in idx for g in G[int(i)] for t in taus for m in ("sparrows", "armtd")]
     jobs = [j for j in jobs if j[1] in a.modes.split(",")]
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     t0 = time.time()
-    with open(a.out, "a" if a.append else "w", newline="") as f, Pool(a.workers, initializer=load, initargs=(a.data, a.pred, a.scale)) as pool:
+    with open(a.out, "a" if a.append else "w", newline="") as f, Pool(a.workers, initializer=load, initargs=(a.data, a.pred, a.scale, a.speed_scale)) as pool:
         wr = csv.DictWriter(f, FIELDS)
         if not a.append:
             wr.writeheader()

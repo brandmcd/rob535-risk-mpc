@@ -22,8 +22,12 @@ def main():
     ap.add_argument("--out", default="data/stage2/samples.npz")
     ap.add_argument("--horizon", type=float, default=4.0)
     ap.add_argument("--min_dist", type=float, default=8.0)
+    ap.add_argument("--version", default="v1.0-mini")
+    ap.add_argument("--scenes", default="", help="file of scene names to keep (default: all)")
+    ap.add_argument("--no_feat", action="store_true", help="skip LiDAR features (camera-only runs)")
     a = ap.parse_args()
-    ns = NuScenes(a.root, a.occ)
+    names = open(a.scenes).read().split() if a.scenes else None
+    ns = NuScenes(a.root, a.occ, a.version, names)
     rec = {k: [] for k in ["token", "scene", "feat", "occ", "seen", "speed", "goal", "path_free",
                            "dist", "track"]}
     for si, sc in enumerate(ns.scenes):
@@ -37,7 +41,7 @@ def main():
             track = np.zeros((100, 3))
             track[:len(poses)] = poses[:100]
             track[len(poses):] = poses[min(len(poses), 100) - 1]
-            for k, v in [("token", tok), ("scene", si), ("feat", ns.bev_features(tok).astype(np.float16)),
+            for k, v in [("token", tok), ("scene", si), ("feat", np.zeros(0, np.float16) if a.no_feat else ns.bev_features(tok).astype(np.float16)),
                          ("occ", occ), ("seen", seen), ("speed", speed), ("goal", goal),
                          ("path_free", free and dist >= a.min_dist), ("dist", dist), ("track", track)]:
                 rec[k].append(v)
