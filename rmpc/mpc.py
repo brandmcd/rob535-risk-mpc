@@ -2,7 +2,12 @@
 
 mode="risk": sum_k G(front_k) * ds_k + R(front_N) <= budget, with G from
 maps.hazard_field, R the hazard-to-go, and budget what is left of -log(1 - delta).
-mode="threshold": three circles covering the car stay clear of cells with p > tau.
+mode="sparrows": three circles covering the car stay clear of cells with p > tau, at each knot
+(SPARROWS-style: a fixed set of spheres checked against the obstacles).
+mode="armtd": one box over the car's swept footprint between consecutive knots stays clear of
+cells with p > tau (ARMTD-style: one reachable set per time interval). field is then -clearance.
+The box is checked with BOX_DISKS disks centered on its long axis, sized so their union
+covers the box, each inflated by BOX_MARGIN.
 
 Both track a cost-to-go field. Fields are baked into lookup tables, so build one MPC per map.
 """
@@ -14,6 +19,8 @@ import numpy as np
 from .maps import Car
 
 FEAS_TOL = 1e-4
+BOX_MARGIN = 0.2   # same extra margin as the circles (sim.circle_radius)
+BOX_DISKS = 9
 
 
 class MPC:
@@ -56,9 +63,22 @@ class MPC:
                 f0, f1 = along(xk, car.rear_to_front), along(nxt, car.rear_to_front)
                 ds = 0.5 * (xk[3] + nxt[3]) * dt
                 risk += (0.25 * F(f0) + 0.5 * F(0.5 * (f0 + f1)) + 0.25 * F(f1)) * ds
-            else:
+            elif mode == "sparrows":
                 for off in (-car.length / 3, 0.0, car.length / 3):
                     cons.append(F(along(nxt, car.rear_to_center + off)))
+            elif mode == "armtd":
+                c0, c1 = along(xk, car.rear_to_center), along(nxt, car.rear_to_center)
+                th = 0.5 * (xk[2] + nxt[2])
+                fwd, left = ca.vertcat(ca.cos(th), ca.sin(th)), ca.vertcat(-ca.sin(th), ca.cos(th))
+                a = car.length / 2 + 0.25 * (xk[3] + nxt[3]) * dt            # half length, grown by travel
+                b = car.width / 2 + car.length / 4 * ca.sqrt((nxt[2] - xk[2]) ** 2 + 1e-8)   # and by turning
+                n = BOX_DISKS
+                r = ca.sqrt(b ** 2 + (a / (n - 1)) ** 2) + BOX_MARGIN       # disks this size cover the box
+                mid = 0.5 * (c0 + c1)
+                for i in np.linspace(-1.0, 1.0, n):
+                    cons.append(r + F(mid + i * a * fwd))
+            else:
+                raise ValueError(f"unknown mode {mode}")
         cost += 5.0 * C(along(X[:, N], car.rear_to_center))
         if mode == "risk":
             risk += R(along(X[:, N], car.rear_to_front))

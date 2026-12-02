@@ -35,7 +35,7 @@ def center(x, car):
 
 def run_episode(grid, start, goal, mode, param, car=Car(), t_max=20.0, goal_tol=2.0,
                 corr_len=4.0, route_clearance=0.5, hazard_kw=None, **mpc_kw):
-    """param is delta for mode='risk', tau for mode='threshold'.
+    """param is delta for mode='risk', tau for mode='sparrows' or 'armtd'.
 
     pred_risk = 1 - exp(-spent) is the map's own collision estimate for the driven path.
     """
@@ -44,8 +44,10 @@ def run_episode(grid, start, goal, mode, param, car=Car(), t_max=20.0, goal_tol=
         field = haz
         cell_cost = 1.0 + KAPPA * haz
     else:
-        field = circle_radius(car) - clearance(grid, param)   # <= 0 keeps each circle clear
-        cell_cost = np.where(field > 0, BLOCKED, np.where(field > -route_clearance, 3.0, 1.0))
+        clear = clearance(grid, param)
+        circ = circle_radius(car) - clear      # <= 0 keeps each circle clear
+        field = circ if mode == "sparrows" else -clear
+        cell_cost = np.where(circ > 0, BLOCKED, np.where(circ > -route_clearance, 3.0, 1.0))
     ctg, pred = cost_to_go(grid, cell_cost, goal)
     rtg = cost_to_go(grid, haz + 1e-5, goal)[0] if mode == "risk" else None
     mpc = MPC(grid.xs, grid.ys, mode, field, ctg, car=car, eps=0.0, risk_to_go=rtg, **mpc_kw)

@@ -54,7 +54,8 @@ def jobs(n_maps, corrections):
         for d in DELTAS:
             yield seed, "risk", d, 1.0, 1.0
         for t in TAUS:
-            yield seed, "threshold", t, 1.0, 1.0
+            yield seed, "sparrows", t, 1.0, 1.0
+            yield seed, "armtd", t, 1.0, 1.0
         for T in MISCAL_T:
             yield seed, "risk", MISCAL_DELTA, T, 1.0
             yield seed, "risk", MISCAL_DELTA, T, corrections[T]
@@ -85,15 +86,18 @@ def main():
     ap.add_argument("--maps", type=int, default=200)
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--out", default="results/synthetic.csv")
+    ap.add_argument("--modes", default="risk,sparrows,armtd", help="comma-separated planners to run")
+    ap.add_argument("--append", action="store_true", help="add rows to --out instead of overwriting it")
     a = ap.parse_args()
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     corrections = {T: fit_correction(T) for T in MISCAL_T}
     print("fitted correction temperatures:", corrections, flush=True)
-    todo = list(jobs(a.maps, corrections))
+    todo = [j for j in jobs(a.maps, corrections) if j[1] in a.modes.split(",")]
     t0 = time.time()
-    with open(a.out, "w", newline="") as f, Pool(a.workers) as pool:
+    with open(a.out, "a" if a.append else "w", newline="") as f, Pool(a.workers) as pool:
         wr = csv.DictWriter(f, FIELDS)
-        wr.writeheader()
+        if not a.append:
+            wr.writeheader()
         for i, row in enumerate(pool.imap_unordered(run, todo, chunksize=4)):
             wr.writerow(row)
             if i % 100 == 0:
