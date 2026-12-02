@@ -1,0 +1,6883 @@
+[
+ {
+  "idx": 42,
+  "scene": "scene-0103",
+  "token": "700c1a25559b4433be532de3475e58a9",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 14,
+  "max_layers": 4,
+  "blob_cells": 339,
+  "classes": {
+   "manmade": 32
+  },
+  "hit_xy": [
+   7.7,
+   9.8
+  ],
+  "reached": false
+ },
+ {
+  "idx": 43,
+  "scene": "scene-0103",
+  "token": "747aa46b9a4641fe90db05d97db2acea",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 72,
+  "classes": {
+   "car": 1
+  },
+  "hit_xy": [
+   17.8,
+   3.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 43,
+  "scene": "scene-0103",
+  "token": "747aa46b9a4641fe90db05d97db2acea",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 3,
+  "blob_cells": 72,
+  "classes": {
+   "car": 4
+  },
+  "hit_xy": [
+   17.8,
+   3.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 43,
+  "scene": "scene-0103",
+  "token": "747aa46b9a4641fe90db05d97db2acea",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 72,
+  "classes": {
+   "car": 1
+  },
+  "hit_xy": [
+   17.8,
+   3.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 43,
+  "scene": "scene-0103",
+  "token": "747aa46b9a4641fe90db05d97db2acea",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 72,
+  "classes": {
+   "car": 1
+  },
+  "hit_xy": [
+   17.8,
+   3.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 42,
+  "scene": "scene-0103",
+  "token": "700c1a25559b4433be532de3475e58a9",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 11,
+  "max_layers": 4,
+  "blob_cells": 339,
+  "classes": {
+   "manmade": 27
+  },
+  "hit_xy": [
+   7.5,
+   9.7
+  ],
+  "reached": false
+ },
+ {
+  "idx": 42,
+  "scene": "scene-0103",
+  "token": "700c1a25559b4433be532de3475e58a9",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 14,
+  "max_layers": 4,
+  "blob_cells": 342,
+  "classes": {
+   "manmade": 33
+  },
+  "hit_xy": [
+   7.7,
+   9.6
+  ],
+  "reached": false
+ },
+ {
+  "idx": 43,
+  "scene": "scene-0103",
+  "token": "747aa46b9a4641fe90db05d97db2acea",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 72,
+  "classes": {
+   "car": 1
+  },
+  "hit_xy": [
+   17.8,
+   3.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 43,
+  "scene": "scene-0103",
+  "token": "747aa46b9a4641fe90db05d97db2acea",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 72,
+  "classes": {
+   "car": 1
+  },
+  "hit_xy": [
+   17.8,
+   3.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 44,
+  "scene": "scene-0103",
+  "token": "f4f86af4da3b49e79497deda5c5f223a",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 17,
+  "max_layers": 5,
+  "blob_cells": 455,
+  "classes": {
+   "manmade": 49
+  },
+  "hit_xy": [
+   10.1,
+   -9.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 47,
+  "scene": "scene-0103",
+  "token": "fa65a298c01f44e7a182bbf9e5fe3697",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 3,
+  "blob_cells": 9,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   9.6,
+   10.8
+  ],
+  "reached": false
+ },
+ {
+  "idx": 49,
+  "scene": "scene-0103",
+  "token": "b6b0d9f2f2e14a3aaa2c8aedeb1edb69",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 2,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   17.2,
+   9.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 49,
+  "scene": "scene-0103",
+  "token": "b6b0d9f2f2e14a3aaa2c8aedeb1edb69",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 2,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   17.2,
+   9.4
+  ],
+  "reached": false
+ },
+ {
+  "idx": 49,
+  "scene": "scene-0103",
+  "token": "b6b0d9f2f2e14a3aaa2c8aedeb1edb69",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 5,
+  "max_layers": 5,
+  "blob_cells": 62,
+  "classes": {
+   "car": 8,
+   "manmade": 5
+  },
+  "hit_xy": [
+   11.6,
+   8.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 49,
+  "scene": "scene-0103",
+  "token": "b6b0d9f2f2e14a3aaa2c8aedeb1edb69",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 2,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   17.2,
+   9.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 54,
+  "scene": "scene-0103",
+  "token": "b22fa0b3c34f47b6a360b60f35d5d567",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 2,
+  "blob_cells": 72,
+  "classes": {
+   "traffic_cone": 2
+  },
+  "hit_xy": [
+   8.6,
+   -6.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 126,
+  "scene": "scene-0655",
+  "token": "5f6cc6483988439a824cec99e28bb5b9",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 6
+  },
+  "hit_xy": [
+   6.9,
+   -7.5
+  ],
+  "reached": true
+ },
+ {
+  "idx": 126,
+  "scene": "scene-0655",
+  "token": "5f6cc6483988439a824cec99e28bb5b9",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 2
+  },
+  "hit_xy": [
+   6.8,
+   -7.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 130,
+  "scene": "scene-0655",
+  "token": "91d9058720eb4c25a172236e14e11085",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 5,
+  "blob_cells": 1,
+  "classes": {
+   "manmade": 5
+  },
+  "hit_xy": [
+   9.0,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 130,
+  "scene": "scene-0655",
+  "token": "91d9058720eb4c25a172236e14e11085",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 5,
+  "blob_cells": 1,
+  "classes": {
+   "manmade": 5
+  },
+  "hit_xy": [
+   9.0,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 130,
+  "scene": "scene-0655",
+  "token": "91d9058720eb4c25a172236e14e11085",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 5,
+  "blob_cells": 1,
+  "classes": {
+   "manmade": 5
+  },
+  "hit_xy": [
+   9.0,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 130,
+  "scene": "scene-0655",
+  "token": "91d9058720eb4c25a172236e14e11085",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 5,
+  "blob_cells": 1,
+  "classes": {
+   "manmade": 5
+  },
+  "hit_xy": [
+   9.0,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 130,
+  "scene": "scene-0655",
+  "token": "91d9058720eb4c25a172236e14e11085",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 5,
+  "blob_cells": 1,
+  "classes": {
+   "manmade": 5
+  },
+  "hit_xy": [
+   9.0,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 130,
+  "scene": "scene-0655",
+  "token": "91d9058720eb4c25a172236e14e11085",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 5,
+  "blob_cells": 1,
+  "classes": {
+   "manmade": 5
+  },
+  "hit_xy": [
+   9.0,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 130,
+  "scene": "scene-0655",
+  "token": "91d9058720eb4c25a172236e14e11085",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 5,
+  "blob_cells": 1,
+  "classes": {
+   "manmade": 5
+  },
+  "hit_xy": [
+   9.0,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 130,
+  "scene": "scene-0655",
+  "token": "91d9058720eb4c25a172236e14e11085",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 5,
+  "blob_cells": 1,
+  "classes": {
+   "manmade": 5
+  },
+  "hit_xy": [
+   9.0,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 131,
+  "scene": "scene-0655",
+  "token": "9768a199e4884a0db50d015703efe969",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   4.8,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 131,
+  "scene": "scene-0655",
+  "token": "9768a199e4884a0db50d015703efe969",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   4.8,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 131,
+  "scene": "scene-0655",
+  "token": "9768a199e4884a0db50d015703efe969",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   4.8,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 131,
+  "scene": "scene-0655",
+  "token": "9768a199e4884a0db50d015703efe969",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   4.8,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 131,
+  "scene": "scene-0655",
+  "token": "9768a199e4884a0db50d015703efe969",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   4.8,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 131,
+  "scene": "scene-0655",
+  "token": "9768a199e4884a0db50d015703efe969",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   4.8,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 131,
+  "scene": "scene-0655",
+  "token": "9768a199e4884a0db50d015703efe969",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   4.8,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 131,
+  "scene": "scene-0655",
+  "token": "9768a199e4884a0db50d015703efe969",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 4,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   5.0,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   10.2,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   10.2,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   10.2,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   10.2,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   10.2,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   10.2,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   10.2,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   10.2,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   10.0,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 10
+  },
+  "hit_xy": [
+   10.1,
+   -3.5
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   10.2,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 10
+  },
+  "hit_xy": [
+   10.1,
+   -3.5
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 10
+  },
+  "hit_xy": [
+   10.1,
+   -3.5
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   10.0,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   10.2,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 145,
+  "scene": "scene-0655",
+  "token": "0402e40724984f3b833496067d46c771",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 6
+  },
+  "hit_xy": [
+   6.6,
+   -7.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 145,
+  "scene": "scene-0655",
+  "token": "0402e40724984f3b833496067d46c771",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   6.6,
+   -6.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 161,
+  "scene": "scene-0757",
+  "token": "cd9964f8c3d34383b16e9c2997de1ed0",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 3,
+  "blob_cells": 133,
+  "classes": {
+   "vegetation": 3
+  },
+  "hit_xy": [
+   14.2,
+   6.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 161,
+  "scene": "scene-0757",
+  "token": "cd9964f8c3d34383b16e9c2997de1ed0",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 3,
+  "blob_cells": 133,
+  "classes": {
+   "vegetation": 3
+  },
+  "hit_xy": [
+   14.2,
+   6.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 161,
+  "scene": "scene-0757",
+  "token": "cd9964f8c3d34383b16e9c2997de1ed0",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 3,
+  "blob_cells": 133,
+  "classes": {
+   "vegetation": 8
+  },
+  "hit_xy": [
+   14.1,
+   6.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 161,
+  "scene": "scene-0757",
+  "token": "cd9964f8c3d34383b16e9c2997de1ed0",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 3,
+  "blob_cells": 1063,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   24.4,
+   -6.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 161,
+  "scene": "scene-0757",
+  "token": "cd9964f8c3d34383b16e9c2997de1ed0",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.1,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 3,
+  "blob_cells": 1063,
+  "classes": {
+   "manmade": 3
+  },
+  "hit_xy": [
+   24.2,
+   -6.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 161,
+  "scene": "scene-0757",
+  "token": "cd9964f8c3d34383b16e9c2997de1ed0",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 3,
+  "blob_cells": 133,
+  "classes": {
+   "vegetation": 8
+  },
+  "hit_xy": [
+   14.1,
+   6.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 163,
+  "scene": "scene-0757",
+  "token": "4a61e56dd1ee4c159cc595b52aa2a254",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 14,
+  "max_layers": 5,
+  "blob_cells": 134,
+  "classes": {
+   "manmade": 24,
+   "vegetation": 23
+  },
+  "hit_xy": [
+   8.1,
+   6.7
+  ],
+  "reached": true
+ },
+ {
+  "idx": 163,
+  "scene": "scene-0757",
+  "token": "4a61e56dd1ee4c159cc595b52aa2a254",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 11,
+  "max_layers": 5,
+  "blob_cells": 134,
+  "classes": {
+   "manmade": 16,
+   "vegetation": 20
+  },
+  "hit_xy": [
+   8.3,
+   6.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 163,
+  "scene": "scene-0757",
+  "token": "4a61e56dd1ee4c159cc595b52aa2a254",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 14,
+  "max_layers": 5,
+  "blob_cells": 134,
+  "classes": {
+   "manmade": 24,
+   "vegetation": 23
+  },
+  "hit_xy": [
+   8.1,
+   6.7
+  ],
+  "reached": true
+ },
+ {
+  "idx": 163,
+  "scene": "scene-0757",
+  "token": "4a61e56dd1ee4c159cc595b52aa2a254",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 7,
+  "max_layers": 5,
+  "blob_cells": 134,
+  "classes": {
+   "manmade": 9,
+   "vegetation": 14
+  },
+  "hit_xy": [
+   8.6,
+   6.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 163,
+  "scene": "scene-0757",
+  "token": "4a61e56dd1ee4c159cc595b52aa2a254",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 13,
+  "max_layers": 5,
+  "blob_cells": 134,
+  "classes": {
+   "manmade": 22,
+   "vegetation": 22
+  },
+  "hit_xy": [
+   8.2,
+   6.7
+  ],
+  "reached": true
+ },
+ {
+  "idx": 163,
+  "scene": "scene-0757",
+  "token": "4a61e56dd1ee4c159cc595b52aa2a254",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 7,
+  "max_layers": 5,
+  "blob_cells": 134,
+  "classes": {
+   "manmade": 9,
+   "vegetation": 14
+  },
+  "hit_xy": [
+   8.6,
+   6.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 169,
+  "scene": "scene-0757",
+  "token": "e122a34ec57c4edf8311b40c3f85f863",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 11,
+  "max_layers": 4,
+  "blob_cells": 39,
+  "classes": {
+   "manmade": 25
+  },
+  "hit_xy": [
+   18.4,
+   -14.1
+  ],
+  "reached": true
+ },
+ {
+  "idx": 169,
+  "scene": "scene-0757",
+  "token": "e122a34ec57c4edf8311b40c3f85f863",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 4,
+  "blob_cells": 39,
+  "classes": {
+   "manmade": 24
+  },
+  "hit_xy": [
+   18.5,
+   -14.1
+  ],
+  "reached": true
+ },
+ {
+  "idx": 169,
+  "scene": "scene-0757",
+  "token": "e122a34ec57c4edf8311b40c3f85f863",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 9,
+  "max_layers": 4,
+  "blob_cells": 39,
+  "classes": {
+   "manmade": 20
+  },
+  "hit_xy": [
+   18.4,
+   -15.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 169,
+  "scene": "scene-0757",
+  "token": "e122a34ec57c4edf8311b40c3f85f863",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 11,
+  "max_layers": 4,
+  "blob_cells": 39,
+  "classes": {
+   "manmade": 25
+  },
+  "hit_xy": [
+   18.4,
+   -14.1
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 2,
+  "blob_cells": 66,
+  "classes": {
+   "car": 3
+  },
+  "hit_xy": [
+   10.2,
+   -8.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 19
+  },
+  "hit_xy": [
+   16.6,
+   2.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 11,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 22
+  },
+  "hit_xy": [
+   16.7,
+   2.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 19
+  },
+  "hit_xy": [
+   16.6,
+   2.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 11,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 20
+  },
+  "hit_xy": [
+   16.6,
+   2.3
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 9,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 19
+  },
+  "hit_xy": [
+   16.9,
+   2.0
+  ],
+  "reached": false
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 5,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 13
+  },
+  "hit_xy": [
+   17.3,
+   1.7
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 20
+  },
+  "hit_xy": [
+   16.8,
+   2.1
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 20
+  },
+  "hit_xy": [
+   16.8,
+   2.1
+  ],
+  "reached": false
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 5,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 13
+  },
+  "hit_xy": [
+   17.3,
+   1.7
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 20
+  },
+  "hit_xy": [
+   16.8,
+   2.1
+  ],
+  "reached": false
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 6,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 15
+  },
+  "hit_xy": [
+   17.2,
+   1.8
+  ],
+  "reached": false
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 7,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 9
+  },
+  "hit_xy": [
+   9.4,
+   5.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 7,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 9
+  },
+  "hit_xy": [
+   9.4,
+   5.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 7,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 9
+  },
+  "hit_xy": [
+   9.4,
+   5.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 6,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   9.5,
+   5.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.1,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 6,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   9.5,
+   5.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 6,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   9.5,
+   5.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 7,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 9
+  },
+  "hit_xy": [
+   9.4,
+   5.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 7,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 9
+  },
+  "hit_xy": [
+   9.4,
+   5.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 7,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 9
+  },
+  "hit_xy": [
+   9.4,
+   5.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 7,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 9
+  },
+  "hit_xy": [
+   9.4,
+   5.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 6,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   9.5,
+   5.8
+  ],
+  "reached": false
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 7,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 9
+  },
+  "hit_xy": [
+   9.4,
+   5.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 7,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 9
+  },
+  "hit_xy": [
+   9.4,
+   5.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.1,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 6,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   9.5,
+   5.8
+  ],
+  "reached": false
+ },
+ {
+  "idx": 264,
+  "scene": "scene-0916",
+  "token": "9150678870764c1b87a649a25939c61b",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 5,
+  "max_layers": 3,
+  "blob_cells": 55,
+  "classes": {
+   "car": 13
+  },
+  "hit_xy": [
+   17.3,
+   -8.1
+  ],
+  "reached": true
+ },
+ {
+  "idx": 265,
+  "scene": "scene-0916",
+  "token": "8573a885a7cb41d185c05029eeb9a54e",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 2,
+  "blob_cells": 54,
+  "classes": {
+   "car": 2
+  },
+  "hit_xy": [
+   15.4,
+   -4.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 268,
+  "scene": "scene-0916",
+  "token": "8cd36e9531fb4eba8e6ac1d666c4641c",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 3,
+  "blob_cells": 15,
+  "classes": {
+   "vegetation": 3
+  },
+  "hit_xy": [
+   13.4,
+   -11.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 269,
+  "scene": "scene-0916",
+  "token": "7bebe3c9be714f02837f8617c56df122",
+  "mode": "risk",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 9,
+  "max_layers": 4,
+  "blob_cells": 51,
+  "classes": {
+   "car": 20
+  },
+  "hit_xy": [
+   23.5,
+   -5.3
+  ],
+  "reached": false
+ },
+ {
+  "idx": 269,
+  "scene": "scene-0916",
+  "token": "7bebe3c9be714f02837f8617c56df122",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 6,
+  "max_layers": 3,
+  "blob_cells": 51,
+  "classes": {
+   "car": 11
+  },
+  "hit_xy": [
+   23.6,
+   -5.4
+  ],
+  "reached": false
+ },
+ {
+  "idx": 269,
+  "scene": "scene-0916",
+  "token": "7bebe3c9be714f02837f8617c56df122",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 4,
+  "max_layers": 2,
+  "blob_cells": 51,
+  "classes": {
+   "car": 6
+  },
+  "hit_xy": [
+   23.7,
+   -5.7
+  ],
+  "reached": false
+ },
+ {
+  "idx": 269,
+  "scene": "scene-0916",
+  "token": "7bebe3c9be714f02837f8617c56df122",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 22,
+  "max_layers": 4,
+  "blob_cells": 51,
+  "classes": {
+   "car": 53
+  },
+  "hit_xy": [
+   23.3,
+   -5.9
+  ],
+  "reached": false
+ },
+ {
+  "idx": 270,
+  "scene": "scene-0916",
+  "token": "4b894442c95141f9affd731d9da7b43c",
+  "mode": "risk",
+  "variant": "cal",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 1,
+  "blob_cells": 99,
+  "classes": {
+   "car": 2
+  },
+  "hit_xy": [
+   14.4,
+   -11.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 270,
+  "scene": "scene-0916",
+  "token": "4b894442c95141f9affd731d9da7b43c",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 1,
+  "blob_cells": 99,
+  "classes": {
+   "car": 2
+  },
+  "hit_xy": [
+   14.4,
+   -11.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 271,
+  "scene": "scene-0916",
+  "token": "e00dc15130dc44e796687baadd076ae4",
+  "mode": "risk",
+  "variant": "path",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 3,
+  "blob_cells": 16,
+  "classes": {
+   "vegetation": 5
+  },
+  "hit_xy": [
+   5.6,
+   -10.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 42,
+  "scene": "scene-0103",
+  "token": "700c1a25559b4433be532de3475e58a9",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.1,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 223,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   8.6,
+   8.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 42,
+  "scene": "scene-0103",
+  "token": "700c1a25559b4433be532de3475e58a9",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 223,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   8.6,
+   8.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 45,
+  "scene": "scene-0103",
+  "token": "6832e717621341568c759151b5974512",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 5,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 5
+  },
+  "hit_xy": [
+   7.8,
+   9.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 45,
+  "scene": "scene-0103",
+  "token": "6832e717621341568c759151b5974512",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 5,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 5
+  },
+  "hit_xy": [
+   7.8,
+   9.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 45,
+  "scene": "scene-0103",
+  "token": "6832e717621341568c759151b5974512",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 5,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 5
+  },
+  "hit_xy": [
+   7.8,
+   9.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 44,
+  "scene": "scene-0103",
+  "token": "f4f86af4da3b49e79497deda5c5f223a",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 1,
+  "blob_cells": 4,
+  "classes": {
+   "manmade": 2
+  },
+  "hit_xy": [
+   10.6,
+   -5.6
+  ],
+  "reached": false
+ },
+ {
+  "idx": 45,
+  "scene": "scene-0103",
+  "token": "6832e717621341568c759151b5974512",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 68,
+  "classes": {
+   "car": 9
+  },
+  "hit_xy": [
+   21.5,
+   3.7
+  ],
+  "reached": true
+ },
+ {
+  "idx": 45,
+  "scene": "scene-0103",
+  "token": "6832e717621341568c759151b5974512",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 3,
+  "blob_cells": 68,
+  "classes": {
+   "car": 4
+  },
+  "hit_xy": [
+   21.6,
+   3.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 45,
+  "scene": "scene-0103",
+  "token": "6832e717621341568c759151b5974512",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 3,
+  "blob_cells": 68,
+  "classes": {
+   "car": 4
+  },
+  "hit_xy": [
+   21.6,
+   3.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 45,
+  "scene": "scene-0103",
+  "token": "6832e717621341568c759151b5974512",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 6,
+  "max_layers": 5,
+  "blob_cells": 68,
+  "classes": {
+   "car": 21
+  },
+  "hit_xy": [
+   21.7,
+   3.5
+  ],
+  "reached": true
+ },
+ {
+  "idx": 45,
+  "scene": "scene-0103",
+  "token": "6832e717621341568c759151b5974512",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 5,
+  "max_layers": 5,
+  "blob_cells": 68,
+  "classes": {
+   "car": 16
+  },
+  "hit_xy": [
+   21.7,
+   3.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 45,
+  "scene": "scene-0103",
+  "token": "6832e717621341568c759151b5974512",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 68,
+  "classes": {
+   "car": 1
+  },
+  "hit_xy": [
+   21.4,
+   3.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 44,
+  "scene": "scene-0103",
+  "token": "f4f86af4da3b49e79497deda5c5f223a",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 18,
+  "max_layers": 5,
+  "blob_cells": 446,
+  "classes": {
+   "manmade": 46
+  },
+  "hit_xy": [
+   10.6,
+   -10.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 48,
+  "scene": "scene-0103",
+  "token": "a98fba72bde9433fb882032d18aedb2e",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 3,
+  "blob_cells": 293,
+  "classes": {
+   "manmade": 3
+  },
+  "hit_xy": [
+   11.8,
+   13.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 48,
+  "scene": "scene-0103",
+  "token": "a98fba72bde9433fb882032d18aedb2e",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 3,
+  "blob_cells": 293,
+  "classes": {
+   "manmade": 3
+  },
+  "hit_xy": [
+   11.8,
+   13.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 49,
+  "scene": "scene-0103",
+  "token": "b6b0d9f2f2e14a3aaa2c8aedeb1edb69",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 5,
+  "max_layers": 3,
+  "blob_cells": 313,
+  "classes": {
+   "pedestrian": 7,
+   "manmade": 4
+  },
+  "hit_xy": [
+   16.4,
+   10.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 49,
+  "scene": "scene-0103",
+  "token": "b6b0d9f2f2e14a3aaa2c8aedeb1edb69",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 2,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 2
+  },
+  "hit_xy": [
+   17.0,
+   9.4
+  ],
+  "reached": false
+ },
+ {
+  "idx": 49,
+  "scene": "scene-0103",
+  "token": "b6b0d9f2f2e14a3aaa2c8aedeb1edb69",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.1,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 2,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   17.2,
+   9.4
+  ],
+  "reached": false
+ },
+ {
+  "idx": 49,
+  "scene": "scene-0103",
+  "token": "b6b0d9f2f2e14a3aaa2c8aedeb1edb69",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.1,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 2,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   17.2,
+   9.4
+  ],
+  "reached": false
+ },
+ {
+  "idx": 49,
+  "scene": "scene-0103",
+  "token": "b6b0d9f2f2e14a3aaa2c8aedeb1edb69",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.05,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 2,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   17.2,
+   9.4
+  ],
+  "reached": false
+ },
+ {
+  "idx": 49,
+  "scene": "scene-0103",
+  "token": "b6b0d9f2f2e14a3aaa2c8aedeb1edb69",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.05,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 2,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   17.2,
+   9.4
+  ],
+  "reached": false
+ },
+ {
+  "idx": 49,
+  "scene": "scene-0103",
+  "token": "b6b0d9f2f2e14a3aaa2c8aedeb1edb69",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 15,
+  "max_layers": 5,
+  "blob_cells": 311,
+  "classes": {
+   "manmade": 71
+  },
+  "hit_xy": [
+   9.9,
+   14.1
+  ],
+  "reached": false
+ },
+ {
+  "idx": 49,
+  "scene": "scene-0103",
+  "token": "b6b0d9f2f2e14a3aaa2c8aedeb1edb69",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 2,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 4
+  },
+  "hit_xy": [
+   17.2,
+   9.4
+  ],
+  "reached": false
+ },
+ {
+  "idx": 121,
+  "scene": "scene-0655",
+  "token": "2578329fc3ae484bb23ef766808f4be5",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 2,
+  "blob_cells": 158,
+  "classes": {
+   "car": 2
+  },
+  "hit_xy": [
+   21.4,
+   -10.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 121,
+  "scene": "scene-0655",
+  "token": "2578329fc3ae484bb23ef766808f4be5",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 2,
+  "blob_cells": 158,
+  "classes": {
+   "car": 4
+  },
+  "hit_xy": [
+   21.4,
+   -10.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 120,
+  "scene": "scene-0655",
+  "token": "5991fad3280c4f84b331536c32001a04",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 22,
+  "max_layers": 5,
+  "blob_cells": 49,
+  "classes": {
+   "car": 65
+  },
+  "hit_xy": [
+   25.6,
+   -8.1
+  ],
+  "reached": true
+ },
+ {
+  "idx": 120,
+  "scene": "scene-0655",
+  "token": "5991fad3280c4f84b331536c32001a04",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 16,
+  "max_layers": 5,
+  "blob_cells": 49,
+  "classes": {
+   "car": 40
+  },
+  "hit_xy": [
+   25.7,
+   -8.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 120,
+  "scene": "scene-0655",
+  "token": "5991fad3280c4f84b331536c32001a04",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 12,
+  "max_layers": 4,
+  "blob_cells": 49,
+  "classes": {
+   "car": 30
+  },
+  "hit_xy": [
+   25.6,
+   -8.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 120,
+  "scene": "scene-0655",
+  "token": "5991fad3280c4f84b331536c32001a04",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 9,
+  "max_layers": 3,
+  "blob_cells": 49,
+  "classes": {
+   "car": 22
+  },
+  "hit_xy": [
+   25.6,
+   -9.3
+  ],
+  "reached": true
+ },
+ {
+  "idx": 122,
+  "scene": "scene-0655",
+  "token": "8057958576034e51bac9bdc5740128d5",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 4,
+  "max_layers": 2,
+  "blob_cells": 47,
+  "classes": {
+   "car": 8
+  },
+  "hit_xy": [
+   26.4,
+   -11.2
+  ],
+  "reached": false
+ },
+ {
+  "idx": 120,
+  "scene": "scene-0655",
+  "token": "5991fad3280c4f84b331536c32001a04",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 14,
+  "max_layers": 5,
+  "blob_cells": 49,
+  "classes": {
+   "car": 36
+  },
+  "hit_xy": [
+   25.5,
+   -8.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 120,
+  "scene": "scene-0655",
+  "token": "5991fad3280c4f84b331536c32001a04",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 11,
+  "max_layers": 4,
+  "blob_cells": 49,
+  "classes": {
+   "car": 27
+  },
+  "hit_xy": [
+   25.5,
+   -9.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 122,
+  "scene": "scene-0655",
+  "token": "8057958576034e51bac9bdc5740128d5",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 6,
+  "max_layers": 2,
+  "blob_cells": 52,
+  "classes": {
+   "car": 10
+  },
+  "hit_xy": [
+   17.3,
+   -9.7
+  ],
+  "reached": true
+ },
+ {
+  "idx": 122,
+  "scene": "scene-0655",
+  "token": "8057958576034e51bac9bdc5740128d5",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 4,
+  "max_layers": 2,
+  "blob_cells": 52,
+  "classes": {
+   "car": 6
+  },
+  "hit_xy": [
+   17.3,
+   -9.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 123,
+  "scene": "scene-0655",
+  "token": "23799328f65843fc9e0c71f2bfbe90ef",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 2,
+  "blob_cells": 45,
+  "classes": {
+   "car": 5
+  },
+  "hit_xy": [
+   22.6,
+   -12.6
+  ],
+  "reached": false
+ },
+ {
+  "idx": 123,
+  "scene": "scene-0655",
+  "token": "23799328f65843fc9e0c71f2bfbe90ef",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 45,
+  "classes": {
+   "car": 1
+  },
+  "hit_xy": [
+   22.6,
+   -13.0
+  ],
+  "reached": false
+ },
+ {
+  "idx": 123,
+  "scene": "scene-0655",
+  "token": "23799328f65843fc9e0c71f2bfbe90ef",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 5,
+  "max_layers": 2,
+  "blob_cells": 45,
+  "classes": {
+   "car": 8
+  },
+  "hit_xy": [
+   22.5,
+   -12.4
+  ],
+  "reached": false
+ },
+ {
+  "idx": 123,
+  "scene": "scene-0655",
+  "token": "23799328f65843fc9e0c71f2bfbe90ef",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 2,
+  "blob_cells": 45,
+  "classes": {
+   "car": 3
+  },
+  "hit_xy": [
+   22.6,
+   -12.8
+  ],
+  "reached": false
+ },
+ {
+  "idx": 121,
+  "scene": "scene-0655",
+  "token": "2578329fc3ae484bb23ef766808f4be5",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 6
+  },
+  "hit_xy": [
+   26.2,
+   -7.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 121,
+  "scene": "scene-0655",
+  "token": "2578329fc3ae484bb23ef766808f4be5",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 25,
+  "max_layers": 4,
+  "blob_cells": 44,
+  "classes": {
+   "car": 66
+  },
+  "hit_xy": [
+   30.4,
+   -7.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 121,
+  "scene": "scene-0655",
+  "token": "2578329fc3ae484bb23ef766808f4be5",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 17,
+  "max_layers": 4,
+  "blob_cells": 44,
+  "classes": {
+   "car": 40
+  },
+  "hit_xy": [
+   30.5,
+   -7.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 121,
+  "scene": "scene-0655",
+  "token": "2578329fc3ae484bb23ef766808f4be5",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 6
+  },
+  "hit_xy": [
+   26.2,
+   -7.6
+  ],
+  "reached": false
+ },
+ {
+  "idx": 121,
+  "scene": "scene-0655",
+  "token": "2578329fc3ae484bb23ef766808f4be5",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 9,
+  "max_layers": 3,
+  "blob_cells": 44,
+  "classes": {
+   "car": 18
+  },
+  "hit_xy": [
+   30.7,
+   -7.4
+  ],
+  "reached": false
+ },
+ {
+  "idx": 121,
+  "scene": "scene-0655",
+  "token": "2578329fc3ae484bb23ef766808f4be5",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 5,
+  "max_layers": 2,
+  "blob_cells": 44,
+  "classes": {
+   "car": 8
+  },
+  "hit_xy": [
+   30.3,
+   -9.0
+  ],
+  "reached": false
+ },
+ {
+  "idx": 121,
+  "scene": "scene-0655",
+  "token": "2578329fc3ae484bb23ef766808f4be5",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.1,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 2,
+  "blob_cells": 44,
+  "classes": {
+   "car": 2
+  },
+  "hit_xy": [
+   30.2,
+   -9.8
+  ],
+  "reached": false
+ },
+ {
+  "idx": 121,
+  "scene": "scene-0655",
+  "token": "2578329fc3ae484bb23ef766808f4be5",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 18,
+  "max_layers": 4,
+  "blob_cells": 44,
+  "classes": {
+   "car": 45
+  },
+  "hit_xy": [
+   30.5,
+   -7.2
+  ],
+  "reached": false
+ },
+ {
+  "idx": 121,
+  "scene": "scene-0655",
+  "token": "2578329fc3ae484bb23ef766808f4be5",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 44,
+  "classes": {
+   "car": 19
+  },
+  "hit_xy": [
+   30.5,
+   -8.0
+  ],
+  "reached": false
+ },
+ {
+  "idx": 121,
+  "scene": "scene-0655",
+  "token": "2578329fc3ae484bb23ef766808f4be5",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 18,
+  "max_layers": 4,
+  "blob_cells": 44,
+  "classes": {
+   "car": 45
+  },
+  "hit_xy": [
+   30.5,
+   -7.2
+  ],
+  "reached": false
+ },
+ {
+  "idx": 121,
+  "scene": "scene-0655",
+  "token": "2578329fc3ae484bb23ef766808f4be5",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 44,
+  "classes": {
+   "car": 19
+  },
+  "hit_xy": [
+   30.5,
+   -8.0
+  ],
+  "reached": false
+ },
+ {
+  "idx": 121,
+  "scene": "scene-0655",
+  "token": "2578329fc3ae484bb23ef766808f4be5",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 25,
+  "max_layers": 4,
+  "blob_cells": 44,
+  "classes": {
+   "car": 66
+  },
+  "hit_xy": [
+   30.4,
+   -7.0
+  ],
+  "reached": false
+ },
+ {
+  "idx": 121,
+  "scene": "scene-0655",
+  "token": "2578329fc3ae484bb23ef766808f4be5",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 18,
+  "max_layers": 4,
+  "blob_cells": 44,
+  "classes": {
+   "car": 43
+  },
+  "hit_xy": [
+   30.5,
+   -7.3
+  ],
+  "reached": false
+ },
+ {
+  "idx": 121,
+  "scene": "scene-0655",
+  "token": "2578329fc3ae484bb23ef766808f4be5",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 9,
+  "max_layers": 3,
+  "blob_cells": 44,
+  "classes": {
+   "car": 17
+  },
+  "hit_xy": [
+   30.6,
+   -7.8
+  ],
+  "reached": false
+ },
+ {
+  "idx": 127,
+  "scene": "scene-0655",
+  "token": "c9304cf98aad4ff0bb5b0cff0aab65d2",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 1,
+  "blob_cells": 4,
+  "classes": {
+   "car": 3
+  },
+  "hit_xy": [
+   13.7,
+   -18.3
+  ],
+  "reached": true
+ },
+ {
+  "idx": 127,
+  "scene": "scene-0655",
+  "token": "c9304cf98aad4ff0bb5b0cff0aab65d2",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 1,
+  "blob_cells": 4,
+  "classes": {
+   "car": 3
+  },
+  "hit_xy": [
+   13.7,
+   -18.3
+  ],
+  "reached": true
+ },
+ {
+  "idx": 129,
+  "scene": "scene-0655",
+  "token": "5c85640c10d9485c86bf6eb44778c002",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 2,
+  "blob_cells": 137,
+  "classes": {
+   "car": 2
+  },
+  "hit_xy": [
+   18.6,
+   -9.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 129,
+  "scene": "scene-0655",
+  "token": "5c85640c10d9485c86bf6eb44778c002",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 2,
+  "blob_cells": 137,
+  "classes": {
+   "car": 2
+  },
+  "hit_xy": [
+   18.6,
+   -9.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 130,
+  "scene": "scene-0655",
+  "token": "91d9058720eb4c25a172236e14e11085",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 5,
+  "blob_cells": 1,
+  "classes": {
+   "manmade": 5
+  },
+  "hit_xy": [
+   9.0,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 130,
+  "scene": "scene-0655",
+  "token": "91d9058720eb4c25a172236e14e11085",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 5,
+  "blob_cells": 1,
+  "classes": {
+   "manmade": 5
+  },
+  "hit_xy": [
+   9.0,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 130,
+  "scene": "scene-0655",
+  "token": "91d9058720eb4c25a172236e14e11085",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 5,
+  "blob_cells": 1,
+  "classes": {
+   "manmade": 5
+  },
+  "hit_xy": [
+   9.0,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 130,
+  "scene": "scene-0655",
+  "token": "91d9058720eb4c25a172236e14e11085",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 5,
+  "blob_cells": 1,
+  "classes": {
+   "manmade": 5
+  },
+  "hit_xy": [
+   9.0,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 130,
+  "scene": "scene-0655",
+  "token": "91d9058720eb4c25a172236e14e11085",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 5,
+  "blob_cells": 1,
+  "classes": {
+   "manmade": 5
+  },
+  "hit_xy": [
+   9.0,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 130,
+  "scene": "scene-0655",
+  "token": "91d9058720eb4c25a172236e14e11085",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 5,
+  "blob_cells": 1,
+  "classes": {
+   "manmade": 5
+  },
+  "hit_xy": [
+   9.0,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 131,
+  "scene": "scene-0655",
+  "token": "9768a199e4884a0db50d015703efe969",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   4.8,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 131,
+  "scene": "scene-0655",
+  "token": "9768a199e4884a0db50d015703efe969",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   4.8,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 131,
+  "scene": "scene-0655",
+  "token": "9768a199e4884a0db50d015703efe969",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   4.8,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 131,
+  "scene": "scene-0655",
+  "token": "9768a199e4884a0db50d015703efe969",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   4.8,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 131,
+  "scene": "scene-0655",
+  "token": "9768a199e4884a0db50d015703efe969",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   4.8,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 131,
+  "scene": "scene-0655",
+  "token": "9768a199e4884a0db50d015703efe969",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   4.8,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 131,
+  "scene": "scene-0655",
+  "token": "9768a199e4884a0db50d015703efe969",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   4.8,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 131,
+  "scene": "scene-0655",
+  "token": "9768a199e4884a0db50d015703efe969",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   4.8,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 131,
+  "scene": "scene-0655",
+  "token": "9768a199e4884a0db50d015703efe969",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   4.8,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 131,
+  "scene": "scene-0655",
+  "token": "9768a199e4884a0db50d015703efe969",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 4,
+  "blob_cells": 2,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   4.8,
+   -3.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 10
+  },
+  "hit_xy": [
+   10.1,
+   -3.5
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 10
+  },
+  "hit_xy": [
+   10.1,
+   -3.5
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 10
+  },
+  "hit_xy": [
+   10.1,
+   -3.5
+  ],
+  "reached": true
+ },
+ {
+  "idx": 132,
+  "scene": "scene-0655",
+  "token": "39bc0a6b3692446d8ba3bde3d6a0774e",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 4,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 10
+  },
+  "hit_xy": [
+   10.1,
+   -3.5
+  ],
+  "reached": true
+ },
+ {
+  "idx": 134,
+  "scene": "scene-0655",
+  "token": "576f17c305324ed7bf460f0110617355",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 24,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   6.6,
+   -6.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 134,
+  "scene": "scene-0655",
+  "token": "576f17c305324ed7bf460f0110617355",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 24,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   6.6,
+   -6.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 133,
+  "scene": "scene-0655",
+  "token": "f6ef25ab02c0483b9df411ed84873f41",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 3,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 3
+  },
+  "hit_xy": [
+   37.4,
+   9.0
+  ],
+  "reached": false
+ },
+ {
+  "idx": 134,
+  "scene": "scene-0655",
+  "token": "576f17c305324ed7bf460f0110617355",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 24,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   6.6,
+   -6.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 136,
+  "scene": "scene-0655",
+  "token": "447c96d132e9494e8b03050e8dcae124",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.1,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   11.8,
+   -2.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 136,
+  "scene": "scene-0655",
+  "token": "447c96d132e9494e8b03050e8dcae124",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.1,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   11.8,
+   -2.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 136,
+  "scene": "scene-0655",
+  "token": "447c96d132e9494e8b03050e8dcae124",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 11
+  },
+  "hit_xy": [
+   11.9,
+   -2.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 136,
+  "scene": "scene-0655",
+  "token": "447c96d132e9494e8b03050e8dcae124",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 11
+  },
+  "hit_xy": [
+   11.9,
+   -2.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 136,
+  "scene": "scene-0655",
+  "token": "447c96d132e9494e8b03050e8dcae124",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 11
+  },
+  "hit_xy": [
+   11.9,
+   -2.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 136,
+  "scene": "scene-0655",
+  "token": "447c96d132e9494e8b03050e8dcae124",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 11
+  },
+  "hit_xy": [
+   11.9,
+   -2.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 136,
+  "scene": "scene-0655",
+  "token": "447c96d132e9494e8b03050e8dcae124",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 11
+  },
+  "hit_xy": [
+   11.9,
+   -2.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 136,
+  "scene": "scene-0655",
+  "token": "447c96d132e9494e8b03050e8dcae124",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 11
+  },
+  "hit_xy": [
+   11.9,
+   -2.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 136,
+  "scene": "scene-0655",
+  "token": "447c96d132e9494e8b03050e8dcae124",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 11
+  },
+  "hit_xy": [
+   11.9,
+   -2.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 136,
+  "scene": "scene-0655",
+  "token": "447c96d132e9494e8b03050e8dcae124",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 11
+  },
+  "hit_xy": [
+   11.9,
+   -2.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 136,
+  "scene": "scene-0655",
+  "token": "447c96d132e9494e8b03050e8dcae124",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 11
+  },
+  "hit_xy": [
+   11.9,
+   -2.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 136,
+  "scene": "scene-0655",
+  "token": "447c96d132e9494e8b03050e8dcae124",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 11
+  },
+  "hit_xy": [
+   11.9,
+   -2.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 136,
+  "scene": "scene-0655",
+  "token": "447c96d132e9494e8b03050e8dcae124",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 11
+  },
+  "hit_xy": [
+   11.9,
+   -2.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 136,
+  "scene": "scene-0655",
+  "token": "447c96d132e9494e8b03050e8dcae124",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 11
+  },
+  "hit_xy": [
+   11.9,
+   -2.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 137,
+  "scene": "scene-0655",
+  "token": "baaa60749cd04db7952fd8f4ef8ac837",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   7.8,
+   -2.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 137,
+  "scene": "scene-0655",
+  "token": "baaa60749cd04db7952fd8f4ef8ac837",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   7.8,
+   -2.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 137,
+  "scene": "scene-0655",
+  "token": "baaa60749cd04db7952fd8f4ef8ac837",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   7.8,
+   -2.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 137,
+  "scene": "scene-0655",
+  "token": "baaa60749cd04db7952fd8f4ef8ac837",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   7.8,
+   -2.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 137,
+  "scene": "scene-0655",
+  "token": "baaa60749cd04db7952fd8f4ef8ac837",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   7.8,
+   -2.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 137,
+  "scene": "scene-0655",
+  "token": "baaa60749cd04db7952fd8f4ef8ac837",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   7.8,
+   -2.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 137,
+  "scene": "scene-0655",
+  "token": "baaa60749cd04db7952fd8f4ef8ac837",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   7.8,
+   -2.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 137,
+  "scene": "scene-0655",
+  "token": "baaa60749cd04db7952fd8f4ef8ac837",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   7.8,
+   -2.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 137,
+  "scene": "scene-0655",
+  "token": "baaa60749cd04db7952fd8f4ef8ac837",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   7.8,
+   -2.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 137,
+  "scene": "scene-0655",
+  "token": "baaa60749cd04db7952fd8f4ef8ac837",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   7.8,
+   -2.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 137,
+  "scene": "scene-0655",
+  "token": "baaa60749cd04db7952fd8f4ef8ac837",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   7.8,
+   -2.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 137,
+  "scene": "scene-0655",
+  "token": "baaa60749cd04db7952fd8f4ef8ac837",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   7.8,
+   -2.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 137,
+  "scene": "scene-0655",
+  "token": "baaa60749cd04db7952fd8f4ef8ac837",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 6,
+  "max_layers": 3,
+  "blob_cells": 67,
+  "classes": {
+   "car": 12,
+   "pedestrian": 1
+  },
+  "hit_xy": [
+   18.1,
+   8.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 137,
+  "scene": "scene-0655",
+  "token": "baaa60749cd04db7952fd8f4ef8ac837",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 3,
+  "blob_cells": 4,
+  "classes": {
+   "manmade": 6
+  },
+  "hit_xy": [
+   20.7,
+   9.9
+  ],
+  "reached": false
+ },
+ {
+  "idx": 140,
+  "scene": "scene-0655",
+  "token": "0d7263a5b8264cad996582d6219ef1f2",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 5,
+  "max_layers": 3,
+  "blob_cells": 71,
+  "classes": {
+   "car": 8
+  },
+  "hit_xy": [
+   23.4,
+   6.2
+  ],
+  "reached": false
+ },
+ {
+  "idx": 140,
+  "scene": "scene-0655",
+  "token": "0d7263a5b8264cad996582d6219ef1f2",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 5,
+  "max_layers": 3,
+  "blob_cells": 71,
+  "classes": {
+   "car": 8
+  },
+  "hit_xy": [
+   23.4,
+   6.2
+  ],
+  "reached": false
+ },
+ {
+  "idx": 145,
+  "scene": "scene-0655",
+  "token": "0402e40724984f3b833496067d46c771",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 7
+  },
+  "hit_xy": [
+   6.6,
+   -7.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 145,
+  "scene": "scene-0655",
+  "token": "0402e40724984f3b833496067d46c771",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 7
+  },
+  "hit_xy": [
+   6.6,
+   -7.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 145,
+  "scene": "scene-0655",
+  "token": "0402e40724984f3b833496067d46c771",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   6.6,
+   -6.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 145,
+  "scene": "scene-0655",
+  "token": "0402e40724984f3b833496067d46c771",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   6.6,
+   -6.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 145,
+  "scene": "scene-0655",
+  "token": "0402e40724984f3b833496067d46c771",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 7
+  },
+  "hit_xy": [
+   6.6,
+   -7.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 145,
+  "scene": "scene-0655",
+  "token": "0402e40724984f3b833496067d46c771",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 7
+  },
+  "hit_xy": [
+   6.6,
+   -7.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 145,
+  "scene": "scene-0655",
+  "token": "0402e40724984f3b833496067d46c771",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 2
+  },
+  "hit_xy": [
+   6.6,
+   -6.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 145,
+  "scene": "scene-0655",
+  "token": "0402e40724984f3b833496067d46c771",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 7
+  },
+  "hit_xy": [
+   6.6,
+   -7.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 145,
+  "scene": "scene-0655",
+  "token": "0402e40724984f3b833496067d46c771",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 7
+  },
+  "hit_xy": [
+   6.6,
+   -7.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 145,
+  "scene": "scene-0655",
+  "token": "0402e40724984f3b833496067d46c771",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 7
+  },
+  "hit_xy": [
+   6.6,
+   -7.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 145,
+  "scene": "scene-0655",
+  "token": "0402e40724984f3b833496067d46c771",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 7
+  },
+  "hit_xy": [
+   6.6,
+   -7.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 145,
+  "scene": "scene-0655",
+  "token": "0402e40724984f3b833496067d46c771",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 7
+  },
+  "hit_xy": [
+   6.6,
+   -7.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 145,
+  "scene": "scene-0655",
+  "token": "0402e40724984f3b833496067d46c771",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 1,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 2
+  },
+  "hit_xy": [
+   6.6,
+   -6.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 145,
+  "scene": "scene-0655",
+  "token": "0402e40724984f3b833496067d46c771",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 5,
+  "blob_cells": 3,
+  "classes": {
+   "manmade": 7
+  },
+  "hit_xy": [
+   6.6,
+   -7.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 149,
+  "scene": "scene-0655",
+  "token": "ff007cb7b78443e6887401d694f0d369",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 2,
+  "blob_cells": 12,
+  "classes": {
+   "traffic_cone": 2
+  },
+  "hit_xy": [
+   8.6,
+   7.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 149,
+  "scene": "scene-0655",
+  "token": "ff007cb7b78443e6887401d694f0d369",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 2,
+  "blob_cells": 12,
+  "classes": {
+   "traffic_cone": 2
+  },
+  "hit_xy": [
+   8.6,
+   7.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 152,
+  "scene": "scene-0655",
+  "token": "9a0a16d628ae41d1ab25c9cdfc66d6a1",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 16,
+  "max_layers": 5,
+  "blob_cells": 30,
+  "classes": {
+   "manmade": 44
+  },
+  "hit_xy": [
+   11.9,
+   -8.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 152,
+  "scene": "scene-0655",
+  "token": "9a0a16d628ae41d1ab25c9cdfc66d6a1",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 16,
+  "max_layers": 5,
+  "blob_cells": 30,
+  "classes": {
+   "manmade": 44
+  },
+  "hit_xy": [
+   11.9,
+   -8.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 161,
+  "scene": "scene-0757",
+  "token": "cd9964f8c3d34383b16e9c2997de1ed0",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.1,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 1063,
+  "classes": {
+   "manmade": 1
+  },
+  "hit_xy": [
+   24.6,
+   -6.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 161,
+  "scene": "scene-0757",
+  "token": "cd9964f8c3d34383b16e9c2997de1ed0",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.1,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 7,
+  "max_layers": 5,
+  "blob_cells": 1063,
+  "classes": {
+   "manmade": 21
+  },
+  "hit_xy": [
+   23.8,
+   -6.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 152,
+  "scene": "scene-0655",
+  "token": "9a0a16d628ae41d1ab25c9cdfc66d6a1",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 4,
+  "max_layers": 2,
+  "blob_cells": 4,
+  "classes": {
+   "traffic_cone": 7
+  },
+  "hit_xy": [
+   20.0,
+   3.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 152,
+  "scene": "scene-0655",
+  "token": "9a0a16d628ae41d1ab25c9cdfc66d6a1",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 4,
+  "max_layers": 2,
+  "blob_cells": 4,
+  "classes": {
+   "traffic_cone": 7
+  },
+  "hit_xy": [
+   20.0,
+   3.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 163,
+  "scene": "scene-0757",
+  "token": "4a61e56dd1ee4c159cc595b52aa2a254",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 4,
+  "max_layers": 4,
+  "blob_cells": 134,
+  "classes": {
+   "manmade": 1,
+   "vegetation": 9
+  },
+  "hit_xy": [
+   8.8,
+   6.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 163,
+  "scene": "scene-0757",
+  "token": "4a61e56dd1ee4c159cc595b52aa2a254",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 4,
+  "blob_cells": 134,
+  "classes": {
+   "vegetation": 6
+  },
+  "hit_xy": [
+   8.9,
+   6.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 163,
+  "scene": "scene-0757",
+  "token": "4a61e56dd1ee4c159cc595b52aa2a254",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 8,
+  "max_layers": 5,
+  "blob_cells": 134,
+  "classes": {
+   "manmade": 10,
+   "vegetation": 16
+  },
+  "hit_xy": [
+   8.6,
+   6.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 163,
+  "scene": "scene-0757",
+  "token": "4a61e56dd1ee4c159cc595b52aa2a254",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 8,
+  "max_layers": 5,
+  "blob_cells": 134,
+  "classes": {
+   "manmade": 10,
+   "vegetation": 16
+  },
+  "hit_xy": [
+   8.6,
+   6.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 163,
+  "scene": "scene-0757",
+  "token": "4a61e56dd1ee4c159cc595b52aa2a254",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 1,
+  "blob_cells": 134,
+  "classes": {
+   "vegetation": 2
+  },
+  "hit_xy": [
+   9.0,
+   6.4
+  ],
+  "reached": false
+ },
+ {
+  "idx": 161,
+  "scene": "scene-0757",
+  "token": "cd9964f8c3d34383b16e9c2997de1ed0",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 6,
+  "max_layers": 4,
+  "blob_cells": 1063,
+  "classes": {
+   "manmade": 16
+  },
+  "hit_xy": [
+   24.0,
+   -6.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 163,
+  "scene": "scene-0757",
+  "token": "4a61e56dd1ee4c159cc595b52aa2a254",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 1,
+  "blob_cells": 134,
+  "classes": {
+   "vegetation": 2
+  },
+  "hit_xy": [
+   9.0,
+   6.4
+  ],
+  "reached": false
+ },
+ {
+  "idx": 163,
+  "scene": "scene-0757",
+  "token": "4a61e56dd1ee4c159cc595b52aa2a254",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 134,
+  "classes": {
+   "vegetation": 1
+  },
+  "hit_xy": [
+   9.0,
+   6.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 163,
+  "scene": "scene-0757",
+  "token": "4a61e56dd1ee4c159cc595b52aa2a254",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 1,
+  "blob_cells": 134,
+  "classes": {
+   "vegetation": 2
+  },
+  "hit_xy": [
+   9.0,
+   6.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 152,
+  "scene": "scene-0655",
+  "token": "9a0a16d628ae41d1ab25c9cdfc66d6a1",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 56,
+  "max_layers": 4,
+  "blob_cells": 122,
+  "classes": {
+   "car": 89
+  },
+  "hit_xy": [
+   12.5,
+   -12.6
+  ],
+  "reached": false
+ },
+ {
+  "idx": 152,
+  "scene": "scene-0655",
+  "token": "9a0a16d628ae41d1ab25c9cdfc66d6a1",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 59,
+  "max_layers": 3,
+  "blob_cells": 122,
+  "classes": {
+   "car": 84
+  },
+  "hit_xy": [
+   12.8,
+   -13.2
+  ],
+  "reached": false
+ },
+ {
+  "idx": 169,
+  "scene": "scene-0757",
+  "token": "e122a34ec57c4edf8311b40c3f85f863",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 4,
+  "blob_cells": 39,
+  "classes": {
+   "manmade": 24
+  },
+  "hit_xy": [
+   18.4,
+   -15.1
+  ],
+  "reached": true
+ },
+ {
+  "idx": 169,
+  "scene": "scene-0757",
+  "token": "e122a34ec57c4edf8311b40c3f85f863",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 4,
+  "blob_cells": 39,
+  "classes": {
+   "manmade": 24
+  },
+  "hit_xy": [
+   18.4,
+   -15.1
+  ],
+  "reached": true
+ },
+ {
+  "idx": 169,
+  "scene": "scene-0757",
+  "token": "e122a34ec57c4edf8311b40c3f85f863",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 11,
+  "max_layers": 4,
+  "blob_cells": 39,
+  "classes": {
+   "manmade": 25
+  },
+  "hit_xy": [
+   18.5,
+   -14.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 169,
+  "scene": "scene-0757",
+  "token": "e122a34ec57c4edf8311b40c3f85f863",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 4,
+  "blob_cells": 39,
+  "classes": {
+   "manmade": 23
+  },
+  "hit_xy": [
+   18.4,
+   -15.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 169,
+  "scene": "scene-0757",
+  "token": "e122a34ec57c4edf8311b40c3f85f863",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 4,
+  "blob_cells": 39,
+  "classes": {
+   "manmade": 23
+  },
+  "hit_xy": [
+   18.4,
+   -15.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 169,
+  "scene": "scene-0757",
+  "token": "e122a34ec57c4edf8311b40c3f85f863",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 4,
+  "blob_cells": 39,
+  "classes": {
+   "manmade": 23
+  },
+  "hit_xy": [
+   18.4,
+   -15.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 169,
+  "scene": "scene-0757",
+  "token": "e122a34ec57c4edf8311b40c3f85f863",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 9,
+  "max_layers": 3,
+  "blob_cells": 9,
+  "classes": {
+   "manmade": 20
+  },
+  "hit_xy": [
+   18.4,
+   -19.7
+  ],
+  "reached": false
+ },
+ {
+  "idx": 248,
+  "scene": "scene-0916",
+  "token": "edba7d0cf1c64d2a9c8a5ebddab507a9",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 4,
+  "blob_cells": 4,
+  "classes": {
+   "manmade": 12
+  },
+  "hit_xy": [
+   8.3,
+   -6.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 248,
+  "scene": "scene-0916",
+  "token": "edba7d0cf1c64d2a9c8a5ebddab507a9",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 4,
+  "blob_cells": 4,
+  "classes": {
+   "manmade": 12
+  },
+  "hit_xy": [
+   8.3,
+   -6.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 248,
+  "scene": "scene-0916",
+  "token": "edba7d0cf1c64d2a9c8a5ebddab507a9",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 4,
+  "max_layers": 4,
+  "blob_cells": 4,
+  "classes": {
+   "manmade": 16
+  },
+  "hit_xy": [
+   8.4,
+   -6.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 248,
+  "scene": "scene-0916",
+  "token": "edba7d0cf1c64d2a9c8a5ebddab507a9",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 4,
+  "max_layers": 4,
+  "blob_cells": 4,
+  "classes": {
+   "manmade": 16
+  },
+  "hit_xy": [
+   8.4,
+   -6.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 251,
+  "scene": "scene-0916",
+  "token": "d8251bbc2105497ab8ec80827d4429aa",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 2,
+  "blob_cells": 61,
+  "classes": {
+   "car": 16
+  },
+  "hit_xy": [
+   13.5,
+   -9.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 251,
+  "scene": "scene-0916",
+  "token": "d8251bbc2105497ab8ec80827d4429aa",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 2,
+  "blob_cells": 61,
+  "classes": {
+   "car": 16
+  },
+  "hit_xy": [
+   13.5,
+   -9.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 251,
+  "scene": "scene-0916",
+  "token": "d8251bbc2105497ab8ec80827d4429aa",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 2,
+  "blob_cells": 61,
+  "classes": {
+   "car": 16
+  },
+  "hit_xy": [
+   13.5,
+   -9.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 251,
+  "scene": "scene-0916",
+  "token": "d8251bbc2105497ab8ec80827d4429aa",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 2,
+  "blob_cells": 61,
+  "classes": {
+   "car": 16
+  },
+  "hit_xy": [
+   13.5,
+   -9.6
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 19
+  },
+  "hit_xy": [
+   16.6,
+   2.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 19
+  },
+  "hit_xy": [
+   16.6,
+   2.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 18
+  },
+  "hit_xy": [
+   16.5,
+   2.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 18
+  },
+  "hit_xy": [
+   16.5,
+   2.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 18
+  },
+  "hit_xy": [
+   16.5,
+   2.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 18
+  },
+  "hit_xy": [
+   16.5,
+   2.4
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.05,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 9,
+  "max_layers": 3,
+  "blob_cells": 1470,
+  "classes": {
+   "manmade": 18
+  },
+  "hit_xy": [
+   18.2,
+   2.1
+  ],
+  "reached": false
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.05,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 7,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 16
+  },
+  "hit_xy": [
+   17.1,
+   1.9
+  ],
+  "reached": false
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.1,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 20
+  },
+  "hit_xy": [
+   16.8,
+   2.1
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.1,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 20
+  },
+  "hit_xy": [
+   16.8,
+   2.1
+  ],
+  "reached": false
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 9,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 17
+  },
+  "hit_xy": [
+   16.7,
+   2.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 20
+  },
+  "hit_xy": [
+   16.8,
+   2.1
+  ],
+  "reached": false
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 19
+  },
+  "hit_xy": [
+   16.6,
+   2.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 20
+  },
+  "hit_xy": [
+   16.8,
+   2.1
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 6,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   9.5,
+   5.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 5,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 7
+  },
+  "hit_xy": [
+   9.6,
+   5.7
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 7,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 9
+  },
+  "hit_xy": [
+   8.9,
+   6.1
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 7,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 9
+  },
+  "hit_xy": [
+   8.9,
+   6.1
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 20
+  },
+  "hit_xy": [
+   16.8,
+   2.1
+  ],
+  "reached": true
+ },
+ {
+  "idx": 253,
+  "scene": "scene-0916",
+  "token": "858a1ece22cf45d9bc71e42336604b78",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 10,
+  "max_layers": 3,
+  "blob_cells": 42,
+  "classes": {
+   "manmade": 19
+  },
+  "hit_xy": [
+   16.6,
+   2.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 7,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   9.1,
+   5.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 7,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   9.1,
+   5.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.05,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 4,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 6
+  },
+  "hit_xy": [
+   9.8,
+   5.7
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.05,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 4,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 6
+  },
+  "hit_xy": [
+   9.8,
+   5.7
+  ],
+  "reached": false
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 6,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 7
+  },
+  "hit_xy": [
+   8.7,
+   6.1
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 6,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 7
+  },
+  "hit_xy": [
+   8.7,
+   6.1
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 6,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   9.5,
+   5.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.2,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 6,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   9.5,
+   5.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 8,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 10
+  },
+  "hit_xy": [
+   9.3,
+   5.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 7,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 9
+  },
+  "hit_xy": [
+   8.6,
+   6.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.1,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 6,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 8
+  },
+  "hit_xy": [
+   9.5,
+   5.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 256,
+  "scene": "scene-0916",
+  "token": "609d5177362340458a3bfd4949cd1e64",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.1,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 5,
+  "max_layers": 2,
+  "blob_cells": 60,
+  "classes": {
+   "manmade": 7
+  },
+  "hit_xy": [
+   9.6,
+   5.7
+  ],
+  "reached": true
+ },
+ {
+  "idx": 257,
+  "scene": "scene-0916",
+  "token": "b1303058fa624645b753d7283d70de45",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 4,
+  "max_layers": 4,
+  "blob_cells": 2066,
+  "classes": {
+   "car": 11
+  },
+  "hit_xy": [
+   18.0,
+   -12.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 260,
+  "scene": "scene-0916",
+  "token": "8092909473464f80b9f791a4d31ddcb8",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 34,
+  "max_layers": 5,
+  "blob_cells": 2340,
+  "classes": {
+   "manmade": 20,
+   "vegetation": 78
+  },
+  "hit_xy": [
+   20.8,
+   5.3
+  ],
+  "reached": true
+ },
+ {
+  "idx": 263,
+  "scene": "scene-0916",
+  "token": "06be0e3b665c44fa8d17d9f4770bdf9c",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 38,
+  "max_layers": 3,
+  "blob_cells": 148,
+  "classes": {
+   "car": 58
+  },
+  "hit_xy": [
+   11.4,
+   -13.7
+  ],
+  "reached": false
+ },
+ {
+  "idx": 263,
+  "scene": "scene-0916",
+  "token": "06be0e3b665c44fa8d17d9f4770bdf9c",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 25,
+  "max_layers": 2,
+  "blob_cells": 102,
+  "classes": {
+   "car": 39
+  },
+  "hit_xy": [
+   15.3,
+   -15.6
+  ],
+  "reached": false
+ },
+ {
+  "idx": 264,
+  "scene": "scene-0916",
+  "token": "9150678870764c1b87a649a25939c61b",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 3,
+  "blob_cells": 164,
+  "classes": {
+   "car": 3
+  },
+  "hit_xy": [
+   13.0,
+   -7.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 264,
+  "scene": "scene-0916",
+  "token": "9150678870764c1b87a649a25939c61b",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 6,
+  "max_layers": 2,
+  "blob_cells": 94,
+  "classes": {
+   "car": 9
+  },
+  "hit_xy": [
+   14.7,
+   -12.5
+  ],
+  "reached": false
+ },
+ {
+  "idx": 263,
+  "scene": "scene-0916",
+  "token": "06be0e3b665c44fa8d17d9f4770bdf9c",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 38,
+  "max_layers": 3,
+  "blob_cells": 148,
+  "classes": {
+   "car": 58
+  },
+  "hit_xy": [
+   11.4,
+   -13.7
+  ],
+  "reached": false
+ },
+ {
+  "idx": 263,
+  "scene": "scene-0916",
+  "token": "06be0e3b665c44fa8d17d9f4770bdf9c",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 25,
+  "max_layers": 2,
+  "blob_cells": 160,
+  "classes": {
+   "car": 39
+  },
+  "hit_xy": [
+   14.9,
+   -15.6
+  ],
+  "reached": false
+ },
+ {
+  "idx": 263,
+  "scene": "scene-0916",
+  "token": "06be0e3b665c44fa8d17d9f4770bdf9c",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 44,
+  "max_layers": 3,
+  "blob_cells": 247,
+  "classes": {
+   "car": 65
+  },
+  "hit_xy": [
+   11.8,
+   -13.9
+  ],
+  "reached": false
+ },
+ {
+  "idx": 263,
+  "scene": "scene-0916",
+  "token": "06be0e3b665c44fa8d17d9f4770bdf9c",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 37,
+  "max_layers": 3,
+  "blob_cells": 160,
+  "classes": {
+   "car": 56
+  },
+  "hit_xy": [
+   14.4,
+   -15.5
+  ],
+  "reached": false
+ },
+ {
+  "idx": 264,
+  "scene": "scene-0916",
+  "token": "9150678870764c1b87a649a25939c61b",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 2,
+  "blob_cells": 94,
+  "classes": {
+   "car": 4
+  },
+  "hit_xy": [
+   15.0,
+   -12.4
+  ],
+  "reached": false
+ },
+ {
+  "idx": 264,
+  "scene": "scene-0916",
+  "token": "9150678870764c1b87a649a25939c61b",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 11,
+  "max_layers": 3,
+  "blob_cells": 94,
+  "classes": {
+   "car": 21
+  },
+  "hit_xy": [
+   14.9,
+   -13.8
+  ],
+  "reached": false
+ },
+ {
+  "idx": 263,
+  "scene": "scene-0916",
+  "token": "06be0e3b665c44fa8d17d9f4770bdf9c",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 47,
+  "max_layers": 5,
+  "blob_cells": 196,
+  "classes": {
+   "car": 63,
+   "manmade": 14
+  },
+  "hit_xy": [
+   11.6,
+   -13.5
+  ],
+  "reached": false
+ },
+ {
+  "idx": 263,
+  "scene": "scene-0916",
+  "token": "06be0e3b665c44fa8d17d9f4770bdf9c",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 31,
+  "max_layers": 3,
+  "blob_cells": 160,
+  "classes": {
+   "car": 48
+  },
+  "hit_xy": [
+   15.0,
+   -15.5
+  ],
+  "reached": false
+ },
+ {
+  "idx": 269,
+  "scene": "scene-0916",
+  "token": "7bebe3c9be714f02837f8617c56df122",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 1,
+  "blob_cells": 100,
+  "classes": {
+   "car": 2
+  },
+  "hit_xy": [
+   17.6,
+   -11.8
+  ],
+  "reached": false
+ },
+ {
+  "idx": 269,
+  "scene": "scene-0916",
+  "token": "7bebe3c9be714f02837f8617c56df122",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 5,
+  "max_layers": 2,
+  "blob_cells": 100,
+  "classes": {
+   "car": 8
+  },
+  "hit_xy": [
+   17.5,
+   -12.0
+  ],
+  "reached": false
+ },
+ {
+  "idx": 269,
+  "scene": "scene-0916",
+  "token": "7bebe3c9be714f02837f8617c56df122",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 51,
+  "classes": {
+   "car": 1
+  },
+  "hit_xy": [
+   23.8,
+   -7.4
+  ],
+  "reached": false
+ },
+ {
+  "idx": 269,
+  "scene": "scene-0916",
+  "token": "7bebe3c9be714f02837f8617c56df122",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 1,
+  "blob_cells": 51,
+  "classes": {
+   "car": 1
+  },
+  "hit_xy": [
+   23.8,
+   -7.4
+  ],
+  "reached": false
+ },
+ {
+  "idx": 269,
+  "scene": "scene-0916",
+  "token": "7bebe3c9be714f02837f8617c56df122",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 4,
+  "max_layers": 2,
+  "blob_cells": 51,
+  "classes": {
+   "car": 6
+  },
+  "hit_xy": [
+   23.7,
+   -5.7
+  ],
+  "reached": false
+ },
+ {
+  "idx": 269,
+  "scene": "scene-0916",
+  "token": "7bebe3c9be714f02837f8617c56df122",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 4,
+  "max_layers": 2,
+  "blob_cells": 51,
+  "classes": {
+   "car": 6
+  },
+  "hit_xy": [
+   23.7,
+   -5.7
+  ],
+  "reached": false
+ },
+ {
+  "idx": 270,
+  "scene": "scene-0916",
+  "token": "4b894442c95141f9affd731d9da7b43c",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 1,
+  "blob_cells": 99,
+  "classes": {
+   "car": 2
+  },
+  "hit_xy": [
+   14.0,
+   -12.0
+  ],
+  "reached": true
+ },
+ {
+  "idx": 270,
+  "scene": "scene-0916",
+  "token": "4b894442c95141f9affd731d9da7b43c",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.4,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 1,
+  "blob_cells": 99,
+  "classes": {
+   "car": 2
+  },
+  "hit_xy": [
+   14.4,
+   -11.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 270,
+  "scene": "scene-0916",
+  "token": "4b894442c95141f9affd731d9da7b43c",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 1,
+  "blob_cells": 99,
+  "classes": {
+   "car": 3
+  },
+  "hit_xy": [
+   14.6,
+   -11.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 269,
+  "scene": "scene-0916",
+  "token": "7bebe3c9be714f02837f8617c56df122",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 5,
+  "max_layers": 2,
+  "blob_cells": 51,
+  "classes": {
+   "car": 8
+  },
+  "hit_xy": [
+   23.6,
+   -5.5
+  ],
+  "reached": false
+ },
+ {
+  "idx": 269,
+  "scene": "scene-0916",
+  "token": "7bebe3c9be714f02837f8617c56df122",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 4,
+  "max_layers": 2,
+  "blob_cells": 51,
+  "classes": {
+   "car": 6
+  },
+  "hit_xy": [
+   23.7,
+   -5.7
+  ],
+  "reached": false
+ },
+ {
+  "idx": 270,
+  "scene": "scene-0916",
+  "token": "4b894442c95141f9affd731d9da7b43c",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 2,
+  "blob_cells": 99,
+  "classes": {
+   "car": 4
+  },
+  "hit_xy": [
+   14.3,
+   -11.9
+  ],
+  "reached": true
+ },
+ {
+  "idx": 270,
+  "scene": "scene-0916",
+  "token": "4b894442c95141f9affd731d9da7b43c",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.5,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 2,
+  "max_layers": 1,
+  "blob_cells": 99,
+  "classes": {
+   "car": 2
+  },
+  "hit_xy": [
+   14.4,
+   -11.8
+  ],
+  "reached": true
+ },
+ {
+  "idx": 265,
+  "scene": "scene-0916",
+  "token": "8573a885a7cb41d185c05029eeb9a54e",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 2,
+  "blob_cells": 161,
+  "classes": {
+   "car": 4
+  },
+  "hit_xy": [
+   23.4,
+   -7.3
+  ],
+  "reached": false
+ },
+ {
+  "idx": 270,
+  "scene": "scene-0916",
+  "token": "4b894442c95141f9affd731d9da7b43c",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.3,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 3,
+  "max_layers": 2,
+  "blob_cells": 99,
+  "classes": {
+   "car": 5
+  },
+  "hit_xy": [
+   12.6,
+   -12.2
+  ],
+  "reached": false
+ },
+ {
+  "idx": 271,
+  "scene": "scene-0916",
+  "token": "e00dc15130dc44e796687baadd076ae4",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 3,
+  "blob_cells": 16,
+  "classes": {
+   "vegetation": 3
+  },
+  "hit_xy": [
+   5.8,
+   -10.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 271,
+  "scene": "scene-0916",
+  "token": "e00dc15130dc44e796687baadd076ae4",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.7,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 3,
+  "blob_cells": 16,
+  "classes": {
+   "vegetation": 3
+  },
+  "hit_xy": [
+   5.8,
+   -10.2
+  ],
+  "reached": true
+ },
+ {
+  "idx": 273,
+  "scene": "scene-0916",
+  "token": "c567f9b8e9f34817acdc9c49d791c557",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.15,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 2,
+  "blob_cells": 44,
+  "classes": {
+   "car": 2
+  },
+  "hit_xy": [
+   23.8,
+   -5.0
+  ],
+  "reached": false
+ },
+ {
+  "idx": 273,
+  "scene": "scene-0916",
+  "token": "c567f9b8e9f34817acdc9c49d791c557",
+  "mode": "sparrows",
+  "variant": "raw",
+  "param": 0.1,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 2,
+  "blob_cells": 44,
+  "classes": {
+   "car": 2
+  },
+  "hit_xy": [
+   23.8,
+   -5.0
+  ],
+  "reached": false
+ },
+ {
+  "idx": 273,
+  "scene": "scene-0916",
+  "token": "c567f9b8e9f34817acdc9c49d791c557",
+  "mode": "armtd",
+  "variant": "raw",
+  "param": 0.1,
+  "goal_tag": "near",
+  "replay_collided": true,
+  "hit_cells": 1,
+  "max_layers": 2,
+  "blob_cells": 44,
+  "classes": {
+   "car": 2
+  },
+  "hit_xy": [
+   23.8,
+   -5.0
+  ],
+  "reached": false
+ }
+]

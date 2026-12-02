@@ -9,6 +9,7 @@
 #SBATCH --output=%x-%A_%a.log
 # Harder goals on the 150 val scenes with FB-OCC: tasks 0-14 offset, 15-29 sampled; within
 # each, 0-6 are the risk MPC deltas and 7-14 the baseline taus (as val_plan.sbatch).
+# Every third usable scenario: neighboring keyframes are 0.5 s apart and the account runs two jobs at once.
 set -euo pipefail
 cd ~/rmpc
 export OMP_NUM_THREADS=1
@@ -19,4 +20,4 @@ if [ $t -lt 15 ]; then g=offset; else g=sampled; fi
 i=$((t % 15))
 if [ $i -lt 7 ]; then A="--modes risk --deltas ${DELTAS[$i]}"; else A="--modes sparrows,armtd --taus ${TAUS[$((i-7))]}"; fi
 venv/bin/python experiments/run_nusc.py --data data/stage2_val/samples.npz --pred data/stage2_val/pred_fbocc_max.npz \
-  --scale results/fbocc_val/path_scale.json --goals $g --workers 35 $A --out results/fbocc_val_goals_$g/parts/nusc_$i.csv
+  --scale results/fbocc_val/path_scale.json --goals $g --stride 3 --workers 35 $A --out results/fbocc_val_goals_$g/parts/nusc_$i.csv

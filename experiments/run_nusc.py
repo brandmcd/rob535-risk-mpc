@@ -85,9 +85,11 @@ def main():
     ap.add_argument("--taus", default=",".join(map(str, TAUS)))
     ap.add_argument("--goals", choices=["recorded", "offset", "sampled"], default="recorded")
     ap.add_argument("--speed_scale", type=float, default=1.0)
+    ap.add_argument("--stride", type=int, default=1, help="keep every n-th usable scenario")
     a = ap.parse_args()
     load(a.data, a.pred, a.scale, a.speed_scale)
     idx = np.where(D["usable"])[0]
+    idx = idx[::a.stride]
     if a.limit:
         idx = idx[:a.limit]
     variants = ["raw", "cal"] + (["path"] if "scale" in D else [])
