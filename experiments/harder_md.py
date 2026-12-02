@@ -91,7 +91,8 @@ def main():
              "",
              "Val: 150 nuScenes val scenes, held out from FB-OCC training; FB-OCC val mIoU 39.09. Temperature and path scale are fitted by five-fold cross-validation over val scenes (scene index mod 5), as on mini. The harder-goal val runs use every third usable scenario because neighboring keyframes are 0.5 s apart and the class account runs two jobs at a time.",
              "",
-             "Rate is the observed collision rate; 95% upper is the Wilson upper bound. Reach is the fraction of runs that reached the goal within 12 s.", ""]
+             "Rate is the observed collision rate; 95% upper is the Wilson upper bound. Reach is the fraction of runs that reached the goal within 12 s.", "",
+             "Caveat: the obstacle band runs from 0.2 to 2.2 m, so a vegetation hit can be a branch over the road above the car's roof. Vegetation is in most val recorded-goal hits; how many are overhead was not checked.", ""]
     for run, title in RUNS:
         df = merged(run)
         if df is None:
