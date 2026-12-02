@@ -9,6 +9,7 @@
 <meta property="og:description" content="Does a car planning on a learned occupancy map get the collision rate it asked for?">
 <meta property="og:image" content="img/risk_model.png">
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="viewer.css">
 </head>
@@ -20,8 +21,6 @@
   <p class="authors"><span>Brandon McDonald</span> <span>Anuj Arora</span> <span>Brian Demsich</span></p>
   <nav class="links" aria-label="Project links">
     <a class="btn" href="https://github.com/brandmcd/rob535-risk-mpc">Code</a>
-    <a class="btn" href="#synthetic">Results</a>
-    <a class="btn" href="#sims">Simulations</a>
   </nav>
 </header>
 
@@ -29,155 +28,102 @@
 
 <section class="question" aria-label="Research question">
   <p class="q">When a car plans on a learned occupancy map, does it get the collision rate it asked for?</p>
-  <div id="hero-sim" class="sim-slot" data-src="data/stage1_seed3.json"
-       data-title="Same road, three planners"
-       data-runs="risk:0.05,sparrows:0.3,armtd:0.3"></div>
-</section>
-
-<section id="tldr">
-  <h2>A risk budget sets the collision rate in advance; a threshold does not</h2>
-  <p>Most planners round an occupancy map to occupied or free at a threshold &tau;. Our MPC plans on the probabilities and keeps the whole drive's collision probability under a budget &delta;.</p>
+  <p>Most planners round the map to occupied or free at a threshold &tau;. Our MPC plans on the probabilities and keeps the whole drive's collision probability under a budget &delta; you choose.</p>
   <div class="cards">
     <div class="card"><div class="big">&le; &delta;</div><p>Observed collision rate stayed under the budget in every setting.</p></div>
     <div class="card"><div class="big">0.3&ndash;36%</div><p>True risk of the threshold planners as &tau; goes from 0.05 to 0.5.</p></div>
-    <div class="card"><div class="big">66% &rarr; 95%</div><p>Runs reaching the goal at &delta; = 0.2 after fitting the planner's correlation length.</p></div>
+    <div class="card"><div class="big">66% &rarr; 95%</div><p>Real scenes finished at &delta; = 0.2 after fitting the risk model's correlation length.</p></div>
   </div>
-</section>
-
-<section id="problem">
-  <h2>A threshold hides how risky the path is</h2>
-  <div class="split">
-    <p>A cell that's 30% likely to be an obstacle is open road at &tau; = 0.5 and a wall at &tau; = 0.2. The planner never reports the risk it took. We compare against two threshold planners: SPARROWS-style (three circles) and ARMTD-style (one swept box per step).</p>
-    <figure class="threshold-demo" aria-label="Threshold demonstration">
-      <svg id="thr-svg" viewBox="0 0 320 200" role="img" aria-labelledby="thr-cap"></svg>
-      <label class="slider"><span>threshold &tau; = <output id="thr-val">0.50</output></span>
-        <input id="thr" type="range" min="0.05" max="0.95" step="0.05" value="0.5"></label>
-      <figcaption id="thr-cap">Drag &tau;: cells above it become walls.</figcaption>
-    </figure>
-  </div>
+  <div class="sim-slot" data-src="data/stage1_seed3.json"
+       data-title="Same road, three planners. Tap &ldquo;sample a world&rdquo; to draw which obstacles exist."
+       data-runs="risk:0.05,sparrows:0.3,armtd:0.3"></div>
 </section>
 
 <section id="method">
-  <h2>The planner spends one collision budget over the whole drive</h2>
-  <p>Hazard h = &minus;log(1 &minus; p) accumulates along the path, with nearby cells counted as one object. A path with hazard H collides with probability 1 &minus; e<sup>&minus;H</sup> (Fig. 1).</p>
-  <figure class="wide">
-    <img src="img/risk_model.png" alt="Occupancy map, hazard field, and a planned path accumulating hazard H = 0.39" loading="lazy">
-    <figcaption><b>Fig. 1.</b> Counting a blob as one object gives a path risk of 0.32 instead of 0.99.</figcaption>
-  </figure>
-  <div class="eqx" id="eqx">
-    <div class="eqx-top">
-      <p class="eqx-title">The MPC solved every 0.2 s (tap a term)</p>
-      <div class="eqx-mode" role="group" aria-label="Planner">
-        <button type="button" data-mode="risk" aria-pressed="true">Risk MPC</button>
-        <button type="button" data-mode="base" aria-pressed="false">Baselines</button>
-      </div>
-    </div>
-    <div class="eqx-math" aria-label="Optimization problem">
-      <div class="row"><span class="kw">min</span><button class="t" data-t="vars">a<sub>0..19</sub>, &phi;<sub>0..19</sub></button></div>
-      <div class="row ind"><button class="t" data-t="route">&Sigma;<sub>k</sub> C(c<sub>k</sub>) + 5&thinsp;C(c<sub>20</sub>)</button><span class="op">+</span><button class="t" data-t="smooth">&Sigma;<sub>k</sub> 0.05&thinsp;a<sub>k</sub><sup>2</sup> + 2&thinsp;&phi;<sub>k</sub><sup>2</sup> + 0.5&thinsp;&Vert;&Delta;u<sub>k</sub>&Vert;<sup>2</sup></button></div>
-      <div class="row"><span class="kw">s.t.</span><button class="t" data-t="dyn">x<sub>k+1</sub> = f(x<sub>k</sub>, u<sub>k</sub>)</button></div>
-      <div class="row ind risk-only"><button class="t" data-t="plan">&Sigma;<sub>k</sub> G(f<sub>k</sub>)&thinsp;&Delta;s<sub>k</sub></button><span class="op">+</span><button class="t" data-t="rtg">R(f<sub>20</sub>)</button><span class="op">&le;</span><button class="t" data-t="budget">&minus;log(1 &minus; &delta;)</button><span class="op">&minus;</span><button class="t" data-t="spent">H<sub>spent</sub></button></div>
-      <div class="row ind base-only" hidden><button class="t" data-t="clear">dist(o<sub>k,j</sub>, {p &gt; &tau;})</button><span class="op">&ge;</span><button class="t" data-t="radius">r<sub>k</sub></button><span class="op">for every disk j, step k</span></div>
-      <div class="row ind"><button class="t" data-t="lim">0 &le; v &le; 10, &minus;6 &le; a &le; 2.5, |&phi;| &le; 0.5</button></div>
-    </div>
-    <div class="eqx-info" aria-live="polite">
+  <h2>The budget constraint</h2>
+  <p>Every 0.2 s the MPC plans 4 s ahead under one constraint. Tap a term.</p>
+  <figure class="eqx" id="eqx">
+    <div class="eqx-math" id="eqx-math" aria-label="Risk budget constraint"></div>
+    <figcaption class="eqx-info" aria-live="polite">
       <p class="eqx-name"></p>
       <p class="eqx-text"></p>
-    </div>
+    </figcaption>
     <div class="eqx-nav">
       <button type="button" data-step="-1" aria-label="Previous term">Prev</button>
       <span class="eqx-count"></span>
       <button type="button" data-step="1" aria-label="Next term">Next</button>
     </div>
-  </div>
-  <div class="meter-demo" aria-label="Hazard budget">
-    <div class="meter-row"><span>hazard spent / budget</span><div class="meter"><div id="meter-fill"></div></div></div>
-    <p class="note">Every 0.2 s the MPC plans 4 s ahead within what's left of the budget; if nothing fits, it brakes.</p>
-  </div>
+  </figure>
+  <figure class="wide">
+    <img src="img/risk_model.png" alt="Occupancy map, hazard field, and a planned path accumulating hazard H = 0.39" loading="lazy">
+    <figcaption><b>Fig. 1.</b> Hazard counts a blob as one object: this path's risk is 0.32, not the 0.99 that independent cells would give.</figcaption>
+  </figure>
   <figure class="wide">
     <img src="img/baselines.png" alt="SPARROWS-style circles and the ARMTD-style swept box along the same plan" loading="lazy">
-    <figcaption><b>Fig. 2.</b> The two baselines check the same plan differently.</figcaption>
+    <figcaption><b>Fig. 2.</b> The baselines treat cells with p &gt; &tau; as walls and check the plan with circles (SPARROWS) or a swept box (ARMTD).</figcaption>
   </figure>
 </section>
 
 <section id="synthetic">
-  <h2>On roads with known risk, only &delta; bounds the true risk</h2>
-  <p>200 synthetic roads with obstacles that each exist with a known probability, so every path's true risk is exact.</p>
+  <h2>Synthetic roads: only &delta; bounds the true risk</h2>
+  <p>200 roads whose obstacles each exist with a known probability, so every path's true risk is exact.</p>
+  <div class="chart-pair">
   <figure class="chart-fig">
     <div id="chart-dial" class="chart" role="img" aria-label="Each planner's setting against its true collision probability"></div>
-    <figcaption><b>Fig. 3.</b> Risk MPC points stay under the dotted line; the baselines' risk follows &tau; with no stated rule.</figcaption>
+    <figcaption><b>Fig. 3.</b> Risk MPC stays under the dotted line; the baselines' risk follows &tau; with no stated rule.</figcaption>
   </figure>
   <figure class="chart-fig">
     <div id="chart-trade1" class="chart" role="img" aria-label="Fraction reaching the goal against true collision probability"></div>
-    <figcaption><b>Fig. 4.</b> The baselines trade risk for progress better at low risk, but you only learn their risk afterward.</figcaption>
+    <figcaption><b>Fig. 4.</b> At low risk the baselines finish more often, but their risk is known only after the fact.</figcaption>
   </figure>
-  <div id="sims" class="sim-slot" data-src="data/stage1_seed10.json"
-       data-title="Tap &ldquo;sample a world&rdquo; to draw which obstacles exist"
-       data-runs="risk:0.05,sparrows:0.3,armtd:0.3"></div>
+  </div>
 </section>
 
 <section id="nuscenes">
-  <h2>On real driving scenes, the budget holds and the baselines' rate follows &tau;</h2>
-  <p>91 nuScenes scenarios with Occ3D labels, planned on two networks: our LiDAR U-Net and FB-OCC, a camera network.</p>
+  <h2>Real scenes: the budget holds</h2>
+  <p>91 nuScenes scenarios, planned on our LiDAR network and on FB-OCC, a camera network.</p>
   <div class="tabs" role="tablist" aria-label="Occupancy network">
     <button role="tab" aria-selected="true" data-net="lidar">LiDAR U-Net</button>
     <button role="tab" aria-selected="false" data-net="fbocc">FB-OCC cameras</button>
   </div>
+  <div class="chart-pair">
   <figure class="chart-fig">
     <div id="chart-s2" class="chart" role="img" aria-label="Collision rate against planner setting"></div>
     <figcaption id="cap-s2"></figcaption>
   </figure>
   <figure class="chart-fig">
     <div id="chart-trade2" class="chart" role="img" aria-label="Reach against collision rate"></div>
-    <figcaption><b>Fig. 6.</b> With the path scale, the risk MPC reaches the goal about as often as the baselines without their collisions.</figcaption>
+    <figcaption><b>Fig. 6.</b> With the fitted path scale, the risk MPC finishes about as often as the baselines without their collisions.</figcaption>
   </figure>
-  <div class="sim-pair">
-    <div class="sim-slot" data-src="data/stage2_lidar_125.json" data-net="lidar"
-         data-title="Both baselines hit an obstacle at &tau; = 0.3; the risk MPC doesn't"
-         data-title-fbocc="FB-OCC marks the road ahead occupied, so every planner stops"
-         data-runs="risk:0.2,sparrows:0.3,armtd:0.3"></div>
-    <div class="sim-slot" data-src="data/stage2_lidar_54.json" data-net="lidar"
-         data-title="At &tau; = 0.1 neither baseline moves; the risk MPC reaches the goal"
-         data-title-fbocc="A scene FB-OCC never trained on: every planner reaches the goal"
-         data-runs="risk:0.05,sparrows:0.1,armtd:0.1"></div>
   </div>
+  <div class="sim-slot" data-src="data/stage2_lidar_125.json" data-net="lidar"
+       data-title="Both baselines hit an obstacle at &tau; = 0.3; the risk MPC doesn't"
+       data-title-fbocc="FB-OCC marks the road ahead occupied, so every planner stops"
+       data-runs="risk:0.2,sparrows:0.3,armtd:0.3"></div>
 </section>
 
 <section id="calibration">
-  <h2>Calibrating each cell isn't enough; the path model needs fitting too</h2>
+  <h2>Calibration: per cell isn't enough</h2>
   <figure class="chart-fig">
     <div id="chart-ece" class="chart" role="img" aria-label="Calibration error at cell and path level for both networks"></div>
-    <figcaption><b>Fig. 7.</b> Calibration error, lower is better. Temperature scaling alone fails on FB-OCC, which over-predicts occupancy.</figcaption>
+    <figcaption><b>Fig. 7.</b> Calibration error, lower is better. Fitting the path scale helps both networks; temperature scaling alone fails on FB-OCC, which over-predicts occupancy.</figcaption>
   </figure>
 </section>
 
-<section id="takeaways">
-  <h2>What the results support</h2>
-  <div class="two-col">
-    <div>
-      <h3>Supported</h3>
-      <ul>
-        <li>&delta; sets the collision rate in advance, and it held everywhere.</li>
-        <li>Fitting the planner's correlation length buys progress without breaking the budget.</li>
-        <li>The calibration fix has to match how the network is wrong.</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Not shown</h3>
-      <ul>
-        <li>A better risk-progress trade-off than a threshold.</li>
-        <li>A tight budget: observed risk sits well below &delta;.</li>
-        <li>Fine differences on 91 scenarios (95% bounds up to 15%).</li>
-      </ul>
-    </div>
-  </div>
+<section id="limits">
+  <h2>Limits</h2>
+  <ul class="limits">
+    <li>Observed risk sits well below &delta;; the budget is safe but not tight.</li>
+    <li>91 real scenarios give wide intervals (95% bounds up to 15%).</li>
+    <li>Each scene is one frozen frame, and FB-OCC trained on 6 of the 10 scenes.</li>
+  </ul>
 </section>
 
 </main>
 
 <footer>
   <p><a href="https://github.com/brandmcd/rob535-risk-mpc">github.com/brandmcd/rob535-risk-mpc</a></p>
-  <p>Team 37 &middot; ROB 535 / NAVARCH 565 &middot; University of Michigan &middot; Fall 2026. We used Claude Code as a coding and writing assistant.</p>
+  <p>We used Claude Code as a coding and writing assistant.</p>
 </footer>
 
 <script type="module" src="page.js"></script>

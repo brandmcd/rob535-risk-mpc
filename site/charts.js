@@ -24,7 +24,7 @@ function ticks(lo, hi, n) {
 }
 
 // series: [{key, color, label, pts: [{x, y, lo?, hi?, tip}], dashed?}]
-function lineChart(host, { series, xlab, ylab, xmax, ymax, ref, xfmt = (v) => v, yfmt = pct, legendRows }) {
+function lineChart(host, { series, xlab, ylab, xmax, ymax, ymin = 0, ref, xfmt = (v) => v, yfmt = pct, legendRows }) {
   host.innerHTML = "";
   // draw at the container's own width so text stays 12-13 px on phones
   const W = Math.round(Math.min(680, Math.max(300, host.clientWidth || 640)));
@@ -34,9 +34,9 @@ function lineChart(host, { series, xlab, ylab, xmax, ymax, ref, xfmt = (v) => v,
   const m = { l: 62, r: 16, t: 20 + rows * 22, b: 50 };
   const svg = el("svg", { viewBox: `0 0 ${W} ${H}` }, host);
   const X = (v) => m.l + (v / xmax) * (W - m.l - m.r);
-  const Y = (v) => H - m.b - (v / ymax) * (H - m.t - m.b);
+  const Y = (v) => H - m.b - ((v - ymin) / (ymax - ymin)) * (H - m.t - m.b);
   const g = el("g", { class: "grid" }, svg), ax = el("g", { class: "axis" }, svg);
-  for (const t of ticks(0, ymax, 5)) {
+  for (const t of ticks(ymin, ymax, 5)) {
     el("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t) }, g);
     el("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end" }, ax).textContent = (yfmt === pct ? tickPct : yfmt)(t);
   }
@@ -174,7 +174,7 @@ function stage1() {
       tip: `${k === "risk" ? "δ" : "τ"} = ${r.param}: risk ${pct(r.true_risk)}, reach ${pct(r.reach)}` })),
   }));
   const b = lineChart(document.getElementById("chart-trade1"), { series: trade, xlab: "true collision probability",
-    ylab: "fraction reaching the goal", xmax: 0.4, ymax: 1.0, xfmt: (v) => (100 * v).toFixed(0) + "%" });
+    ylab: "fraction reaching the goal", xmax: 0.4, ymin: 0.4, ymax: 1.0, xfmt: (v) => (100 * v).toFixed(0) + "%" });
   onVisible(document.getElementById("chart-trade1"), b);
 }
 
