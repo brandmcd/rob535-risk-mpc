@@ -18,7 +18,7 @@ from scipy.optimize import minimize_scalar
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from rmpc.calib import sigmoid  # noqa: E402
 from rmpc.maps import field_lookup, footprint_cells, hazard_field  # noqa: E402
-from rmpc.nusc import ZOE, grid_of  # noqa: E402
+from rmpc.nusc import ZOE, grid_of, usable  # noqa: E402
 from rmpc.sim import front, step  # noqa: E402
 
 D = {}
@@ -26,7 +26,7 @@ D = {}
 
 def load(data, pred):
     d, p = np.load(data), np.load(pred)
-    D.update(occ=d["occ"], speed=d["speed"], scene=d["scene"], usable=d["path_free"],
+    D.update(occ=d["occ"], speed=d["speed"], scene=d["scene"], usable=usable(d),
              logits=p["logits"], fold=p["fold"], T=p["T"])
 
 

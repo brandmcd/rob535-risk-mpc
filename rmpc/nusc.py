@@ -20,6 +20,17 @@ ZOE = Car(length=4.08, width=1.73, wheelbase=2.59, rear_to_center=1.3)   # nuSce
 FEAT_Z = [-1.0, 0.2, 1.0, 2.2, 5.4]                 # height bins for point counts
 
 
+GOAL_MARGIN = 2.0    # goal must lie this far inside the map edge
+
+
+def usable(samples):
+    """Scenarios to plan on: the recorded path is free in the labels, the car moved enough,
+    and the goal (recorded pose 4 s later) is inside the map, so reaching it and every
+    collision along the way can be scored."""
+    inside = (np.abs(samples["goal"]) <= HALF - GOAL_MARGIN).all(axis=1)
+    return samples["path_free"] & inside
+
+
 def grid_of(p):
     return Grid(p, X0, X0, RES)
 

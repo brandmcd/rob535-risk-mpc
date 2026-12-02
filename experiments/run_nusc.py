@@ -21,7 +21,7 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from rmpc.calib import sigmoid  # noqa: E402
 from rmpc.maps import footprint_cells  # noqa: E402
-from rmpc.nusc import ZOE, grid_of  # noqa: E402
+from rmpc.nusc import ZOE, grid_of, usable  # noqa: E402
 from rmpc.sim import run_episode  # noqa: E402
 
 DELTAS = [0.02, 0.05, 0.1, 0.2]
@@ -37,7 +37,7 @@ def load(data, pred, scale_file="results/path_scale.json"):
         with open(scale_file) as f:
             D["scale"] = {int(k): v for k, v in json.load(f)["H_max_cal"].items() if k != "all"}
     D.update(occ=d["occ"], seen=d["seen"], speed=d["speed"], goal=d["goal"], scene=d["scene"],
-             logits=p["logits"], fold=p["fold"], T=p["T"], usable=d["path_free"])
+             logits=p["logits"], fold=p["fold"], T=p["T"], usable=usable(d))
 
 
 def run(job):
