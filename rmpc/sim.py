@@ -34,10 +34,12 @@ def center(x, car):
 
 
 def run_episode(grid, start, goal, mode, param, car=Car(), t_max=20.0, goal_tol=2.0,
-                corr_len=4.0, route_clearance=0.5, hazard_kw=None, **mpc_kw):
+                corr_len=4.0, route_clearance=0.5, hazard_kw=None, record=False, **mpc_kw):
     """param is delta for mode='risk', tau for mode='sparrows' or 'armtd'.
 
     pred_risk = 1 - exp(-spent) is the map's own collision estimate for the driven path.
+    record=True also returns, for each step, the planned rear-axle path (None if the solve
+    failed) and the hazard spent so far.
     """
     haz = hazard_field(grid, car, corr_len, **(hazard_kw or {}))
     if mode == "risk":
@@ -56,6 +58,7 @@ def run_episode(grid, start, goal, mode, param, car=Car(), t_max=20.0, goal_tol=
     spent = 0.0
     x = np.array(start, float)
     poses, times, fails, slacks, over = [x[:3].copy()], [], 0, [], 0
+    plans, spent_log = [], []
     t, still, reached, plan = 0.0, 0.0, False, None
     while t < t_max:
         if np.hypot(*(center(x, car) - goal)) < goal_tol:
@@ -64,6 +67,9 @@ def run_episode(grid, start, goal, mode, param, car=Car(), t_max=20.0, goal_tol=
         guess = guess_along(route(grid, pred, center(x, car), goal), x, mpc.N, mpc.dt,
                             x[3], car.rear_to_center)
         out = mpc.solve(x, max(total - spent, 0.0), guess)
+        if record:
+            plans.append(out["X"][:3].T.copy() if out["ok"] else None)
+            spent_log.append(spent)
         times.append(out["solve_time"])
         slacks.append(out["slack"])
         if out["ok"]:
@@ -86,6 +92,7 @@ def run_episode(grid, start, goal, mode, param, car=Car(), t_max=20.0, goal_tol=
         still = still + mpc.dt if x[3] < 0.05 else 0.0
         if still >= 3.0:
             break
-    return dict(poses=np.array(poses), reached=reached, time=t, fails=fails, over=over,
+    extra = dict(plans=plans, spent_log=spent_log) if record else {}
+    return dict(**extra, poses=np.array(poses), reached=reached, time=t, fails=fails, over=over,
                 max_slack=float(max(slacks, default=0.0)), solve_time=float(np.mean(times or [0])),
                 spent=spent, budget=total, pred_risk=float(-np.expm1(-spent)))
