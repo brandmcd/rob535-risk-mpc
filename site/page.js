@@ -95,9 +95,21 @@ const CASES = {
   173: ["Scene-0015. The risk MPC can fail too. It drives through cells it rates 32\u201341% occupied, judging the whole drive a 15% risk, just inside its budget, and the obstacle is real. Both threshold planners stop. 28 of 1,536 goals.",
         "The risk MPC clips an obstacle; both threshold planners stop"],
 };
+let current = "82", FRAMES = {};
+fetch("img/frames/times.json").then((r) => r.json()).then((t) => { FRAMES = t; });
+document.getElementById("case-slot").addEventListener("simtime", (e) => {
+  const t = e.detail, times = FRAMES[current] || [0];
+  let k = 0;
+  while (k + 1 < times.length && times[k + 1] <= t + 1e-6) k++;
+  const src = `img/frames/${current}/${String(k).padStart(2, "0")}.jpg`;
+  const img = document.getElementById("case-cam");
+  if (!img.src.endsWith(src)) img.src = src;
+  document.getElementById("case-clock").textContent = `${t.toFixed(1)} s`;
+});
 function showCase(id) {
   const [text, title] = CASES[id];
-  document.getElementById("case-cam").src = `img/cam_${id}.jpg`;
+  current = id;
+  document.getElementById("case-cam").src = `img/frames/${id}/00.jpg`;
   document.getElementById("case-text").textContent = text;
   const slot = document.getElementById("case-slot");
   slot.dataset.src = `data/val_${id}.json`;

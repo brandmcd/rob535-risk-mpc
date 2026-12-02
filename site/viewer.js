@@ -302,6 +302,7 @@ function setup(root,d,defaults,title) {
   let updateCards=[];
   function render(){
     slider.value=step;clock.textContent=(dt*step).toFixed(1)+' / '+(dt*limit()).toFixed(1)+' s';
+    root.dispatchEvent(new CustomEvent('simtime',{detail:dt*step,bubbles:true}));
     for(const update of updateCards) update();
     draw();
   }
