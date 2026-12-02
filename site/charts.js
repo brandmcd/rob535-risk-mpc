@@ -168,35 +168,6 @@ function stage1() {
   const a = lineChart(document.getElementById("chart-dial"), { series: dial, xlab: "planner setting (δ or τ)",
     ylab: "true collision probability", xmax: 0.52, ymax: 0.4, ref: "risk = setting", xfmt: (v) => v.toFixed(1) });
   onVisible(document.getElementById("chart-dial"), a);
-  const trade = ["risk", "sparrows", "armtd"].map((k) => ({
-    key: k, color: COL[k], label: NAME[k],
-    pts: byMode(rows, k).map((r) => ({ x: r.true_risk, y: r.reach,
-      tip: `${k === "risk" ? "δ" : "τ"} = ${r.param}: risk ${pct(r.true_risk)}, reach ${pct(r.reach)}` })),
-  }));
-  const b = lineChart(document.getElementById("chart-trade1"), { series: trade, xlab: "true collision probability",
-    ylab: "fraction reaching the goal", xmax: 0.4, ymin: 0.4, ymax: 1.0, xfmt: (v) => (100 * v).toFixed(0) + "%" });
-  onVisible(document.getElementById("chart-trade1"), b);
-}
-
-export function stage2(net) {
-  // no planner collided on the real scenes, so the comparison is progress at each setting
-  const rows = S[net === "lidar" ? "nusc" : "nusc_fbocc"];
-  const pick = (k, v) => byMode(rows, k, (r) => (k === "risk" ? r.variant === v : true));
-  const series = [
-    ...["risk", "sparrows", "armtd"].map((k) => ({
-      key: k, color: COL[k], label: k === "risk" ? "Risk MPC, path scale (\u03b4)" : NAME[k],
-      pts: pick(k, "path").map((r) => ({ x: r.param, y: r.reach,
-        tip: `${k === "risk" ? "\u03b4" : "\u03c4"} = ${r.param}: reached ${pct(r.reach)}, ${r.collisions}/${r.n} collided` })),
-    })),
-    { key: "cal", color: COL.risk, dashed: true, label: "Risk MPC, temperature only",
-      pts: pick("risk", "cal").map((r) => ({ x: r.param, y: r.reach, tip: `\u03b4 = ${r.param} (temperature only): reached ${pct(r.reach)}` })) },
-  ];
-  const a = lineChart(document.getElementById("chart-s2"), { series, xlab: "planner setting (\u03b4 or \u03c4)",
-    ylab: "fraction reaching the goal", xmax: 0.72, ymax: 1.0, xfmt: (v) => v.toFixed(1), legendRows: 2 });
-  document.getElementById("cap-s2").innerHTML = net === "lidar"
-    ? "<b>Fig. 8.</b> LiDAR map: with the fitted path scale the risk MPC finishes 95% of runs at \u03b4 = 0.2, as often as the baselines at \u03c4 = 0.2; temperature scaling alone gives 85%."
-    : "<b>Fig. 8.</b> FB-OCC map: the camera network over-predicts occupancy, so every planner stalls more; the path scale lifts the risk MPC from 26% to 68% at \u03b4 = 0.2.";
-  if (stage2.seen) a(); else onVisible(document.getElementById("chart-s2"), () => { stage2.seen = true; a(); });
 }
 
 let HARD = {};
@@ -225,11 +196,11 @@ export function harder(key) {
   const b = lineChart(document.getElementById("chart-h2"), { series: trade, xlab: "observed collision rate",
     ylab: "fraction reaching the goal", xmax: xm, ymax: 1.0, xfmt: (v) => (100 * v).toFixed(0) + "%", legendRows: 2 });
   const n = rows[0].n;
-  document.getElementById("cap-h1").innerHTML = `<b>Fig. 6.</b> ${T.title}, ${n} goals per setting, 95% Wilson intervals. The risk MPC stays under the dotted line; the baselines collide even at τ = 0.05.`;
+  document.getElementById("cap-h1").innerHTML = `<b>Fig. 5.</b> ${T.title}, ${n} goals per setting, 95% Wilson intervals. The risk MPC stays under the dotted line; the baselines collide even at τ = 0.05.`;
   document.getElementById("cap-h2").innerHTML = {
-    lidar: "<b>Fig. 7.</b> At 1.6% collisions the risk MPC reaches 66% of the goals; the baselines reach 38% and 33%. Above about 7% the curves meet.",
-    fbocc: `<b>Fig. 7.</b> ${T.title}: where the curves overlap the baselines finish slightly more often, but only the risk MPC gets under 2% collisions.`,
-    fbocc_val: "<b>Fig. 7.</b> On scenes FB-OCC never trained on, the risk MPC reaches more goals at every collision rate: 66% against 46&ndash;47% at about 6.5%, and 83% against 67% at about 14%.",
+    lidar: "<b>Fig. 6.</b> At 1.6% collisions the risk MPC reaches 66% of the goals; the baselines reach 38% and 33%. Above about 7% the curves meet.",
+    fbocc: `<b>Fig. 6.</b> ${T.title}: where the curves overlap the baselines finish slightly more often, but only the risk MPC gets under 2% collisions.`,
+    fbocc_val: "<b>Fig. 6.</b> On scenes FB-OCC never trained on, the risk MPC reaches more goals at every collision rate: 52% against 27&ndash;32% at about 3%, and 83% against 67% (SPARROWS-style) at about 14%.",
   }[key];
   if (harder.seen) { a(); b(); } else onVisible(document.getElementById("chart-h1"), () => { harder.seen = true; a(); b(); });
 }
@@ -253,7 +224,6 @@ export async function initCharts() {
     .map((u) => fetch(u).then((r) => r.json())));
   HARD = await fetch("data/harder.json").then((r) => r.json());
   stage1();
-  harder("lidar");
-  stage2("lidar");
+  harder("fbocc_val");
   ece();
 }

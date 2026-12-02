@@ -1,4 +1,4 @@
-import { initCharts, stage2, harder } from "./charts.js";
+import { initCharts, harder } from "./charts.js";
 
 document.querySelectorAll(".tabs button[data-hset]").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll(".tabs button[data-hset]").forEach((x) => x.setAttribute("aria-selected", x === b ? "true" : "false"));
@@ -11,20 +11,7 @@ const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.3 });
 document.querySelectorAll(".card").forEach((c, i) => { c.style.transitionDelay = `${i * 90}ms`; io.observe(c); });
 
-// Network tabs switch the stage 2 charts and the stage 2 viewers.
 const viewers = new Map();
-document.querySelectorAll(".tabs button[data-net]").forEach((b) => b.addEventListener("click", () => {
-  document.querySelectorAll(".tabs button[data-net]").forEach((x) => x.setAttribute("aria-selected", x === b ? "true" : "false"));
-  const net = b.dataset.net;
-  stage2(net);
-  document.querySelectorAll(".sim-slot[data-net]").forEach((slot) => {
-    slot.dataset.src = slot.dataset.src.replace(/stage2_(lidar|fbocc)_/, `stage2_${net}_`);
-    if (!slot.dataset.titleLidar) slot.dataset.titleLidar = slot.dataset.title;
-    slot.dataset.title = net === "lidar" ? slot.dataset.titleLidar : slot.dataset.titleFbocc;
-    mount(slot, true);
-  });
-}));
-
 let mountSimViewer = null;
 async function mount(slot, force) {
   if (!mountSimViewer) return;

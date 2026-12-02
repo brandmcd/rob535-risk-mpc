@@ -28,20 +28,17 @@
 
 <section class="question" aria-label="Research question">
   <p class="q">When a car plans on a learned occupancy map, does it get the collision rate it asked for?</p>
-  <p>Most planners round the map to occupied or free at a threshold &tau;. Our MPC plans on the probabilities and keeps the whole drive's collision probability under a budget &delta; you choose.</p>
+  <p>Occupancy networks give each cell around the car a probability of being occupied. Most planners round that map to occupied or free at a threshold &tau;, so the collision rate depends on a number that states no risk. Our MPC plans on the probabilities and keeps the whole drive's collision probability under a budget &delta; you choose.</p>
   <div class="cards">
-    <div class="card"><div class="big">&le; &delta;</div><p>Observed collision rate stayed under the budget in every setting, on synthetic and real scenes.</p></div>
-    <div class="card"><div class="big">0.6&ndash;35%</div><p>True risk of the threshold planners as &tau; goes from 0.05 to 0.5.</p></div>
-    <div class="card"><div class="big">66% vs 38%</div><p>Real-scene goals reached at the same 1.6% collision rate: risk MPC against a &tau; = 0.05 threshold (LiDAR map).</p></div>
+    <div class="card"><div class="big">&le; &delta;</div><p>The risk MPC's collision rate stayed under its budget at every setting, on synthetic roads and on real nuScenes scenes.</p></div>
+    <div class="card"><div class="big">52% vs 27&ndash;32%</div><p>Goals reached at the same 3% collision rate on 110 held-out scenes: risk MPC against the two threshold planners.</p></div>
+    <div class="card"><div class="big">1% &rarr; 35%</div><p>True risk of the threshold planners as &tau; goes from 0.05 to 0.5, with nothing in &tau; that predicts it.</p></div>
   </div>
-  <div class="sim-slot" data-src="data/stage1_seed3.json"
-       data-title="Same road, three planners. Tap &ldquo;sample a world&rdquo; to draw which obstacles exist."
-       data-runs="risk:0.05,sparrows:0.3,armtd:0.3"></div>
 </section>
 
 <section id="method">
-  <h2>The budget constraint</h2>
-  <p>Every 0.2 s the MPC plans 4 s ahead under one constraint. Tap a term.</p>
+  <h2>One MPC, three collision rules</h2>
+  <p>All three planners share one kinematic-bicycle MPC (CasADi and IPOPT, 0.2 s steps, 4 s horizon) and one occupancy map. Only the collision rule differs. The risk MPC turns the map into a hazard per meter and caps the hazard of the whole drive. Tap a term.</p>
   <figure class="eqx" id="eqx">
     <div class="eqx-math" id="eqx-math" aria-label="Risk budget constraint"></div>
     <figcaption class="eqx-info" aria-live="polite">
@@ -56,40 +53,37 @@
   </figure>
   <figure class="wide">
     <img src="img/risk_model.png" alt="Occupancy map, hazard field, and a planned path accumulating hazard H = 0.39" loading="lazy">
-    <figcaption><b>Fig. 1.</b> Hazard counts a blob as one object: this path's risk is 0.32, not the 0.99 that independent cells would give.</figcaption>
+    <figcaption><b>Fig. 1.</b> Hazard counts a blob of cells as one object: this path's risk is 0.32, not the 0.99 that independent cells would give.</figcaption>
   </figure>
   <figure class="wide">
     <img src="img/baselines.png" alt="SPARROWS-style circles and the ARMTD-style swept box along the same plan" loading="lazy">
-    <figcaption><b>Fig. 2.</b> The baselines treat cells with p &gt; &tau; as walls and check the plan with circles (SPARROWS) or a swept box (ARMTD).</figcaption>
+    <figcaption><b>Fig. 2.</b> The baselines treat cells with p &gt; &tau; as walls and keep circles (SPARROWS-style) or swept boxes (ARMTD-style) clear of them.</figcaption>
   </figure>
 </section>
 
 <section id="synthetic">
   <h2>Synthetic roads: only &delta; bounds the true risk</h2>
   <p>1,000 roads whose obstacles each exist with a known probability, so every path's true risk is exact.</p>
-  <div class="chart-pair">
+  <div class="sim-slot" data-src="data/stage1_seed3.json"
+       data-title="Same road, three planners. Tap &ldquo;sample a world&rdquo; to draw which obstacles exist."
+       data-runs="risk:0.05,sparrows:0.3,armtd:0.3"></div>
   <figure class="chart-fig">
     <div id="chart-dial" class="chart" role="img" aria-label="Each planner's setting against its true collision probability"></div>
-    <figcaption><b>Fig. 3.</b> Risk MPC stays under the dotted line; the baselines' risk follows &tau; with no stated rule.</figcaption>
+    <figcaption><b>Fig. 3.</b> The risk MPC stays under the dotted line at every &delta;; the baselines' risk follows &tau; with no stated rule. At 1% true risk the baselines still reached the goal more often on these roads.</figcaption>
   </figure>
-  <figure class="chart-fig">
-    <div id="chart-trade1" class="chart" role="img" aria-label="Fraction reaching the goal against true collision probability"></div>
-    <figcaption><b>Fig. 4.</b> At low risk the baselines finish more often, but their risk is known only after the fact.</figcaption>
-  </figure>
-  </div>
   <figure class="wide">
     <img src="img/compare_miscalibration.png" alt="True risk of each planner on overconfident, calibrated and underconfident maps" loading="lazy">
-    <figcaption><b>Fig. 5.</b> On an overconfident map, &tau; = 0.1 jumps from 1.9% to 10.5% true risk; the risk MPC at &delta; = 0.05 rises to 4.7% and stays under its budget.</figcaption>
+    <figcaption><b>Fig. 4.</b> On an overconfident map, &tau; = 0.1 rises from 1.9% to 10.5% true risk; the risk MPC at &delta; = 0.05 rises to 4.7% and stays under its budget.</figcaption>
   </figure>
 </section>
 
 <section id="harder">
-  <h2>Real scenes, goals near obstacles: only &delta; bounds the collision rate</h2>
-  <p>Each run starts at a recorded nuScenes pose and drives to a goal 10&ndash;25 m ahead whose straight line passes within 2 m of a labeled obstacle. Every goal is reachable on the labels, so a collision is the planner's doing. 5,147 of 5,169 collisions repeat on a second machine, all on labeled objects.</p>
+  <h2>Real scenes: only &delta; bounds the collision rate</h2>
+  <p>With the goal set to where the recorded car was 4 s later, the path is already clear, and no planner collided in 7,104 runs. So each run here drives to a goal 10&ndash;25 m ahead whose straight line passes within 2 m of a labeled obstacle. Every goal is reachable on the labels, so a collision is the planner's doing; 5,147 of 5,169 collisions repeat on a second machine, all on labeled objects.</p>
   <div class="tabs" role="tablist" aria-label="Network and scenes">
-    <button role="tab" aria-selected="true" data-hset="lidar">LiDAR, mini</button>
+    <button role="tab" aria-selected="true" data-hset="fbocc_val">FB-OCC, 110 held-out scenes</button>
+    <button role="tab" aria-selected="false" data-hset="lidar">LiDAR, mini</button>
     <button role="tab" aria-selected="false" data-hset="fbocc">FB-OCC, mini</button>
-    <button role="tab" aria-selected="false" data-hset="fbocc_val">FB-OCC, 150 held-out scenes</button>
   </div>
   <div class="chart-pair">
   <figure class="chart-fig">
@@ -103,41 +97,21 @@
   </div>
 </section>
 
-<section id="nuscenes">
-  <h2>Real scenes, recorded goals: nobody collides, so the question is progress</h2>
-  <p>With the goal set to where the recorded car was 4 s later, the path is already known to be clear. Across 7,104 runs on 96 nuScenes scenarios and two networks, no planner touched a labeled obstacle.</p>
-  <div class="tabs" role="tablist" aria-label="Occupancy network">
-    <button role="tab" aria-selected="true" data-net="lidar">LiDAR U-Net</button>
-    <button role="tab" aria-selected="false" data-net="fbocc">FB-OCC cameras</button>
-  </div>
-  <figure class="chart-fig">
-    <div id="chart-s2" class="chart" role="img" aria-label="Fraction reaching the goal at each planner setting"></div>
-    <figcaption id="cap-s2"></figcaption>
-  </figure>
-  <div class="sim-slot" data-src="data/stage2_lidar_54.json" data-net="lidar"
-       data-title="At &tau; = 0.1 neither baseline moves; the risk MPC reaches the goal"
-       data-title-fbocc="Same scene on the FB-OCC map: every planner reaches the goal"
-       data-runs="risk:0.2,sparrows:0.1,armtd:0.1"></div>
-  <figure class="wide">
-    <img src="img/phantom_label.png" alt="Front camera with a labeled obstacle cell on a painted lane line, next to the Occ3D label map" loading="lazy">
-    <figcaption><b>Fig. 9.</b> Before filtering, every counted collision was this one label: a 0.4 m cell on a painted lane line. We now drop isolated one-layer label specks.</figcaption>
-  </figure>
-</section>
-
 <section id="calibration">
-  <h2>Calibration: per cell isn't enough</h2>
+  <h2>Calibrate the path, not just the cell</h2>
+  <p>The budget holds only if the planner's path risk is calibrated. Temperature scaling fixes each cell; fitting the hazard model's correlation length on held-out scenes fixes the path.</p>
   <figure class="chart-fig">
     <div id="chart-ece" class="chart" role="img" aria-label="Calibration error at cell and path level for both networks"></div>
-    <figcaption><b>Fig. 10.</b> Calibration error, lower is better. Fitting the path scale helps both networks; temperature scaling alone fails on FB-OCC, which over-predicts occupancy.</figcaption>
+    <figcaption><b>Fig. 7.</b> Calibration error on nuScenes mini, lower is better. The path scale helps both networks; temperature scaling alone makes FB-OCC's path risk worse.</figcaption>
   </figure>
 </section>
 
 <section id="limits">
   <h2>Limits</h2>
   <ul class="limits">
-    <li>Observed risk sits well below &delta;; the budget is safe but not tight.</li>
-    <li>The near-obstacle goals are chosen to be hard, so their collision rates are higher than lane following would give.</li>
-    <li>Each scene is one frozen frame. FB-OCC trained on 6 of the 10 mini scenes; the val scenes remove that overlap.</li>
+    <li>Each scene is one frozen frame, and unobserved cells count as free when scoring collisions.</li>
+    <li>The goals near obstacles are chosen to be hard, so their collision rates are higher than lane following would give.</li>
+    <li>FB-OCC trained on 6 of the 10 mini scenes; the 110 validation scenes remove that overlap. We drop one-voxel label specks, which had caused every earlier recorded-goal collision.</li>
   </ul>
 </section>
 

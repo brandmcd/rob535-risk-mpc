@@ -14,7 +14,7 @@ from paper_figs import merged, nusc_table  # noqa: E402
 
 SETS = {"lidar": ("LiDAR U-Net, mini", "results/goals_{g}/lidar"),
         "fbocc": ("FB-OCC, mini", "results/goals_{g}/fbocc"),
-        "fbocc_val": ("FB-OCC, 150 held-out val scenes", "results/fbocc_val_goals_{g}")}
+        "fbocc_val": ("FB-OCC, 110 held-out validation scenes", "results/fbocc_val_goals_{g}")}
 
 out = {}
 for key, (title, pat) in SETS.items():
