@@ -69,14 +69,17 @@ def main():
     ap.add_argument("--modes", default="risk,sparrows,armtd", help="comma-separated planners to run")
     ap.add_argument("--append", action="store_true", help="add rows to --out instead of overwriting it")
     ap.add_argument("--scale", default="results/path_scale.json", help="path scale from path_calib.py")
+    ap.add_argument("--deltas", default=",".join(map(str, DELTAS)))
+    ap.add_argument("--taus", default=",".join(map(str, TAUS)))
     a = ap.parse_args()
     load(a.data, a.pred, a.scale)
     idx = np.where(D["usable"])[0]
     if a.limit:
         idx = idx[:a.limit]
     variants = ["raw", "cal"] + (["path"] if "scale" in D else [])
-    jobs = [(int(i), "risk", d, v) for i in idx for d in DELTAS for v in variants]
-    jobs += [(int(i), m, t, "raw") for i in idx for t in TAUS for m in ("sparrows", "armtd")]
+    deltas, taus = [float(x) for x in a.deltas.split(",")], [float(x) for x in a.taus.split(",")]
+    jobs = [(int(i), "risk", d, v) for i in idx for d in deltas for v in variants]
+    jobs += [(int(i), m, t, "raw") for i in idx for t in taus for m in ("sparrows", "armtd")]
     jobs = [j for j in jobs if j[1] in a.modes.split(",")]
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     t0 = time.time()

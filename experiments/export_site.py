@@ -28,7 +28,7 @@ STAGE1_RUNS = [("risk", 0.02), ("risk", 0.05), ("risk", 0.2), ("sparrows", 0.1),
                ("sparrows", 0.5), ("armtd", 0.1), ("armtd", 0.3), ("armtd", 0.5)]
 STAGE2 = [("lidar", "data/stage2/pred.npz", "results/path_scale.json"),
           ("fbocc", "data/stage2/pred_fbocc_max.npz", "results/fbocc/path_scale.json")]
-STAGE2_IDX = [125, 54]
+STAGE2_IDX = [54]
 STAGE2_RUNS = [("risk", 0.05), ("risk", 0.2), ("sparrows", 0.1), ("sparrows", 0.3), ("armtd", 0.1), ("armtd", 0.3)]
 
 

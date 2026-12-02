@@ -8,6 +8,7 @@ import os
 from functools import lru_cache
 
 import numpy as np
+from scipy import ndimage
 from scipy.spatial.transform import Rotation
 
 from .maps import Car, Grid
@@ -16,6 +17,7 @@ RES, HALF, NXY = 0.4, 40.0, 200
 X0 = -HALF + RES / 2
 OBSTACLE_CLASSES = list(range(0, 11)) + [15, 16]   # objects, man-made, vegetation
 BAND = slice(3, 8)
+MIN_LAYERS = 2                                      # see solid()
 ZOE = Car(length=4.08, width=1.73, wheelbase=2.59, rear_to_center=1.3)   # nuScenes car
 FEAT_Z = [-1.0, 0.2, 1.0, 2.2, 5.4]                 # height bins for point counts
 
@@ -29,6 +31,20 @@ def usable(samples):
     collision along the way can be scored."""
     inside = (np.abs(samples["goal"]) <= HALF - GOAL_MARGIN).all(axis=1)
     return samples["path_free"] & inside
+
+
+def solid(hit):
+    """2D obstacle map from per-layer obstacle voxels (x, y, layer), dropping label specks.
+
+    A cell counts if its obstacle spans at least MIN_LAYERS height layers or it touches
+    another obstacle cell (8-neighborhood). This removes isolated one-layer, one-cell
+    labels: in scene-0655 one such label sits on a painted lane line with nothing on the
+    road in the camera images. Cones, poles and posts span several layers and stay.
+    """
+    occ = hit.any(axis=2)
+    lab, n = ndimage.label(occ, structure=np.ones((3, 3)))
+    size = np.bincount(lab.ravel(), minlength=n + 1)
+    return occ & ((hit.sum(axis=2) >= MIN_LAYERS) | (size[lab] >= 2))
 
 
 def grid_of(p):
@@ -122,8 +138,8 @@ class NuScenes:
         scene = self.scene_name[self.samples[sample_token]["scene_token"]]
         lab = np.load(os.path.join(self.occ_root, scene, sample_token, "labels.npz"))
         sem, seen = lab["semantics"][:, :, BAND], lab["mask_lidar"][:, :, BAND] > 0
-        occ = (np.isin(sem, OBSTACLE_CLASSES) & seen).any(axis=2)
-        return occ, seen.any(axis=2)
+        hit = np.isin(sem, OBSTACLE_CLASSES) & seen
+        return solid(hit), seen.any(axis=2)
 
     def ego_track(self, sample_token, horizon):
         """Ego poses (x, y, heading) at the LiDAR sweep rate from the keyframe to horizon

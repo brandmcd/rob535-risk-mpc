@@ -41,7 +41,9 @@ def boot_ci(x, n=2000, seed=0):
 
 
 def synthetic():
-    df = read("results/synthetic.csv", "results/synthetic_armtd.csv")
+    import glob
+    big = sorted(glob.glob("results/syn1000/synthetic_*.csv"))      # 1000-map run, if present
+    df = read(*big) if big else read("results/synthetic.csv", "results/synthetic_armtd.csv")
     base = df[df.map_T == 1.0]
     rows = []
     for (mode, param), g in base.groupby(["mode", "param"]):
@@ -64,7 +66,7 @@ def synthetic():
             ax[0].annotate(f"{r.param:g}", (r.true_risk, r.reach), textcoords="offset points", xytext=(4, 4),
                            fontsize=8, color=c)
     ax[0].set(xlabel="mean true collision probability", ylabel="fraction of runs reaching the goal",
-              title="Stage 1: safety vs progress (200 maps)")
+              title=f"Stage 1: safety vs progress ({df.seed.nunique()} maps)")
     ax[0].legend()
     s = t[t["mode"] == "risk"]
     ax[1].errorbar(s.param, s.true_risk, yerr=[s.true_risk - s.lo, s.hi - s.true_risk], fmt="o-", label="true risk")
@@ -177,7 +179,7 @@ def path_level(res="results", tag=""):
             ece += n * abs(q[m].mean() - k / n)
         ece /= len(y)
         out[name] = dict(ece=ece, mean_pred=float(q.mean()))
-        ax.errorbar(xs, ys, yerr=[lo, hi], fmt="o-", color=c, label=f"{name} (ECE {ece:.3f})")
+        ax.errorbar(xs, ys, yerr=[np.clip(lo, 0, None), np.clip(hi, 0, None)], fmt="o-", color=c, label=f"{name} (ECE {ece:.3f})")
     ax.plot([0, 1], [0, 1], "k:", lw=0.8)
     ax.set(xlabel="predicted collision probability of the path", ylabel="observed collision frequency",
            title=f"Path-level reliability, {len(y)} rollouts")

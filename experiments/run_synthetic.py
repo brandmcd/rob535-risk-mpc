@@ -49,16 +49,22 @@ def fit_correction(T_true, n_maps=50, samples=20, rng_seed=0):
     return fit_temperature(np.concatenate(ps), np.concatenate(ys))
 
 
-def jobs(n_maps, corrections):
-    for seed in range(n_maps):
-        for d in DELTAS:
+def jobs(seeds, corrections, deltas=DELTAS, taus=TAUS, miscal_taus=()):
+    """miscal_taus: also run both baselines on the miscalibrated maps (raw and corrected)
+    at these tau, to compare how each planner reacts to a miscalibrated map."""
+    for seed in seeds:
+        for d in deltas:
             yield seed, "risk", d, 1.0, 1.0
-        for t in TAUS:
+        for t in taus:
             yield seed, "sparrows", t, 1.0, 1.0
             yield seed, "armtd", t, 1.0, 1.0
         for T in MISCAL_T:
             yield seed, "risk", MISCAL_DELTA, T, 1.0
             yield seed, "risk", MISCAL_DELTA, T, corrections[T]
+            for t in miscal_taus:
+                for m in ("sparrows", "armtd"):
+                    yield seed, m, t, T, 1.0
+                    yield seed, m, t, T, corrections[T]
 
 
 def run(job):
@@ -84,6 +90,10 @@ def run(job):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--maps", type=int, default=200)
+    ap.add_argument("--seed0", type=int, default=0, help="first map seed; maps are seed0 .. seed0 + maps - 1")
+    ap.add_argument("--deltas", default=",".join(map(str, DELTAS)))
+    ap.add_argument("--taus", default=",".join(map(str, TAUS)))
+    ap.add_argument("--miscal-taus", default="", help="tau values for baselines on miscalibrated maps")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--out", default="results/synthetic.csv")
     ap.add_argument("--modes", default="risk,sparrows,armtd", help="comma-separated planners to run")
@@ -92,7 +102,11 @@ def main():
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     corrections = {T: fit_correction(T) for T in MISCAL_T}
     print("fitted correction temperatures:", corrections, flush=True)
-    todo = [j for j in jobs(a.maps, corrections) if j[1] in a.modes.split(",")]
+    floats = lambda v: [float(x) for x in v.split(",") if x]
+    seeds = range(a.seed0, a.seed0 + a.maps)
+    assert a.seed0 + a.maps <= CALIB_SEED0, "test maps must not overlap calibration maps"
+    todo = [j for j in jobs(seeds, corrections, floats(a.deltas), floats(a.taus), floats(a.miscal_taus))
+            if j[1] in a.modes.split(",")]
     t0 = time.time()
     with open(a.out, "a" if a.append else "w", newline="") as f, Pool(a.workers) as pool:
         wr = csv.DictWriter(f, FIELDS)
