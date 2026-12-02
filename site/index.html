@@ -76,8 +76,8 @@
 </section>
 
 <section id="method">
-  <h2>One MPC, three collision rules</h2>
-  <p>All three planners share one kinematic-bicycle MPC (CasADi and IPOPT, 0.2 s steps, 4 s horizon) and one occupancy map. Only the collision rule differs. The risk MPC turns the map into a hazard per meter and caps the hazard of the whole drive. Tap a term.</p>
+  <h2>One MPC, four collision rules</h2>
+  <p>All planners share one kinematic-bicycle MPC (CasADi and IPOPT, 0.2 s steps, 4 s horizon) and one occupancy map. Only the collision rule differs: two threshold checks (circles, SPARROWS-style; swept boxes, ARMTD-style), a chance constraint that treats every cell as its own obstacle, and our risk budget, which turns the map into a hazard per meter and caps the hazard of the whole drive. Tap a term.</p>
   <figure class="eqx" id="eqx">
     <div class="eqx-math" id="eqx-math" aria-label="Risk budget constraint"></div>
     <figcaption class="eqx-info" aria-live="polite">
@@ -130,6 +130,7 @@
   <ul class="limits">
     <li>Each scene is one frozen frame, and unobserved cells count as free when scoring collisions.</li>
     <li>The goals near obstacles are chosen to be hard, so their collision rates are higher than lane following would give.</li>
+    <li>SPARROWS and ARMTD are manipulator planners; we borrow their collision checks for a car. RTD, their car counterpart, is not implemented.</li>
     <li>FB-OCC trained on 6 of the 10 mini scenes; the 110 validation scenes remove that overlap. We drop one-voxel label specks, which had caused every earlier recorded-goal collision.</li>
   </ul>
 </section>

@@ -1,6 +1,6 @@
 // Small SVG charts drawn from data/summary.json. No dependencies.
 const NS = "http://www.w3.org/2000/svg";
-const COL = { risk: "#0072B2", sparrows: "#D55E00", armtd: "#009E73" };
+const COL = { risk: "#0072B2", sparrows: "#D55E00", armtd: "#009E73", indep: "#CC79A7" };
 const NAME = { risk: "Risk MPC (δ)", sparrows: "SPARROWS-style (τ)", armtd: "ARMTD-style (τ)" };
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -176,18 +176,18 @@ export function harder(key) {
   const T = HARD[key];
   if (!T) return;
   const rows = T.sampled;
-  const lab = (k) => (k === "risk" ? "Risk MPC, path scale (δ)" : NAME[k]);
-  const sym = (k) => (k === "risk" ? "δ" : "τ");
-  const pick = (k) => byMode(rows, k, (r) => (k === "risk" ? r.variant === "path" : true));
-  const rate = ["risk", "sparrows", "armtd"].map((k) => ({
+  const lab = (k) => (k === "risk" ? "Risk MPC (δ)" : k === "indep" ? "Independent cells (δ)" : NAME[k]);
+  const sym = (k) => (k === "risk" || k === "indep" ? "δ" : "τ");
+  const pick = (k) => (k === "indep" ? byMode(rows, "risk", (r) => r.variant === "indep") : byMode(rows, k, (r) => (k === "risk" ? r.variant === "path" : true)));
+  const rate = ["risk", "sparrows", "armtd", "indep"].map((k) => ({
     key: k, color: COL[k], label: lab(k),
     pts: pick(k).map((r) => ({ x: r.param, y: r.rate, lo: r.lo, hi: r.hi,
       tip: `${sym(k)} = ${r.param}: ${r.collisions}/${r.n} collided (${pct(r.rate)})` })),
   }));
   const ymax = Math.max(0.12, Math.ceil(Math.max(...rows.filter((r) => r.mode !== "risk" || r.variant === "path").map((r) => r.hi)) * 20) / 20);
   const a = lineChart(document.getElementById("chart-h1"), { series: rate, xlab: "planner setting (δ or τ)",
-    ylab: "observed collision rate", xmax: 0.72, ymax, ref: "rate = δ", xfmt: (v) => v.toFixed(1), legendRows: 2 });
-  const trade = ["risk", "sparrows", "armtd"].map((k) => ({
+    ylab: "observed collision rate", xmax: 0.92, ymax, ref: "rate = δ", xfmt: (v) => v.toFixed(1), legendRows: 2 });
+  const trade = ["risk", "sparrows", "armtd", "indep"].map((k) => ({
     key: k, color: COL[k], label: lab(k),
     pts: pick(k).map((r) => ({ x: r.rate, y: r.reach,
       tip: `${sym(k)} = ${r.param}: ${pct(r.rate)} collided, ${pct(r.reach)} reached` })),
@@ -196,11 +196,11 @@ export function harder(key) {
   const b = lineChart(document.getElementById("chart-h2"), { series: trade, xlab: "observed collision rate",
     ylab: "fraction reaching the goal", xmax: xm, ymax: 1.0, xfmt: (v) => (100 * v).toFixed(0) + "%", legendRows: 2 });
   const n = rows[0].n;
-  document.getElementById("cap-h1").innerHTML = `<b>Fig. 5.</b> ${T.title}, ${n} goals per setting, 95% Wilson intervals. The risk MPC stays under the dotted line; the baselines collide even at τ = 0.05.`;
+  document.getElementById("cap-h1").innerHTML = `<b>Fig. 5.</b> ${T.title}, ${n} goals per setting, 95% Wilson intervals. The risk MPC stays under the dotted line. Threshold planners reach zero collisions only at τ ≤ 0.01, where they barely move; the independent-cell planner stays near zero but rarely moves at any δ.`;
   document.getElementById("cap-h2").innerHTML = {
-    lidar: "<b>Fig. 6.</b> At 1.6% collisions the risk MPC reaches 66% of the goals; the baselines reach 38% and 33%. Above about 7% the curves meet.",
-    fbocc: `<b>Fig. 6.</b> ${T.title}: where the curves overlap the baselines finish slightly more often, but only the risk MPC gets under 2% collisions.`,
-    fbocc_val: "<b>Fig. 6.</b> On scenes FB-OCC never trained on, the risk MPC reaches more goals at every collision rate: 52% against 27&ndash;32% at about 3%, and 83% against 67% (SPARROWS-style) at about 14%.",
+    lidar: "<b>Fig. 6.</b> At 1.6% collisions the risk MPC reaches 66% of the goals; the threshold planners reach 38% and 33%. Above about 7% the curves meet.",
+    fbocc: `<b>Fig. 6.</b> ${T.title}: near 4.5% collisions the threshold planners finish slightly more often; at low rates the risk MPC is ahead (28% of goals at 0.5% collisions, against 17%).`,
+    fbocc_val: "<b>Fig. 6.</b> On scenes FB-OCC never trained on, the risk MPC reaches more goals at every collision rate: 35% against 17&ndash;18% at 1.2%, 52% against 32% at about 3%, and 83% against 67% at about 14%. With the true map, the SPARROWS-style planner collides in none of 1,536 runs; with no collision constraint, the MPC collides in 56%.",
   }[key];
   if (harder.seen) { a(); b(); } else onVisible(document.getElementById("chart-h1"), () => { harder.seen = true; a(); b(); });
 }
