@@ -229,3 +229,28 @@ figure.cam img { aspect-ratio: 3 / 1; }
 .intro figcaption { margin-top: 6px; }
 .results .cards { margin: 16px 0 8px; }
 @media (max-width: 560px) { .intro .il { font-size: 22px; } .ip-head { min-height: 76px; } }
+
+/* Phones (iPhone widths 375-430 px). */
+.swipe-hint { display: none; }
+main, .hero, footer { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+.intro > .tl { margin-top: 14px; }
+@media (max-width: 560px) {
+  main { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+  /* Wide raster figures keep a readable size and scroll sideways. */
+  .pan { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; border: 1px solid var(--line); border-radius: 6px; }
+  .pan img { width: 680px !important; max-width: none; border: 0 !important; border-radius: 0; display: block; }
+  .swipe-hint { display: block; font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+  /* Fig. 1: compact panels, and a timeline pinned to the bottom of the screen while the figure is in view. */
+  .ip { padding: 8px 10px 10px; }
+  .ip-head { min-height: 0; }
+  .ip-status { font-size: 14px; line-height: 1.4; min-height: 2.8em; }
+  .intro-stage { gap: 10px; }
+  .intro .il { font-size: 24px; }
+  .intro .ghost-l { font-size: 24px; }
+  .intro > .tl { position: sticky; bottom: 0; z-index: 5; background: rgba(255,255,255,0.96); margin: 10px -14px 0; padding: 8px 14px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); gap: 8px; }
+  .tl-play { min-width: 64px; }
+  .tl-tick { font-size: 11px; }
+  .settings { gap: 8px 16px; }
+  .set-l { min-width: 92px; }
+  .chart .legend text { font-size: 14px; }
+}

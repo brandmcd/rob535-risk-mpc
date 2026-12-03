@@ -94,7 +94,8 @@ export function mountIntro(box) {
 
   // Controls: timeline, settings, truth toggle.
   const ctl = box.querySelector(".intro-ctl");
-  const tl = html("div", "tl", ctl);
+  const tl = html("div", "tl", null);
+  box.insertBefore(tl, ctl);
   const play = html("button", "tl-play", tl, "Play"); play.type = "button";
   const track = html("div", "tl-track", tl);
   const slider = html("input", null, track);
@@ -200,7 +201,7 @@ export function mountIntro(box) {
 
   // Tap or hover any cell to read its probability.
   for (const X of [A, B]) {
-    X.svg.addEventListener("pointermove", (e) => {
+    const read = (e) => {
       const pt = X.svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
       const m = pt.matrixTransform(X.svg.getScreenCTM().inverse());
       const i = Math.floor((m.x - X0) / C), j = Math.floor((m.y - Y0) / C);
@@ -208,7 +209,9 @@ export function mountIntro(box) {
       const q = X.cells[i * NY + j].q;
       readout.textContent = `Cell under the pointer: occupied with probability ${(q * 100).toFixed(q < 0.1 ? 1 : 0)}%.` +
         (X === A ? ` At τ = ${tau} the threshold planner treats it as ${q > tau ? "a wall" : "empty road"}.` : " The budget planner keeps this number.");
-    });
+    };
+    X.svg.addEventListener("pointermove", read);
+    X.svg.addEventListener("pointerdown", read);
   }
 
   setup();
