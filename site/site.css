@@ -145,3 +145,33 @@ figure.cam img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: 
   .case-grid { grid-template-columns: 2fr 3fr; }
   figure.cam { position: sticky; top: 12px; }
 }
+
+/* Dec 2 layout pass: one 860 px reading column; chart pairs and the real-scene viewer break out wider. */
+main { max-width: var(--w); }
+section { scroll-margin-top: 12px; }
+.question .q { margin-top: 28px; }
+.card { background: #fff; border-top: 4px solid var(--accent); }
+figure.wide img { border: 0; border-radius: 0; }
+figure.wide.narrow { max-width: 640px; margin-left: auto; margin-right: auto; }
+figcaption { font-size: 15px; line-height: 1.5; color: var(--muted); }
+figcaption b { color: var(--ink); }
+.png-chart { width: 100%; height: auto; display: block; }
+@media (min-width: 900px) {
+  main { max-width: var(--w); }
+  .chart-pair { display: block; }
+  .chart-pair figure { margin: 32px 0; }
+}
+/* Real scenes: camera strip above the replay, both in the reading column. */
+@media (min-width: 900px) {
+  #cases { width: auto; left: auto; transform: none; }
+  .case-grid { grid-template-columns: 1fr; }
+  figure.cam { position: static; }
+}
+figure.cam img { aspect-ratio: 2.4 / 1; object-position: 50% 62%; }
+figure.cam figcaption { margin-top: 6px; }
+figure.cam img { aspect-ratio: 3 / 1; }
+@media (max-width: 560px) {
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tabs button { padding: 6px 10px; font-size: 14px; line-height: 1.25; }
+  figure.cam img { aspect-ratio: 2 / 1; }
+}

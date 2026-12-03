@@ -90,13 +90,13 @@
       <button type="button" data-step="1" aria-label="Next term">Next</button>
     </div>
   </figure>
-  <figure class="wide">
+  <figure class="wide" id="fig-hazard">
     <img src="img/risk_model.png" alt="Occupancy map, hazard field, and a planned path accumulating hazard H = 0.39" loading="lazy">
-    <figcaption><b>Fig. 1.</b> Hazard counts a blob of cells as one object: this path's risk is 0.32, not the 0.99 that independent cells would give.</figcaption>
+    <figcaption><b>Fig. 3.</b> Hazard counts a blob of cells as one object: this path's risk is 0.32, not the 0.99 that independent cells would give.</figcaption>
   </figure>
-  <figure class="wide">
+  <figure class="wide narrow">
     <img src="img/baselines.png" alt="SPARROWS-style circles and the ARMTD-style swept box along the same plan" loading="lazy">
-    <figcaption><b>Fig. 2.</b> The baselines treat cells with p &gt; &tau; as walls and keep circles (SPARROWS-style) or swept boxes (ARMTD-style) clear of them.</figcaption>
+    <figcaption><b>Fig. 4.</b> The baselines treat cells with p &gt; &tau; as walls and keep circles (SPARROWS-style) or swept boxes (ARMTD-style) clear of them.</figcaption>
   </figure>
 </section>
 
@@ -106,20 +106,22 @@
   <div class="sim-slot" data-src="data/stage1_seed3.json"
        data-title="Same road, three planners. Tap &ldquo;sample a world&rdquo; to draw which obstacles exist."
        data-runs="risk:0.05,sparrows:0.3,armtd:0.3"></div>
+  <div class="chart-pair">
   <figure class="chart-fig">
     <div id="chart-dial" class="chart" role="img" aria-label="Each planner's setting against its true collision probability"></div>
-    <figcaption><b>Fig. 3.</b> The risk MPC stays under the dotted line at every &delta;; the baselines' risk follows &tau; with no stated rule. At 1% true risk the baselines still reached the goal more often on these roads.</figcaption>
+    <figcaption><b>Fig. 5.</b> The risk MPC stays under the dotted line at every &delta;; the baselines' risk follows &tau; with no stated rule. At 1% true risk the baselines still reached the goal more often on these roads.</figcaption>
   </figure>
-  <figure class="wide">
-    <img src="img/compare_miscalibration.png" alt="True risk of each planner on overconfident, calibrated and underconfident maps" loading="lazy">
-    <figcaption><b>Fig. 4.</b> On an overconfident map, &tau; = 0.1 rises from 1.9% to 10.5% true risk; the risk MPC at &delta; = 0.05 rises to 4.7% and stays under its budget.</figcaption>
+  <figure class="chart-fig">
+    <img class="png-chart" src="img/compare_miscalibration.png" alt="True risk of each planner on overconfident, calibrated and underconfident maps" loading="lazy">
+    <figcaption><b>Fig. 6.</b> On an overconfident map, &tau; = 0.1 rises from 1.9% to 10.5% true risk; the risk MPC at &delta; = 0.05 rises to 4.7% and stays under its budget.</figcaption>
   </figure>
+  </div>
 </section>
 
 <section id="calibration">
   <h2>Calibrate the path, not just the cell</h2>
   <p>The budget holds only if the planner's path risk is calibrated. Temperature scaling fixes each cell; fitting the hazard model's correlation length on held-out scenes fixes the path.</p>
-  <figure class="chart-fig">
+  <figure class="chart-fig single">
     <div id="chart-ece" class="chart" role="img" aria-label="Calibration error at cell and path level for both networks"></div>
     <figcaption><b>Fig. 7.</b> Calibration error on nuScenes mini, lower is better. The path scale helps both networks; temperature scaling alone makes FB-OCC's path risk worse.</figcaption>
   </figure>
