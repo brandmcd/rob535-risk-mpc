@@ -29,20 +29,12 @@
 <section class="question" id="problem" aria-label="The problem">
   <p class="q">When a car plans on a learned occupancy map, does it get the collision rate it asked for?</p>
   <p>Occupancy networks give each cell around the car a probability of being occupied. Most planners round that map to occupied or free at a threshold &tau;, so the collision rate depends on a number that states no risk. Our MPC plans on the probabilities and keeps the whole drive's collision probability under a budget &delta; you choose.</p>
+  <p>Fig. 1 plans one drive on one example map in both ways. The network rates a camera shadow in the lane up to 36% occupied and a parked truck beside it only 4%. Press Play or drag the timeline, then change &tau; and &delta;. A threshold flips between stopping, crashing and arriving as &tau; changes. The budget planner either takes a route whose risk fits &delta; or stops, and its risk meter never passes &delta;.</p>
   <figure class="intro" id="intro">
     <div class="intro-stage"></div>
-    <div class="intro-gauge" hidden><span>Drive risk</span><div class="ig-bar"><div class="ig-fill"></div><div class="ig-mark"></div></div><span class="ig-val">0%</span></div>
-    <figcaption class="intro-info" aria-live="polite">
-      <p class="intro-name"></p>
-      <p class="intro-text"></p>
-    </figcaption>
-    <div class="intro-nav">
-      <button type="button" data-step="-1" aria-label="Previous step">Prev</button>
-      <span class="intro-count"></span>
-      <button type="button" data-step="1" aria-label="Next step">Next</button>
-      <button type="button" class="replay">Replay</button>
-    </div>
-    <p class="small">Illustration with made-up numbers. The runs below use real planners and maps.</p>
+    <div class="intro-ctl"></div>
+    <p class="intro-read small" aria-live="polite">Hover or tap a cell to read its probability.</p>
+    <figcaption><b>Fig. 1.</b> On the same map, &tau; decides which cells count as walls, while &delta; sets how much collision risk the drive may take. Darker cells are more likely occupied; the threshold panel shows the map after rounding at &tau;. Illustration with made-up probabilities; the runs below use real planners and maps.</figcaption>
   </figure>
 </section>
 
@@ -64,11 +56,11 @@
   </figure>
   <figure class="wide" id="fig-hazard">
     <img src="img/risk_model.png" alt="Occupancy map, hazard field, and a planned path accumulating hazard H = 0.39" loading="lazy">
-    <figcaption><b>Fig. 1.</b> Hazard counts a blob of cells as one object: this path's risk is 0.32, not the 0.99 that independent cells would give.</figcaption>
+    <figcaption><b>Fig. 2.</b> Hazard counts a blob of cells as one object: this path's risk is 0.32, not the 0.99 that independent cells would give.</figcaption>
   </figure>
   <figure class="wide narrow">
     <img src="img/baselines.png" alt="SPARROWS-style circles and the ARMTD-style swept box along the same plan" loading="lazy">
-    <figcaption><b>Fig. 2.</b> The baselines treat cells with p &gt; &tau; as walls and keep circles (SPARROWS-style) or swept boxes (ARMTD-style) clear of them.</figcaption>
+    <figcaption><b>Fig. 3.</b> The baselines treat cells with p &gt; &tau; as walls and keep circles (SPARROWS-style) or swept boxes (ARMTD-style) clear of them.</figcaption>
   </figure>
 </section>
 
@@ -130,18 +122,18 @@
   <div class="chart-pair">
   <figure class="chart-fig">
     <div id="chart-dial" class="chart" role="img" aria-label="Each planner's setting against its true collision probability"></div>
-    <figcaption><b>Fig. 5.</b> The risk MPC stays under the dotted line at every &delta;; the baselines' risk follows &tau; with no stated rule. At 1% true risk the baselines still reached the goal more often on these roads.</figcaption>
+    <figcaption><b>Fig. 6.</b> The risk MPC stays under the dotted line at every &delta;; the baselines' risk follows &tau; with no stated rule. At 1% true risk the baselines still reached the goal more often on these roads.</figcaption>
   </figure>
   <figure class="chart-fig">
     <img class="png-chart" src="img/compare_miscalibration.png" alt="True risk of each planner on overconfident, calibrated and underconfident maps" loading="lazy">
-    <figcaption><b>Fig. 6.</b> On an overconfident map, &tau; = 0.1 rises from 1.9% to 10.5% true risk; the risk MPC at &delta; = 0.05 rises to 4.7% and stays under its budget.</figcaption>
+    <figcaption><b>Fig. 7.</b> On an overconfident map, &tau; = 0.1 rises from 1.9% to 10.5% true risk; the risk MPC at &delta; = 0.05 rises to 4.7% and stays under its budget.</figcaption>
   </figure>
   </div>
   <h3 id="calibration">Calibrate the path, not just the cell</h3>
   <p>The budget holds only if the planner's path risk is calibrated. Temperature scaling fixes each cell; fitting the hazard model's correlation length on held-out scenes fixes the path.</p>
   <figure class="chart-fig single">
     <div id="chart-ece" class="chart" role="img" aria-label="Calibration error at cell and path level for both networks"></div>
-    <figcaption><b>Fig. 7.</b> Calibration error on nuScenes mini, lower is better. The path scale helps both networks; temperature scaling alone makes FB-OCC's path risk worse.</figcaption>
+    <figcaption><b>Fig. 8.</b> Calibration error on nuScenes mini, lower is better. The path scale helps both networks; temperature scaling alone makes FB-OCC's path risk worse.</figcaption>
   </figure>
 </section>
 

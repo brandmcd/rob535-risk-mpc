@@ -196,11 +196,11 @@ export function harder(key) {
   const b = lineChart(document.getElementById("chart-h2"), { series: trade, xlab: "observed collision rate",
     ylab: "fraction reaching the goal", xmax: xm, ymax: 1.0, xfmt: (v) => (100 * v).toFixed(0) + "%", legendRows: 2 });
   const n = rows[0].n;
-  document.getElementById("cap-h1").innerHTML = `<b>Fig. 3.</b> ${T.title}, ${n} goals per setting, 95% Wilson intervals. The risk MPC stays under the dotted line. Threshold planners reach zero collisions only at τ ≤ 0.01, where they barely move; the independent-cell planner stays near zero but rarely moves at any δ.`;
+  document.getElementById("cap-h1").innerHTML = `<b>Fig. 4.</b> ${T.title}, ${n} goals per setting, 95% Wilson intervals. The risk MPC stays under the dotted line. Threshold planners reach zero collisions only at τ ≤ 0.01, where they barely move; the independent-cell planner stays near zero but rarely moves at any δ.`;
   document.getElementById("cap-h2").innerHTML = {
-    lidar: "<b>Fig. 4.</b> At 1.6% collisions the risk MPC reaches 66% of the goals; the threshold planners reach 38% and 33%. Above about 7% the curves meet.",
-    fbocc: `<b>Fig. 4.</b> ${T.title}: near 4.5% collisions the threshold planners finish slightly more often; at low rates the risk MPC is ahead (28% of goals at 0.5% collisions, against 17%).`,
-    fbocc_val: "<b>Fig. 4.</b> On scenes FB-OCC never trained on, the risk MPC reaches more goals at every collision rate: 35% against 17&ndash;18% at 1.2%, 52% against 32% at about 3%, and 83% against 67% at about 14%. With the true map, the SPARROWS-style planner collides in none of 1,536 runs; with no collision constraint, the MPC collides in 56%.",
+    lidar: "<b>Fig. 5.</b> At 1.6% collisions the risk MPC reaches 66% of the goals; the threshold planners reach 38% and 33%. Above about 7% the curves meet.",
+    fbocc: `<b>Fig. 5.</b> ${T.title}: near 4.5% collisions the threshold planners finish slightly more often; at low rates the risk MPC is ahead (28% of goals at 0.5% collisions, against 17%).`,
+    fbocc_val: "<b>Fig. 5.</b> On scenes FB-OCC never trained on, the risk MPC reaches more goals at every collision rate: 35% against 17&ndash;18% at 1.2%, 52% against 32% at about 3%, and 83% against 67% at about 14%. With the true map, the SPARROWS-style planner collides in none of 1,536 runs; with no collision constraint, the MPC collides in 56%.",
   }[key];
   if (harder.seen) { a(); b(); } else onVisible(document.getElementById("chart-h1"), () => { harder.seen = true; a(); b(); });
 }
