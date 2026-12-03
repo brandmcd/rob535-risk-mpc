@@ -211,12 +211,13 @@ figure.cam img { aspect-ratio: 3 / 1; }
 .tl { display: flex; align-items: flex-start; gap: 12px; }
 .tl-play, .set button { min-height: 44px; min-width: 76px; border: 1px solid #b9bfc4; border-radius: 8px; background: #fff; font: 500 15px system-ui, sans-serif; color: var(--ink); cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out; }
 .tl-play { background: var(--ink); color: #fff; border-color: var(--ink); }
-.tl-track { flex: 1; position: relative; padding-bottom: 34px; }
+.tl-track { flex: 1; position: relative; padding-bottom: 52px; }
 .tl-track input { width: 100%; min-height: 44px; margin: 0; accent-color: var(--ink); }
-.tl-ticks { position: absolute; left: 8px; right: 8px; top: 38px; height: 30px; }
+.tl-ticks { position: absolute; left: 8px; right: 8px; top: 40px; height: 50px; }
 .tl-tick { position: absolute; transform: translateX(-50%); border: 0; background: none; font: 600 12px system-ui, sans-serif; cursor: pointer; padding: 6px 2px 0; white-space: nowrap; border-top: 3px solid; }
 .tl-tick.thr { color: #a64700; border-color: var(--sparrows); }
-.tl-tick.rsk { color: var(--risk); border-color: var(--risk); top: 14px; }
+.tl-tick.rsk { color: var(--risk); border-color: var(--risk); }
+.tl-tick.both { color: var(--ink); border-color: var(--ink); }
 .tl-clock { min-width: 4ch; line-height: 44px; font-variant-numeric: tabular-nums; font-weight: 600; }
 .settings { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; margin-top: 4px; }
 .set { display: flex; align-items: center; gap: 6px; }

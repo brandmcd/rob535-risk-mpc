@@ -142,13 +142,20 @@ export function mountIntro(box) {
     mark.style.left = `${(delta / METER_MAX) * 100}%`;
     markLab.textContent = `δ = ${pct(delta)}`;
     ticks.innerHTML = "";
-    const tick = (time, text, cls) => {
+    const tick = (time, text, cls, row) => {
       const b = html("button", `tl-tick ${cls}`, ticks, text); b.type = "button";
-      b.style.left = `${(time / T_END) * 100}%`;
+      const f = time / T_END;
+      b.style.left = `${f * 100}%`;
+      b.style.top = `${row * 25}px`;
+      b.style.transform = f > 0.8 ? "translateX(-100%)" : f < 0.2 ? "none" : "translateX(-50%)";
       b.addEventListener("click", () => { pause(); render(time); });
     };
-    tick(PA.tEnd, { stop: "threshold stops", crash: "threshold crashes", goal: "threshold arrives" }[PA.end], "thr");
-    tick(PB.tEnd, { stop: "budget stops", goal: "budget arrives" }[PB.end], "rsk");
+    const verbA = { stop: "stops", crash: "crashes", goal: "arrives" }[PA.end], verbB = { stop: "stops", goal: "arrives" }[PB.end];
+    if (Math.abs(PA.tEnd - PB.tEnd) < 0.05 && verbA === verbB) tick(PA.tEnd, `both ${{ stops: "stop", arrives: "arrive" }[verbA]}`, "both", 0);
+    else {
+      tick(PA.tEnd, `threshold ${verbA}`, "thr", 0);
+      tick(PB.tEnd, `budget ${verbB}`, "rsk", 1);
+    }
     render(Math.min(t, T_END));
   }
   function placeCar(X, P, time) {
