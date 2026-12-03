@@ -1,4 +1,8 @@
 import { initCharts, harder } from "./charts.js";
+import { mountIntro } from "./intro.js";
+
+const introBox = document.getElementById("intro");
+if (introBox) { try { mountIntro(introBox); } catch (e) { console.error(e); } }
 
 document.querySelectorAll(".tabs button[data-hset]").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll(".tabs button[data-hset]").forEach((x) => x.setAttribute("aria-selected", x === b ? "true" : "false"));

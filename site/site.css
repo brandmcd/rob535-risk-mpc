@@ -175,3 +175,40 @@ figure.cam img { aspect-ratio: 3 / 1; }
   .tabs button { padding: 6px 10px; font-size: 14px; line-height: 1.25; }
   figure.cam img { aspect-ratio: 2 / 1; }
 }
+
+/* Opening illustration: threshold against risk budget on one map. */
+.intro { margin: 24px 0 8px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.intro-stage svg { width: 100%; height: auto; display: block; }
+.intro .ic { transition: fill 450ms ease-out, fill-opacity 450ms ease-out; }
+.intro .il { font: 13px system-ui, sans-serif; fill: var(--muted); }
+.intro .mid { text-anchor: middle; }
+.intro .truth { fill: none; stroke: var(--bad); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.intro .truth, .intro .truth-l, .intro .ghost, .intro .ghost-l { opacity: 0; transition: opacity 300ms ease-out; }
+.intro .on { opacity: 1; }
+.intro .truth-l { fill: #8a3d6b; font-weight: 600; }
+.intro .ghost { fill: none; stroke: var(--risk); stroke-width: 2; stroke-dasharray: 5 5; }
+.intro .ghost.on { opacity: 0.55; }
+.intro .ghost-l { fill: var(--risk); font-weight: 600; }
+.intro .trail { fill: none; stroke-width: 3; stroke-linecap: round; }
+.intro .trail.thr { stroke: var(--sparrows); }
+.intro .trail.rsk { stroke: var(--risk); }
+.intro .car rect { stroke: #fff; stroke-width: 1.5; }
+.intro .car rect.thr { fill: var(--sparrows); }
+.intro .car rect.rsk { fill: var(--risk); }
+.intro .car { transition: opacity 200ms ease-out; }
+.intro-gauge { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+.intro-gauge[hidden] { display: flex; visibility: hidden; }
+.ig-bar { position: relative; flex: 1; height: 14px; border-radius: 7px; background: #e6e9ec; }
+.ig-fill { height: 100%; width: 0; background: var(--risk); border-radius: 7px; }
+.ig-mark { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--ink); }
+.ig-mark::after { content: "\03b4"; position: absolute; top: -18px; left: -3px; font-size: 13px; color: var(--ink); }
+.ig-val { min-width: 3ch; font-weight: 600; color: var(--ink); }
+.intro-info { min-height: 120px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+.intro-name { font-weight: 600; margin: 0 0 4px; }
+.intro-text { margin: 0; font-size: 16px; }
+.intro-nav { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.intro-nav button { min-height: 44px; min-width: 72px; border: 1px solid #b9bfc4; border-radius: 8px; background: #fff; font: 500 15px system-ui, sans-serif; color: var(--ink); cursor: pointer; }
+.intro-nav .replay { margin-left: auto; }
+.intro-count { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+.results .cards { margin: 16px 0 8px; }
+@media (max-width: 560px) { .intro { padding: 12px; } .intro .il { font-size: 22px; } .intro .ghost-l { font-size: 20px; } }

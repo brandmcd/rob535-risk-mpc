@@ -26,54 +26,26 @@
 
 <main>
 
-<section class="question" aria-label="Research question">
+<section class="question" id="problem" aria-label="The problem">
   <p class="q">When a car plans on a learned occupancy map, does it get the collision rate it asked for?</p>
   <p>Occupancy networks give each cell around the car a probability of being occupied. Most planners round that map to occupied or free at a threshold &tau;, so the collision rate depends on a number that states no risk. Our MPC plans on the probabilities and keeps the whole drive's collision probability under a budget &delta; you choose.</p>
-  <div class="cards">
-    <div class="card"><div class="big">&le; &delta;</div><p>The risk MPC's collision rate stayed under its budget at every setting, on synthetic roads and on real nuScenes scenes.</p></div>
-    <div class="card"><div class="big">52% vs 27&ndash;32%</div><p>Goals reached at the same 3% collision rate on 110 held-out scenes: risk MPC against the two threshold planners.</p></div>
-    <div class="card"><div class="big">1% &rarr; 35%</div><p>True risk of the threshold planners as &tau; goes from 0.05 to 0.5, with nothing in &tau; that predicts it.</p></div>
-  </div>
+  <figure class="intro" id="intro">
+    <div class="intro-stage"></div>
+    <div class="intro-gauge" hidden><span>Drive risk</span><div class="ig-bar"><div class="ig-fill"></div><div class="ig-mark"></div></div><span class="ig-val">0%</span></div>
+    <figcaption class="intro-info" aria-live="polite">
+      <p class="intro-name"></p>
+      <p class="intro-text"></p>
+    </figcaption>
+    <div class="intro-nav">
+      <button type="button" data-step="-1" aria-label="Previous step">Prev</button>
+      <span class="intro-count"></span>
+      <button type="button" data-step="1" aria-label="Next step">Next</button>
+      <button type="button" class="replay">Replay</button>
+    </div>
+    <p class="small">Illustration with made-up numbers. The runs below use real planners and maps.</p>
+  </figure>
 </section>
 
-<section id="cases">
-  <h2>Real scenes: a threshold sees walls that aren't there and misses ones that are</h2>
-  <p>Four held-out nuScenes scenes that the camera network FB-OCC never trained on. The car starts where the recorded car was and drives to a goal 10&ndash;25 m ahead that passes close to an obstacle. All three planners use the same map and are set to the same overall crash rate, about 3%: risk MPC at &delta; = 0.15, both threshold planners at &tau; = 0.05.</p>
-  <div class="tabs case-tabs" role="tablist" aria-label="Scene">
-    <button role="tab" aria-selected="true" data-case="82">Threshold stops short</button>
-    <button role="tab" aria-selected="false" data-case="506">Threshold hits a truck</button>
-    <button role="tab" aria-selected="false" data-case="1630">Threshold clips a wall</button>
-    <button role="tab" aria-selected="false" data-case="173">Risk MPC crashes</button>
-  </div>
-  <p id="case-text" class="case-text"></p>
-  <div class="case-grid">
-    <figure class="cam">
-      <img id="case-cam" src="img/frames/82/00.jpg" alt="Front camera of the recorded drive" loading="lazy">
-      <figcaption class="small"><span id="case-clock">0.0 s</span> &middot; Front camera of the recorded drive, synced to the replay. The planners plan on the map frozen at 0 s, so the camera shows where the real driver went, not our cars.</figcaption>
-    </figure>
-    <div class="sim-slot" id="case-slot" data-src="data/val_82.json" data-title="" data-runs="risk:0.15,sparrows:0.05,armtd:0.05"></div>
-  </div>
-</section>
-
-<section id="harder">
-  <h2>Over 1,536 such goals, only &delta; bounds the crash rate</h2>
-  <p>With the goal set to where the recorded car was 4 s later, the path is already clear, and no planner collided in 7,104 runs, so every run here uses a goal near an obstacle. Every goal is reachable on the labels, so a collision is the planner's doing; 5,147 of 5,169 collisions repeat on a second machine, all on labeled objects.</p>
-  <div class="tabs" role="tablist" aria-label="Network and scenes">
-    <button role="tab" aria-selected="true" data-hset="fbocc_val">FB-OCC, 110 held-out scenes</button>
-    <button role="tab" aria-selected="false" data-hset="lidar">LiDAR, mini</button>
-    <button role="tab" aria-selected="false" data-hset="fbocc">FB-OCC, mini</button>
-  </div>
-  <div class="chart-pair">
-  <figure class="chart-fig">
-    <div id="chart-h1" class="chart" role="img" aria-label="Observed collision rate at each planner setting"></div>
-    <figcaption id="cap-h1"></figcaption>
-  </figure>
-  <figure class="chart-fig">
-    <div id="chart-h2" class="chart" role="img" aria-label="Fraction reaching the goal against observed collision rate"></div>
-    <figcaption id="cap-h2"></figcaption>
-  </figure>
-  </div>
-</section>
 
 <section id="method">
   <h2>One MPC, four collision rules</h2>
@@ -92,20 +64,69 @@
   </figure>
   <figure class="wide" id="fig-hazard">
     <img src="img/risk_model.png" alt="Occupancy map, hazard field, and a planned path accumulating hazard H = 0.39" loading="lazy">
-    <figcaption><b>Fig. 3.</b> Hazard counts a blob of cells as one object: this path's risk is 0.32, not the 0.99 that independent cells would give.</figcaption>
+    <figcaption><b>Fig. 1.</b> Hazard counts a blob of cells as one object: this path's risk is 0.32, not the 0.99 that independent cells would give.</figcaption>
   </figure>
   <figure class="wide narrow">
     <img src="img/baselines.png" alt="SPARROWS-style circles and the ARMTD-style swept box along the same plan" loading="lazy">
-    <figcaption><b>Fig. 4.</b> The baselines treat cells with p &gt; &tau; as walls and keep circles (SPARROWS-style) or swept boxes (ARMTD-style) clear of them.</figcaption>
+    <figcaption><b>Fig. 2.</b> The baselines treat cells with p &gt; &tau; as walls and keep circles (SPARROWS-style) or swept boxes (ARMTD-style) clear of them.</figcaption>
   </figure>
 </section>
 
-<section id="synthetic">
-  <h2>Synthetic roads: only &delta; bounds the true risk</h2>
-  <p>1,000 roads whose obstacles each exist with a known probability, so every path's true risk is exact.</p>
+
+<section id="drive">
+  <h2>Synthetic roads: watch the three planners drive</h2>
+  <p>1,000 roads whose obstacles each exist with a known probability, so every path's true risk is exact. Tap &ldquo;sample a world&rdquo; to draw which obstacles exist this time.</p>
   <div class="sim-slot" data-src="data/stage1_seed3.json"
        data-title="Same road, three planners. Tap &ldquo;sample a world&rdquo; to draw which obstacles exist."
        data-runs="risk:0.05,sparrows:0.3,armtd:0.3"></div>
+</section>
+
+
+<section id="cases">
+  <h2>Real nuScenes scenes: a threshold sees walls that aren't there and misses ones that are</h2>
+  <p>Four held-out nuScenes scenes that the camera network FB-OCC never trained on. The car starts where the recorded car was and drives to a goal 10&ndash;25 m ahead that passes close to an obstacle. All three planners use the same map and are set to the same overall crash rate, about 3%: risk MPC at &delta; = 0.15, both threshold planners at &tau; = 0.05.</p>
+  <div class="tabs case-tabs" role="tablist" aria-label="Scene">
+    <button role="tab" aria-selected="true" data-case="82">Threshold stops short</button>
+    <button role="tab" aria-selected="false" data-case="506">Threshold hits a truck</button>
+    <button role="tab" aria-selected="false" data-case="1630">Threshold clips a wall</button>
+    <button role="tab" aria-selected="false" data-case="173">Risk MPC crashes</button>
+  </div>
+  <p id="case-text" class="case-text"></p>
+  <div class="case-grid">
+    <figure class="cam">
+      <img id="case-cam" src="img/frames/82/00.jpg" alt="Front camera of the recorded drive" loading="lazy">
+      <figcaption class="small"><span id="case-clock">0.0 s</span> &middot; Front camera of the recorded drive, synced to the replay. The planners plan on the map frozen at 0 s, so the camera shows where the real driver went, not our cars.</figcaption>
+    </figure>
+    <div class="sim-slot" id="case-slot" data-src="data/val_82.json" data-title="" data-runs="risk:0.15,sparrows:0.05,armtd:0.05"></div>
+  </div>
+</section>
+
+
+<section id="results" class="results">
+  <h2>Results</h2>
+  <div class="cards">
+    <div class="card"><div class="big">&le; &delta;</div><p>The risk MPC's collision rate stayed under its budget at every setting, on synthetic roads and on real nuScenes scenes.</p></div>
+    <div class="card"><div class="big">52% vs 27&ndash;32%</div><p>Goals reached at the same 3% collision rate on 110 held-out scenes: risk MPC against the two threshold planners.</p></div>
+    <div class="card"><div class="big">1% &rarr; 35%</div><p>True risk of the threshold planners as &tau; goes from 0.05 to 0.5, with nothing in &tau; that predicts it.</p></div>
+  </div>
+  <h3 id="harder">Over 1,536 goals near obstacles, only &delta; bounds the crash rate</h3>
+  <p>With the goal set to where the recorded car was 4 s later, the path is already clear, and no planner collided in 7,104 runs, so every run here uses a goal near an obstacle. Every goal is reachable on the labels, so a collision is the planner's doing; 5,147 of 5,169 collisions repeat on a second machine, all on labeled objects.</p>
+  <div class="tabs" role="tablist" aria-label="Network and scenes">
+    <button role="tab" aria-selected="true" data-hset="fbocc_val">FB-OCC, 110 held-out scenes</button>
+    <button role="tab" aria-selected="false" data-hset="lidar">LiDAR, mini</button>
+    <button role="tab" aria-selected="false" data-hset="fbocc">FB-OCC, mini</button>
+  </div>
+  <div class="chart-pair">
+  <figure class="chart-fig">
+    <div id="chart-h1" class="chart" role="img" aria-label="Observed collision rate at each planner setting"></div>
+    <figcaption id="cap-h1"></figcaption>
+  </figure>
+  <figure class="chart-fig">
+    <div id="chart-h2" class="chart" role="img" aria-label="Fraction reaching the goal against observed collision rate"></div>
+    <figcaption id="cap-h2"></figcaption>
+  </figure>
+  </div>
+  <h3 id="synthetic">Synthetic roads: only &delta; bounds the true risk</h3>
   <div class="chart-pair">
   <figure class="chart-fig">
     <div id="chart-dial" class="chart" role="img" aria-label="Each planner's setting against its true collision probability"></div>
@@ -116,16 +137,14 @@
     <figcaption><b>Fig. 6.</b> On an overconfident map, &tau; = 0.1 rises from 1.9% to 10.5% true risk; the risk MPC at &delta; = 0.05 rises to 4.7% and stays under its budget.</figcaption>
   </figure>
   </div>
-</section>
-
-<section id="calibration">
-  <h2>Calibrate the path, not just the cell</h2>
+  <h3 id="calibration">Calibrate the path, not just the cell</h3>
   <p>The budget holds only if the planner's path risk is calibrated. Temperature scaling fixes each cell; fitting the hazard model's correlation length on held-out scenes fixes the path.</p>
   <figure class="chart-fig single">
     <div id="chart-ece" class="chart" role="img" aria-label="Calibration error at cell and path level for both networks"></div>
     <figcaption><b>Fig. 7.</b> Calibration error on nuScenes mini, lower is better. The path scale helps both networks; temperature scaling alone makes FB-OCC's path risk worse.</figcaption>
   </figure>
 </section>
+
 
 <section id="limits">
   <h2>Limits</h2>
