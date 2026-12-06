@@ -27,6 +27,7 @@ p { margin: 10px 0; }
 .venue { color: var(--muted); font-size: 14px; margin: 0; text-wrap: balance; }
 .authors { font-size: 18px; margin: 4px 0 20px; text-wrap: balance; }
 .venue span, .authors span { display: inline-block; white-space: nowrap; margin: 0 8px; }
+.authors .minor { font-size: .8em; }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 8px; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; transition: background-color 150ms ease-out, color 150ms ease-out; }
 .btn:hover, .btn:focus-visible { background: var(--ink); color: #fff; }
@@ -43,7 +44,7 @@ p { margin: 10px 0; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
 @media (max-width: 720px) { .split { grid-template-columns: 1fr; } }
 .split > p { margin: 0; }
-.threshold-demo { margin: 0; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--soft); }
+.threshold-demo { max-width: 440px; margin: 24px auto; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--soft); }
 .threshold-demo svg { width: 100%; height: auto; display: block; }
 .slider { display: flex; flex-direction: column; gap: 4px; font-size: 15px; margin-top: 8px; }
 .slider output { font-variant-numeric: tabular-nums; font-weight: 600; }

@@ -18,7 +18,7 @@
 <header class="hero">
   <p class="venue"><span>ROB 535 / NAVARCH 565 &middot; Team 37</span> <span>University of Michigan &middot; Fall 2026</span></p>
   <h1>Risk-Budgeted MPC on Learned Occupancy</h1>
-  <p class="authors"><span>Brandon McDonald</span> <span>Anuj Arora</span> <span>Brian Demsich</span></p>
+  <p class="authors"><span>Brandon McDonald</span> <span>Brian Demsich</span> <span class="minor">Anuj Arora</span></p>
   <nav class="links" aria-label="Project links">
     <a class="btn" href="https://github.com/brandmcd/rob535-risk-mpc">Code</a>
   </nav>
@@ -28,20 +28,32 @@
 
 <section class="question" id="problem" aria-label="The problem">
   <p class="q">When a car plans on a learned occupancy map, does it get the collision rate it asked for?</p>
-  <p>Occupancy networks give each cell around the car a probability of being occupied. Most planners round that map to occupied or free at a threshold &tau;, so the collision rate depends on a number that states no risk. Our MPC plans on the probabilities and keeps the whole drive's collision probability under a budget &delta; you choose.</p>
-  <p>Fig. 1 plans one drive on one example map in both ways. The network rates a camera shadow in the lane up to 36% occupied and a parked truck beside it only 4%. Press Play or drag the timeline, then change &tau; and &delta;. A threshold flips between stopping, crashing and arriving as &tau; changes. The budget planner either takes a route whose risk fits &delta; or stops, and its risk meter never passes &delta;.</p>
+  <p>Occupancy networks give each cell around the car a probability of being occupied. Most planners round that map to occupied or free at a threshold &tau;, and &tau; says nothing about how often the car will collide. Our MPC plans on the probabilities themselves and keeps the collision probability of the whole drive under a budget &delta; that the user sets.</p>
+  <p>Fig. 1 shows the difference on one example map. The network rates a camera shadow in the lane up to 36% occupied and a parked truck beside it only 4%. As &tau; changes, the threshold planner switches between stopping, crashing and arriving. The budget planner either takes a route whose risk fits within &delta; or stops, and its risk meter never passes &delta;. Press Play or drag the timeline, then change &tau; and &delta;.</p>
   <figure class="intro" id="intro">
     <div class="intro-stage"></div>
     <div class="intro-ctl"></div>
     <p class="intro-read small" aria-live="polite">Hover or tap a cell to read its probability.</p>
-    <figcaption><b>Fig. 1.</b> On the same map, &tau; decides which cells count as walls, while &delta; sets how much collision risk the drive may take. Darker cells are more likely occupied; the threshold panel shows the map after rounding at &tau;. Illustration with made-up probabilities; the runs below use real planners and maps.</figcaption>
+    <figcaption><b>Fig. 1.</b> On the same map, &tau; decides which cells count as walls, and &delta; sets how much collision risk the drive may take. Darker cells are more likely occupied; the threshold panel shows the map after rounding at &tau;. The probabilities are made up for illustration; later figures use real planners and maps.</figcaption>
   </figure>
 </section>
 
 
 <section id="method">
-  <h2>One MPC, four collision rules</h2>
-  <p>All planners share one kinematic-bicycle MPC (CasADi and IPOPT, 0.2 s steps, 4 s horizon) and one occupancy map. Only the collision rule differs: two threshold checks (circles, SPARROWS-style; swept boxes, ARMTD-style), a chance constraint that treats every cell as its own obstacle, and our risk budget, which turns the map into a hazard per meter and caps the hazard of the whole drive. Tap a term.</p>
+  <h2>Four planners share one MPC and differ only in the collision rule</h2>
+  <p>All four planners use the same kinematic-bicycle MPC (CasADi and IPOPT, 0.2 s steps, 4 s horizon) on the same occupancy map. Two baselines check a thresholded map: SPARROWS-style with circles and ARMTD-style with swept boxes. A third baseline uses a chance constraint that treats every cell as its own obstacle. Our risk budget turns the map into a hazard per meter and caps the hazard of the whole drive.</p>
+  <p>A threshold planner treats every cell above &tau; as a wall and every other cell as open road. In Fig. 2, the faint obstacle is at most 35% likely to be there. At &tau; = 0.5 the planner drives straight through it; at &tau; = 0.3 it detours around it. Neither plan reports the risk it took.</p>
+  <figure class="threshold-demo" aria-label="Threshold demonstration">
+    <svg id="thr-svg" viewBox="0 0 320 200" role="img" aria-label="A grid of occupancy probabilities with a faint obstacle and a solid obstacle, and the path a threshold planner takes"></svg>
+    <label class="slider"><span>threshold &tau; = <output id="thr-val">0.50</output></span>
+      <input id="thr" type="range" min="0.05" max="0.95" step="0.05" value="0.5"></label>
+    <figcaption><b>Fig. 2.</b> Drag &tau;: cells above it turn into black walls, and the blue path detours once the faint obstacle becomes a wall. Made-up probabilities.</figcaption>
+  </figure>
+  <figure class="wide narrow">
+    <div class="pan"><img src="img/baselines.png" alt="SPARROWS-style circles and the ARMTD-style swept box along the same plan" loading="lazy"></div><p class="swipe-hint">Swipe sideways to see the whole figure.</p>
+    <figcaption><b>Fig. 3.</b> The baselines treat cells with p &gt; &tau; as walls and keep circles (SPARROWS-style) or swept boxes (ARMTD-style) clear of them.</figcaption>
+  </figure>
+  <p>The risk MPC replaces the threshold with one constraint on the whole drive. Tap a term to see what it means.</p>
   <figure class="eqx" id="eqx">
     <div class="eqx-math" id="eqx-math" aria-label="Risk budget constraint"></div>
     <figcaption class="eqx-info" aria-live="polite">
@@ -56,18 +68,14 @@
   </figure>
   <figure class="wide" id="fig-hazard">
     <div class="pan"><img src="img/risk_model.png" alt="Occupancy map, hazard field, and a planned path accumulating hazard H = 0.39" loading="lazy"></div><p class="swipe-hint">Swipe sideways to see the whole figure.</p>
-    <figcaption><b>Fig. 2.</b> Hazard counts a blob of cells as one object: this path's risk is 0.32, not the 0.99 that independent cells would give.</figcaption>
-  </figure>
-  <figure class="wide narrow">
-    <div class="pan"><img src="img/baselines.png" alt="SPARROWS-style circles and the ARMTD-style swept box along the same plan" loading="lazy"></div><p class="swipe-hint">Swipe sideways to see the whole figure.</p>
-    <figcaption><b>Fig. 3.</b> The baselines treat cells with p &gt; &tau; as walls and keep circles (SPARROWS-style) or swept boxes (ARMTD-style) clear of them.</figcaption>
+    <figcaption><b>Fig. 4.</b> Hazard counts a blob of cells as one object, so this path's risk is 0.32. Treating each cell as an independent obstacle would give 0.99.</figcaption>
   </figure>
 </section>
 
 
 <section id="drive">
-  <h2>Synthetic roads: watch the three planners drive</h2>
-  <p>1,000 roads whose obstacles each exist with a known probability, so every path's true risk is exact. Tap &ldquo;sample a world&rdquo; to draw which obstacles exist this time.</p>
+  <h2>On synthetic roads, every path's true risk is known exactly</h2>
+  <p>We generated 1,000 roads whose obstacles each exist with a known probability, so the true collision risk of any path can be computed exactly. The viewer shows three planners on one road. Tap &ldquo;sample a world&rdquo; to draw which obstacles exist this time.</p>
   <div class="sim-slot" data-src="data/stage1_seed3.json"
        data-title="Same road, three planners. Tap &ldquo;sample a world&rdquo; to draw which obstacles exist."
        data-runs="risk:0.05,sparrows:0.3,armtd:0.3"></div>
@@ -75,8 +83,8 @@
 
 
 <section id="cases">
-  <h2>Real nuScenes scenes: a threshold sees walls that aren't there and misses ones that are</h2>
-  <p>Four held-out nuScenes scenes that the camera network FB-OCC never trained on. The car starts where the recorded car was and drives to a goal 10&ndash;25 m ahead that passes close to an obstacle. All three planners use the same map and are set to the same overall crash rate, about 3%: risk MPC at &delta; = 0.15, both threshold planners at &tau; = 0.05.</p>
+  <h2>On real nuScenes scenes, a threshold sees walls that aren't there and misses ones that are</h2>
+  <p>These four scenes come from the held-out nuScenes set, which the camera network FB-OCC never trained on. The car starts where the recorded car was and drives to a goal 10&ndash;25 m ahead that passes close to an obstacle. All three planners use the same map and are set to the same overall collision rate, about 3%: the risk MPC at &delta; = 0.15 and both threshold planners at &tau; = 0.05.</p>
   <div class="tabs case-tabs" role="tablist" aria-label="Scene">
     <button role="tab" aria-selected="true" data-case="82">Threshold stops short</button>
     <button role="tab" aria-selected="false" data-case="506">Threshold hits a truck</button>
@@ -95,14 +103,14 @@
 
 
 <section id="results" class="results">
-  <h2>Results</h2>
+  <h2>The risk MPC stays within its budget and reaches more goals</h2>
   <div class="cards">
     <div class="card"><div class="big">&le; &delta;</div><p>The risk MPC's collision rate stayed under its budget at every setting, on synthetic roads and on real nuScenes scenes.</p></div>
     <div class="card"><div class="big">52% vs 27&ndash;32%</div><p>Goals reached at the same 3% collision rate on 110 held-out scenes: risk MPC against the two threshold planners.</p></div>
     <div class="card"><div class="big">1% &rarr; 35%</div><p>True risk of the threshold planners as &tau; goes from 0.05 to 0.5, with nothing in &tau; that predicts it.</p></div>
   </div>
   <h3 id="harder">Over 1,536 goals near obstacles, only &delta; bounds the crash rate</h3>
-  <p>With the goal set to where the recorded car was 4 s later, the path is already clear, and no planner collided in 7,104 runs, so every run here uses a goal near an obstacle. Every goal is reachable on the labels, so a collision is the planner's doing; 5,147 of 5,169 collisions repeat on a second machine, all on labeled objects.</p>
+  <p>Every run here uses a goal near an obstacle. A goal taken from where the recorded car was 4 s later lies on a path that is already clear, and no planner collided in 7,104 such runs. Every goal is reachable on the labeled map, so each collision comes from the planner's choice. Of 5,169 collisions, 5,147 repeat on a second machine, and all are on labeled objects. Fig. 5 plots the collision rate against each planner's setting, and Fig. 6 plots how often each planner reaches its goal at a given collision rate.</p>
   <div class="tabs" role="tablist" aria-label="Network and scenes">
     <button role="tab" aria-selected="true" data-hset="fbocc_val">FB-OCC, 110 held-out scenes</button>
     <button role="tab" aria-selected="false" data-hset="lidar">LiDAR, mini</button>
@@ -119,21 +127,22 @@
   </figure>
   </div>
   <h3 id="synthetic">Synthetic roads: only &delta; bounds the true risk</h3>
+  <p>On the synthetic roads the true risk is exact, so Fig. 7 tests the budget directly. Fig. 8 repeats the test on maps whose probabilities are overconfident or underconfident.</p>
   <div class="chart-pair">
   <figure class="chart-fig">
     <div id="chart-dial" class="chart" role="img" aria-label="Each planner's setting against its true collision probability"></div>
-    <figcaption><b>Fig. 6.</b> The risk MPC stays under the dotted line at every &delta;; the baselines' risk follows &tau; with no stated rule. At 1% true risk the baselines still reached the goal more often on these roads.</figcaption>
+    <figcaption><b>Fig. 7.</b> The risk MPC stays under the dotted line at every &delta;; the baselines' risk changes with &tau; by no stated rule. At 1% true risk the baselines still reached the goal more often on these roads.</figcaption>
   </figure>
   <figure class="chart-fig">
     <div class="pan"><img class="png-chart" src="img/compare_miscalibration.png" alt="True risk of each planner on overconfident, calibrated and underconfident maps" loading="lazy"></div><p class="swipe-hint">Swipe sideways to see the whole figure.</p>
-    <figcaption><b>Fig. 7.</b> On an overconfident map, &tau; = 0.1 rises from 1.9% to 10.5% true risk; the risk MPC at &delta; = 0.05 rises to 4.7% and stays under its budget.</figcaption>
+    <figcaption><b>Fig. 8.</b> On an overconfident map, &tau; = 0.1 rises from 1.9% to 10.5% true risk; the risk MPC at &delta; = 0.05 rises to 4.7% and stays under its budget.</figcaption>
   </figure>
   </div>
   <h3 id="calibration">Calibrate the path, not just the cell</h3>
-  <p>The budget holds only if the planner's path risk is calibrated. Temperature scaling fixes each cell; fitting the hazard model's correlation length on held-out scenes fixes the path.</p>
+  <p>The budget holds only if the planner's path risk is calibrated. Temperature scaling fixes each cell; fitting the hazard model's correlation length on held-out scenes fixes the path (Fig. 9).</p>
   <figure class="chart-fig single">
     <div id="chart-ece" class="chart" role="img" aria-label="Calibration error at cell and path level for both networks"></div>
-    <figcaption><b>Fig. 8.</b> Calibration error on nuScenes mini, lower is better. The path scale helps both networks; temperature scaling alone makes FB-OCC's path risk worse.</figcaption>
+    <figcaption><b>Fig. 9.</b> Calibration error on nuScenes mini, lower is better. The path scale helps both networks; temperature scaling alone makes FB-OCC's path risk worse.</figcaption>
   </figure>
 </section>
 
@@ -143,7 +152,7 @@
   <ul class="limits">
     <li>Each scene is one frozen frame, and unobserved cells count as free when scoring collisions.</li>
     <li>The goals near obstacles are chosen to be hard, so their collision rates are higher than lane following would give.</li>
-    <li>SPARROWS and ARMTD are manipulator planners; we borrow their collision checks for a car. RTD, their car counterpart, is not implemented.</li>
+    <li>SPARROWS and ARMTD are manipulator planners; we borrow their collision checks for a car. We did not implement RTD, their car counterpart.</li>
     <li>FB-OCC trained on 6 of the 10 mini scenes; the 110 validation scenes remove that overlap. We drop one-voxel label specks, which had caused every earlier recorded-goal collision.</li>
   </ul>
 </section>
