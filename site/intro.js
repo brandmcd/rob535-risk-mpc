@@ -92,7 +92,7 @@ export function mountIntro(box) {
   B.svg.insertBefore(ghost, B.plan);
   const ghostLab = B.lab(470, 74, "", "ghost-l");
 
-  // Controls: timeline, settings, truth toggle.
+  // Controls: timeline and settings.
   const ctl = box.querySelector(".intro-ctl");
   const tl = html("div", "tl", null);
   box.insertBefore(tl, ctl);
@@ -112,9 +112,6 @@ export function mountIntro(box) {
   };
   const tauC = choice("Threshold τ", [0.02, 0.1, 0.4], 0.1, String);
   const delC = choice("Budget δ", [0.05, 0.15, 0.3], 0.15, pct);
-  const truthL = html("label", "truth-t", sets);
-  const truthBox = html("input", null, truthL); truthBox.type = "checkbox";
-  truthL.append(" Show what is really there");
   const readout = box.querySelector(".intro-read");
 
   let tau = 0.1, delta = 0.15, t = 0, raf = 0, playing = false, last = 0;
@@ -171,10 +168,10 @@ export function mountIntro(box) {
     clock.textContent = `${t.toFixed(1)} s`;
     const a = placeCar(A, PA, t), b = placeCar(B, PB, t);
     const crashed = PA.end === "crash" && a.done;
-    const showTruth = truthBox.checked || t >= T_END - 1e-6;
+    const showTruth = t >= T_END - 1e-6;
     A.crash.classList.toggle("on", crashed);
-    A.truth.classList.toggle("on", showTruth || crashed);
-    B.truth.classList.toggle("on", showTruth);
+    A.truth.classList.add("on");
+    B.truth.classList.add("on");
     A.shadowT.classList.toggle("on", showTruth);
     B.shadowT.classList.toggle("on", showTruth);
     A.status.textContent = a.done ? PA.done : "Driving. Stated risk: none.";
@@ -204,7 +201,6 @@ export function mountIntro(box) {
   }));
   bind(tauC, (v) => { tau = v; });
   bind(delC, (v) => { delta = v; });
-  truthBox.addEventListener("change", () => render(t));
 
   // Tap or hover any cell to read its probability.
   for (const X of [A, B]) {
@@ -215,7 +211,7 @@ export function mountIntro(box) {
       if (i < 0 || j < 0 || i >= NX || j >= NY) return;
       const q = X.cells[i * NY + j].q;
       readout.textContent = `Cell under the pointer: occupied with probability ${(q * 100).toFixed(q < 0.1 ? 1 : 0)}%.` +
-        (X === A ? ` At τ = ${tau} the threshold planner treats it as ${q > tau ? "a wall" : "empty road"}.` : " The budget planner keeps this number.");
+        (X === A ? ` At τ = ${tau} the threshold planner treats it as ${q > tau ? "a wall" : "empty road"}.` : "");
     };
     X.svg.addEventListener("pointermove", read);
     X.svg.addEventListener("pointerdown", read);
