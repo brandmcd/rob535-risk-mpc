@@ -133,16 +133,12 @@ initCharts().catch((e) => console.error(e));
   }
 })();
 
-// Real-scene cases: the tab swaps the camera photo, the one-line outcome and the viewer.
+// Real-scene cases: the tab swaps the camera photo, shows that case's paragraph (static in index.html) and swaps the viewer.
 const CASES = {
-  82: ["Scene-0013. The route to the goal crosses 9 cells that FB-OCC rates 5\u201335% occupied; the labels show nothing there. At \u03c4 = 0.05 those cells are walls, so both threshold planners stop after 3 m. The risk MPC rates the whole drive a 12% risk, within its budget, and reaches the goal. This is the most common outcome: 290 of 1,536 goals.",
-       "Both threshold planners stop; the risk MPC reaches the goal"],
-  506: ["Scene-0092. FB-OCC rates the parked truck under 3% where the threshold planners hit it, so at \u03c4 = 0.05 it is open road. After calibration the same cells read 14\u201319%, and the risk MPC stops short instead of spending its budget on the truck. This happened on 17 of 1,536 goals.",
-        "Both threshold planners hit the truck; the risk MPC stops short"],
-  1630: ["Scene-0277. FB-OCC rates a wall about 1% occupied, so both threshold planners clip it on the way to the goal. After calibration the wall reads 10\u201315%, and the risk MPC keeps clear and reaches the goal. This happened on 3 of 1,536 goals.",
-         "Both threshold planners clip the wall; the risk MPC reaches the goal"],
-  173: ["Scene-0015. The risk MPC can fail too. It drives through cells it rates 32\u201341% occupied, judges the whole drive a 15% risk (just inside its budget), and clips a real obstacle. Both threshold planners stop. This happened on 28 of 1,536 goals.",
-        "The risk MPC clips an obstacle; both threshold planners stop"],
+  82: "Both threshold planners stop; the risk MPC reaches the goal",
+  506: "Both threshold planners hit the truck; the risk MPC stops short",
+  1630: "Both threshold planners clip the wall; the risk MPC reaches the goal",
+  173: "The risk MPC clips an obstacle; both threshold planners stop",
 };
 let current = "82", FRAMES = {};
 fetch("img/frames/times.json").then((r) => r.json()).then((t) => { FRAMES = t; });
@@ -156,10 +152,10 @@ document.getElementById("case-slot").addEventListener("simtime", (e) => {
   document.getElementById("case-clock").textContent = `${t.toFixed(1)} s`;
 });
 function showCase(id) {
-  const [text, title] = CASES[id];
+  const title = CASES[id];
   current = id;
   document.getElementById("case-cam").src = `img/frames/${id}/00.jpg`;
-  document.getElementById("case-text").textContent = text;
+  document.querySelectorAll(".case-text").forEach((p) => { p.hidden = p.dataset.case !== String(id); });
   const slot = document.getElementById("case-slot");
   slot.dataset.src = `data/val_${id}.json`;
   slot.dataset.title = title;
@@ -170,7 +166,5 @@ document.querySelectorAll(".case-tabs button").forEach((b) => b.addEventListener
   showCase(b.dataset.case);
 }));
 {
-  const [text, title] = CASES[82];
-  document.getElementById("case-text").textContent = text;
-  document.getElementById("case-slot").dataset.title = title;
+  document.getElementById("case-slot").dataset.title = CASES[82];
 }

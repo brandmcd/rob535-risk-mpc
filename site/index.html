@@ -91,11 +91,14 @@
     <button role="tab" aria-selected="false" data-case="1630">Threshold clips a wall</button>
     <button role="tab" aria-selected="false" data-case="173">Risk MPC crashes</button>
   </div>
-  <p id="case-text" class="case-text"></p>
+  <p class="case-text" data-case="82">Scene-0013. The route to the goal crosses 9 cells that FB-OCC rates 5–35% occupied; the labels show nothing there. At τ = 0.05 those cells are walls, so both threshold planners stop after 3 m. The risk MPC rates the whole drive a 12% risk, within its budget, and reaches the goal. This is the most common outcome: 290 of 1,536 goals.</p>
+  <p class="case-text" data-case="506" hidden>Scene-0092. FB-OCC rates the parked truck under 3% where the threshold planners hit it, so at τ = 0.05 it is open road. After calibration the same cells read 14–19%, and the risk MPC stops short instead of spending its budget on the truck. This happened on 17 of 1,536 goals.</p>
+  <p class="case-text" data-case="1630" hidden>Scene-0277. FB-OCC rates a wall about 1% occupied, so both threshold planners clip it on the way to the goal. After calibration the wall reads 10–15%, and the risk MPC keeps clear and reaches the goal. This happened on 3 of 1,536 goals.</p>
+  <p class="case-text" data-case="173" hidden>Scene-0015. The risk MPC can fail too. It drives through cells it rates 32–41% occupied, judges the whole drive a 15% risk (just inside its budget), and clips a real obstacle. Both threshold planners stop. This happened on 28 of 1,536 goals.</p>
   <div class="case-grid">
     <figure class="cam">
       <img id="case-cam" src="img/frames/82/00.jpg" alt="Front camera of the recorded drive" loading="lazy">
-      <figcaption class="small"><span id="case-clock">0.0 s</span> &middot; Front camera of the recorded drive, synced to the replay. The planners plan on the map frozen at 0 s, so the camera shows where the real driver went, not our cars.</figcaption>
+      <figcaption class="small" data-noedit><span id="case-clock">0.0 s</span> &middot; <span class="editable">Front camera of the recorded drive, synced to the replay. The planners plan on the map frozen at 0 s, so the camera shows where the real driver went, not our cars.</span></figcaption>
     </figure>
     <div class="sim-slot" id="case-slot" data-src="data/val_82.json" data-title="" data-runs="risk:0.15,sparrows:0.05,armtd:0.05"></div>
   </div>
