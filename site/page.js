@@ -137,7 +137,6 @@ initCharts().catch((e) => console.error(e));
 const CASES = {
   82: "Both threshold planners stop; the risk MPC reaches the goal",
   506: "Both threshold planners hit the truck; the risk MPC stops short",
-  1630: "Both threshold planners clip the wall; the risk MPC reaches the goal",
   173: "The risk MPC clips an obstacle; both threshold planners stop",
 };
 let current = "82", FRAMES = {};

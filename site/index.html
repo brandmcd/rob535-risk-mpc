@@ -84,16 +84,14 @@
 
 <section id="cases">
   <h2>On real nuScenes scenes, a threshold sees walls that aren't there and misses ones that are</h2>
-  <p>These four scenes come from the held-out nuScenes set&nbsp;<a class="cite" href="#ref-11">[11]</a>, which the camera network FB-OCC&nbsp;<a class="cite" href="#ref-2">[2]</a> never trained on. The car starts where the recorded car was and drives to a goal 10&ndash;25 m ahead that passes close to an obstacle. All three planners use the same map and are set to the same overall collision rate, about 3%: the risk MPC at &delta; = 0.15 and both threshold planners at &tau; = 0.05.</p>
+  <p>These three scenes come from the held-out nuScenes set&nbsp;<a class="cite" href="#ref-11">[11]</a>, which the camera network FB-OCC&nbsp;<a class="cite" href="#ref-2">[2]</a> never trained on. The car starts where the recorded car was and drives to a goal 10&ndash;25 m ahead that passes close to an obstacle. All three planners use the same map and are set to the same overall collision rate, about 3%: the risk MPC at &delta; = 0.15 and both threshold planners at &tau; = 0.05.</p>
   <div class="tabs case-tabs" role="tablist" aria-label="Scene">
     <button role="tab" aria-selected="true" data-case="82">Threshold stops short</button>
     <button role="tab" aria-selected="false" data-case="506">Threshold hits a truck</button>
-    <button role="tab" aria-selected="false" data-case="1630">Threshold clips a wall</button>
     <button role="tab" aria-selected="false" data-case="173">Risk MPC crashes</button>
   </div>
   <p class="case-text" data-case="82">Scene-0013. The route to the goal crosses 9 cells that FB-OCC rates 5–35% occupied but the labels show nothing there. At τ = 0.05 those cells are walls, so both threshold planners stop after 3 m. The risk MPC rates the whole drive a 12% risk, within its budget, and reaches the goal. This is the most common outcome: 290 of 1,536 goals.</p>
   <p class="case-text" data-case="506" hidden>Scene-0092. FB-OCC rates the parked truck under 3% where the threshold planners hit it, so at τ = 0.05 it is open road. After calibration the same cells read 14–19%, and the risk MPC stops short instead of spending its budget on the truck. This happened on 17 of 1,536 goals.</p>
-  <p class="case-text" data-case="1630" hidden>Scene-0277. FB-OCC rates a wall about 1% occupied, so both threshold planners clip it on the way to the goal. After calibration the wall reads 10–15%, and the risk MPC keeps clear and reaches the goal. This happened on 3 of 1,536 goals.</p>
   <p class="case-text" data-case="173" hidden>Scene-0015. The risk MPC did fail too. It drives through cells it rates 32–41% occupied, judges the whole drive a 15% risk (just inside its budget), and clips a real obstacle. Both threshold planners stop. This happened on 28 of 1,536 goals.</p>
   <div class="case-grid">
     <figure class="cam">
