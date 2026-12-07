@@ -203,7 +203,7 @@ export function mountIntro(box) {
   bind(delC, (v) => { delta = v; });
 
   // Tap or hover any cell to read its probability.
-  for (const X of [A, B]) {
+  for (const X of [A]) {
     const read = (e) => {
       const pt = X.svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
       const m = pt.matrixTransform(X.svg.getScreenCTM().inverse());
