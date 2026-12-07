@@ -111,7 +111,7 @@
     <div class="card"><div class="big">1% &rarr; 35%</div><p>True risk of the threshold planners as &tau; goes from 0.05 to 0.5, with nothing in &tau; that predicts it.</p></div>
   </div>
   <h3 id="harder">Over 1,536 goals near obstacles, only &delta; bounds the crash rate</h3>
-  <p>Every run here uses a goal near an obstacle. A goal taken from where the recorded car was 4 s later lies on a path that is already clear, and no planner collided in 7,104 such runs. Every goal is reachable on the Occ3D labeled map&nbsp;<a class="cite" href="#ref-12">[12]</a>, so each collision comes from the planner's choice. Of 5,169 collisions, 5,147 repeat on a second machine, and all are on labeled objects. Fig. 5 plots the collision rate against each planner's setting, and Fig. 6 plots how often each planner reaches its goal at a given collision rate.</p>
+  <p>We measured tests for runs where a goal is near an obstacle. We tried to use goals from the real car path but they are on a path that is already clear, and no planner collided in 7,104 such runs. Every goal is reachable on the Occ3D labeled map&nbsp;<a class="cite" href="#ref-12">[12]</a>, so each collision comes from the planner's choice. Fig. 5 plots the collision rate against each planner's setting, and Fig. 6 plots how often each planner reaches its goal at a given collision rate.</p>
   <div class="tabs" role="tablist" aria-label="Network and scenes">
     <button role="tab" aria-selected="true" data-hset="fbocc_val">FB-OCC, 110 held-out scenes</button>
     <button role="tab" aria-selected="false" data-hset="lidar">LiDAR, mini</button>
