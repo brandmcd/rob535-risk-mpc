@@ -28,7 +28,7 @@
 
 <section class="question" id="problem" aria-label="The problem">
   <p class="q">When a car plans on a learned occupancy map, does it get the collision rate it asked for?</p>
-  <p>Existing Occupancy networks give each cell around the car a probability of being occupied. Most planners round that map to occupied or free at a threshold τ, and τ says nothing about how often the car will collide. Our MPC plans on the probabilities themselves and keeps the collision probability of the whole drive under a budget δ that the user sets.</p>
+  <p>Occupancy networks&nbsp;<a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-2">[2]</a> give each cell around the car a probability of being occupied. Most planners round that map to occupied or free at a threshold τ&nbsp;<a class="cite" href="#ref-3">[3]</a><a class="cite" href="#ref-4">[4]</a>, and τ says nothing about how often the car will collide. Our MPC plans on the probabilities themselves and keeps the collision probability of the whole drive under a budget δ that the user sets.</p>
   <p>Fig. 1 shows the difference on one example map. The network rates a camera shadow in the lane up to 36% occupied and a parked truck beside it only 4%. As &tau; changes, the threshold planner switches between stopping, crashing and arriving. The budget planner either takes a route whose risk fits within &delta; or stops, and its risk meter never passes &delta;. Press Play or drag the timeline, then change &tau; and &delta;.</p>
   <figure class="intro" id="intro">
     <div class="intro-stage"></div>
@@ -41,7 +41,7 @@
 
 <section id="method">
   <h2>Four planners share one MPC and differ only in the collision rule</h2>
-  <p>All four planners use the same kinematic-bicycle MPC (CasADi and IPOPT, 0.2 s steps, 4 s horizon) on the same occupancy map. Two baselines check a thresholded map: SPARROWS-style with circles and ARMTD-style with swept boxes. A third baseline uses a chance constraint that treats every cell as its own obstacle. Our risk budget turns the map into a hazard per meter and caps the hazard of the whole drive.</p>
+  <p>All four planners use the same kinematic-bicycle MPC (CasADi&nbsp;<a class="cite" href="#ref-5">[5]</a> and IPOPT&nbsp;<a class="cite" href="#ref-6">[6]</a>, 0.2 s steps, 4 s horizon) on the same occupancy map. Two baselines check a thresholded map: SPARROWS-style&nbsp;<a class="cite" href="#ref-7">[7]</a> with circles and ARMTD-style&nbsp;<a class="cite" href="#ref-8">[8]</a> with swept boxes. A third baseline uses a chance constraint that treats every cell as its own obstacle&nbsp;<a class="cite" href="#ref-9">[9]</a><a class="cite" href="#ref-10">[10]</a>. Our risk budget turns the map into a hazard per meter and caps the hazard of the whole drive.</p>
   <p>A threshold planner treats every cell above &tau; as a wall and every other cell as open road. In Fig. 2, the faint obstacle is at most 35% likely to be there. At &tau; = 0.5 the planner drives straight through it; at &tau; = 0.3 it detours around it. Neither plan reports the risk it took.</p>
   <figure class="threshold-demo" aria-label="Threshold demonstration">
     <svg id="thr-svg" viewBox="0 0 320 200" role="img" aria-label="A grid of occupancy probabilities with a faint obstacle and a solid obstacle, and the path a threshold planner takes"></svg>
@@ -84,7 +84,7 @@
 
 <section id="cases">
   <h2>On real nuScenes scenes, a threshold sees walls that aren't there and misses ones that are</h2>
-  <p>These four scenes come from the held-out nuScenes set, which the camera network FB-OCC never trained on. The car starts where the recorded car was and drives to a goal 10&ndash;25 m ahead that passes close to an obstacle. All three planners use the same map and are set to the same overall collision rate, about 3%: the risk MPC at &delta; = 0.15 and both threshold planners at &tau; = 0.05.</p>
+  <p>These four scenes come from the held-out nuScenes set&nbsp;<a class="cite" href="#ref-11">[11]</a>, which the camera network FB-OCC&nbsp;<a class="cite" href="#ref-2">[2]</a> never trained on. The car starts where the recorded car was and drives to a goal 10&ndash;25 m ahead that passes close to an obstacle. All three planners use the same map and are set to the same overall collision rate, about 3%: the risk MPC at &delta; = 0.15 and both threshold planners at &tau; = 0.05.</p>
   <div class="tabs case-tabs" role="tablist" aria-label="Scene">
     <button role="tab" aria-selected="true" data-case="82">Threshold stops short</button>
     <button role="tab" aria-selected="false" data-case="506">Threshold hits a truck</button>
@@ -110,7 +110,7 @@
     <div class="card"><div class="big">1% &rarr; 35%</div><p>True risk of the threshold planners as &tau; goes from 0.05 to 0.5, with nothing in &tau; that predicts it.</p></div>
   </div>
   <h3 id="harder">Over 1,536 goals near obstacles, only &delta; bounds the crash rate</h3>
-  <p>Every run here uses a goal near an obstacle. A goal taken from where the recorded car was 4 s later lies on a path that is already clear, and no planner collided in 7,104 such runs. Every goal is reachable on the labeled map, so each collision comes from the planner's choice. Of 5,169 collisions, 5,147 repeat on a second machine, and all are on labeled objects. Fig. 5 plots the collision rate against each planner's setting, and Fig. 6 plots how often each planner reaches its goal at a given collision rate.</p>
+  <p>Every run here uses a goal near an obstacle. A goal taken from where the recorded car was 4 s later lies on a path that is already clear, and no planner collided in 7,104 such runs. Every goal is reachable on the Occ3D labeled map&nbsp;<a class="cite" href="#ref-12">[12]</a>, so each collision comes from the planner's choice. Of 5,169 collisions, 5,147 repeat on a second machine, and all are on labeled objects. Fig. 5 plots the collision rate against each planner's setting, and Fig. 6 plots how often each planner reaches its goal at a given collision rate.</p>
   <div class="tabs" role="tablist" aria-label="Network and scenes">
     <button role="tab" aria-selected="true" data-hset="fbocc_val">FB-OCC, 110 held-out scenes</button>
     <button role="tab" aria-selected="false" data-hset="lidar">LiDAR, mini</button>
@@ -139,7 +139,7 @@
   </figure>
   </div>
   <h3 id="calibration">Calibrate the path, not just the cell</h3>
-  <p>The budget holds only if the planner's path risk is calibrated. Temperature scaling fixes each cell; fitting the hazard model's correlation length on held-out scenes fixes the path (Fig. 9).</p>
+  <p>The budget holds only if the planner's path risk is calibrated. Temperature scaling&nbsp;<a class="cite" href="#ref-13">[13]</a> fixes each cell; fitting the hazard model's correlation length on held-out scenes fixes the path (Fig. 9).</p>
   <figure class="chart-fig single">
     <div id="chart-ece" class="chart" role="img" aria-label="Calibration error at cell and path level for both networks"></div>
     <figcaption><b>Fig. 9.</b> Calibration error on nuScenes mini, lower is better. The path scale helps both networks; temperature scaling alone makes FB-OCC's path risk worse.</figcaption>
@@ -152,9 +152,30 @@
   <ul class="limits">
     <li>Each scene is one frozen frame, and unobserved cells count as free when scoring collisions.</li>
     <li>The goals near obstacles are chosen to be hard, so their collision rates are higher than lane following would give.</li>
-    <li>SPARROWS and ARMTD are manipulator planners; we borrow their collision checks for a car. We did not implement RTD, their car counterpart.</li>
+    <li>SPARROWS and ARMTD are manipulator planners; we borrow their collision checks for a car. We did not implement RTD&nbsp;<a class="cite" href="#ref-14">[14]</a>, their car counterpart.</li>
     <li>FB-OCC trained on 6 of the 10 mini scenes; the 110 validation scenes remove that overlap. We drop one-voxel label specks, which had caused every earlier recorded-goal collision.</li>
   </ul>
+</section>
+
+
+<section id="references">
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref-1"><span class="ref-n">[1]</span> Y. Wei, L. Zhao, W. Zheng, Z. Zhu, J. Zhou, and J. Lu, &ldquo;SurroundOcc: Multi-camera 3D occupancy prediction for autonomous driving,&rdquo; in <i>Proc. IEEE/CVF ICCV</i>, 2023.</li>
+    <li id="ref-2"><span class="ref-n">[2]</span> Z. Li, Z. Yu, D. Austin, M. Fang, S. Lan, J. Kautz, and J. M. Alvarez, &ldquo;FB-OCC: 3D occupancy prediction based on forward-backward view transformation,&rdquo; CVPR 2023 Autonomous Driving Challenge technical report, <a href="https://arxiv.org/abs/2307.01492">arXiv:2307.01492</a>, 2023.</li>
+    <li id="ref-3"><span class="ref-n">[3]</span> Y. Hu, J. Yang, L. Chen, K. Li, C. Sima, X. Zhu, S. Chai, S. Du, T. Lin, W. Wang, L. Lu, X. Jia, Q. Liu, J. Dai, Y. Qiao, and H. Li, &ldquo;Planning-oriented autonomous driving,&rdquo; in <i>Proc. IEEE/CVF CVPR</i>, 2023.</li>
+    <li id="ref-4"><span class="ref-n">[4]</span> A. Hornung, K. M. Wurm, M. Bennewitz, C. Stachniss, and W. Burgard, &ldquo;OctoMap: An efficient probabilistic 3D mapping framework based on octrees,&rdquo; <i>Autonomous Robots</i>, vol. 34, no. 3, pp. 189&ndash;206, 2013.</li>
+    <li id="ref-5"><span class="ref-n">[5]</span> J. A. E. Andersson, J. Gillis, G. Horn, J. B. Rawlings, and M. Diehl, &ldquo;CasADi: A software framework for nonlinear optimization and optimal control,&rdquo; <i>Mathematical Programming Computation</i>, vol. 11, no. 1, pp. 1&ndash;36, 2019.</li>
+    <li id="ref-6"><span class="ref-n">[6]</span> A. W&auml;chter and L. T. Biegler, &ldquo;On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming,&rdquo; <i>Mathematical Programming</i>, vol. 106, no. 1, pp. 25&ndash;57, 2006.</li>
+    <li id="ref-7"><span class="ref-n">[7]</span> J. Michaux, A. Li, Q. Chen, C. Chen, and R. Vasudevan, &ldquo;Safe planning for articulated robots using reachability-based obstacle avoidance with spheres,&rdquo; in <i>Proc. Robotics: Science and Systems</i>, 2024, <a href="https://doi.org/10.15607/RSS.2024.XX.035">doi:10.15607/RSS.2024.XX.035</a>.</li>
+    <li id="ref-8"><span class="ref-n">[8]</span> P. Holmes, S. Kousik, B. Zhang, D. Raz, C. Barbalata, M. Johnson-Roberson, and R. Vasudevan, &ldquo;Reachable sets for safe, real-time manipulator trajectory design,&rdquo; in <i>Proc. Robotics: Science and Systems</i>, 2020.</li>
+    <li id="ref-9"><span class="ref-n">[9]</span> L. Blackmore, M. Ono, and B. C. Williams, &ldquo;Chance-constrained optimal path planning with obstacles,&rdquo; <i>IEEE Trans. Robotics</i>, vol. 27, no. 6, pp. 1080&ndash;1094, 2011.</li>
+    <li id="ref-10"><span class="ref-n">[10]</span> H. Zhu and J. Alonso-Mora, &ldquo;Chance-constrained collision avoidance for MAVs in dynamic environments,&rdquo; <i>IEEE Robotics and Automation Letters</i>, vol. 4, no. 2, 2019.</li>
+    <li id="ref-11"><span class="ref-n">[11]</span> H. Caesar, V. Bankiti, A. H. Lang, S. Vora, V. E. Liong, Q. Xu, A. Krishnan, Y. Pan, G. Baldan, and O. Beijbom, &ldquo;nuScenes: A multimodal dataset for autonomous driving,&rdquo; in <i>Proc. IEEE/CVF CVPR</i>, 2020.</li>
+    <li id="ref-12"><span class="ref-n">[12]</span> X. Tian, T. Jiang, L. Yun, Y. Mao, H. Yang, Y. Wang, Y. Wang, and H. Zhao, &ldquo;Occ3D: A large-scale 3D occupancy prediction benchmark for autonomous driving,&rdquo; in <i>Proc. NeurIPS Datasets and Benchmarks</i>, 2023.</li>
+    <li id="ref-13"><span class="ref-n">[13]</span> C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, &ldquo;On calibration of modern neural networks,&rdquo; in <i>Proc. ICML</i>, 2017.</li>
+    <li id="ref-14"><span class="ref-n">[14]</span> S. Kousik, S. Vaskov, F. Bu, M. Johnson-Roberson, and R. Vasudevan, &ldquo;Bridging the gap between safety and real-time performance in receding-horizon trajectory design for mobile robots,&rdquo; <i>Int. J. Robotics Research</i>, vol. 39, no. 12, pp. 1419&ndash;1469, 2020.</li>
+  </ol>
 </section>
 
 </main>

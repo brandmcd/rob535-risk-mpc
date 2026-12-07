@@ -256,3 +256,10 @@ main, .hero, footer { padding-left: max(20px, env(safe-area-inset-left)); paddin
   .set-l { min-width: 92px; }
   .chart .legend text { font-size: 14px; }
 }
+
+/* Numbered citations and reference list */
+.cite { text-decoration: none; white-space: nowrap; }
+.refs { list-style: none; padding: 0; margin: 0; font-size: 14px; line-height: 1.5; }
+.refs li { position: relative; padding-left: 2.6em; margin: 0 0 8px; overflow-wrap: anywhere; scroll-margin-top: 16px; }
+.refs .ref-n { position: absolute; left: 0; }
+.refs li:target { background: color-mix(in srgb, var(--risk) 10%, transparent); }
