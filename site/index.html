@@ -28,7 +28,7 @@
 
 <section class="question" id="problem" aria-label="The problem">
   <p class="q">When a car plans on a learned occupancy map, does it get the collision rate it asked for?</p>
-  <p>Occupancy networks give each cell around the car a probability of being occupied. Most planners round that map to occupied or free at a threshold &tau;, and &tau; says nothing about how often the car will collide. Our MPC plans on the probabilities themselves and keeps the collision probability of the whole drive under a budget &delta; that the user sets.</p>
+  <p>Existing Occupancy networks give each cell around the car a probability of being occupied. Most planners round that map to occupied or free at a threshold τ, and τ says nothing about how often the car will collide. Our MPC plans on the probabilities themselves and keeps the collision probability of the whole drive under a budget δ that the user sets.</p>
   <p>Fig. 1 shows the difference on one example map. The network rates a camera shadow in the lane up to 36% occupied and a parked truck beside it only 4%. As &tau; changes, the threshold planner switches between stopping, crashing and arriving. The budget planner either takes a route whose risk fits within &delta; or stops, and its risk meter never passes &delta;. Press Play or drag the timeline, then change &tau; and &delta;.</p>
   <figure class="intro" id="intro">
     <div class="intro-stage"></div>
