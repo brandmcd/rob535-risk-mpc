@@ -46,7 +46,7 @@ class MPC:
         def along(x, d):
             return x[:2] + d * ca.vertcat(ca.cos(x[2]), ca.sin(x[2]))
 
-        cost, risk, cons = 0, 0, []
+        cost, risk, cons, risk_con = 0, 0, [], None
         opti.subject_to(X[:, 0] == x0)
         for k in range(N):
             xk, uk = X[:, k], U[:, k]
@@ -82,7 +82,8 @@ class MPC:
         cost += 5.0 * C(along(X[:, N], car.rear_to_center))
         if mode == "risk":
             risk += R(along(X[:, N], car.rear_to_front))
-            opti.subject_to(risk <= budget + slack)
+            risk_con = risk <= budget + slack
+            opti.subject_to(risk_con)
             viol = risk - budget
         else:
             cons = ca.vertcat(*cons)
@@ -99,6 +100,7 @@ class MPC:
                      "acceptable_tol": 1e-2, "acceptable_constr_viol_tol": 1e-4})
         self.opti, self.X, self.U, self.x0, self.budget = opti, X, U, x0, budget
         self.slack, self.risk_expr, self.viol = slack, risk, viol
+        self.risk_con = risk_con
         self._guess = None
 
     def reset(self):
@@ -130,5 +132,9 @@ class MPC:
         ok = (status in ("Solve_Succeeded", "Solved_To_Acceptable_Level")
               and slack < FEAS_TOL and viol < FEAS_TOL and np.all(np.isfinite(Us)))
         self._guess = (Xs, Us) if ok else None
+        # planned whole-drive hazard and the multiplier of the risk constraint (risk mode only)
+        plan_risk = float(d.value(self.risk_expr)) if self.mode == "risk" else float("nan")
+        lam = float(d.value(o.dual(self.risk_con))) if self.risk_con is not None else float("nan")
         return dict(ok=ok, X=Xs, U=Us, slack=slack, viol=viol, status=status,
+                    plan_risk=plan_risk, lam=lam,
                     iters=d.stats()["iter_count"], solve_time=time.perf_counter() - t)

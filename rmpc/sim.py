@@ -34,17 +34,22 @@ def center(x, car):
 
 
 def run_episode(grid, start, goal, mode, param, car=Car(), t_max=20.0, goal_tol=2.0,
-                corr_len=4.0, route_clearance=0.5, hazard_kw=None, record=False, **mpc_kw):
+                corr_len=4.0, route_clearance=0.5, hazard_kw=None, record=False, kappa=KAPPA,
+                log_solves=False, **mpc_kw):
     """param is delta for mode='risk', tau for mode='sparrows' or 'armtd'.
 
     pred_risk = 1 - exp(-spent) is the map's own collision estimate for the driven path.
     record=True also returns, for each step, the planned rear-axle path (None if the solve
     failed) and the hazard spent so far.
+    kappa is the risk planner's route cost per unit of hazard; kappa=0 leaves the constraint
+    as the only thing that keeps the car away from hazard.
+    log_solves=True also returns, per solve, the budget left, the planned hazard, the
+    multiplier of the risk constraint and whether the solve met the constraint.
     """
     haz = hazard_field(grid, car, corr_len, **(hazard_kw or {}))
     if mode == "risk":
         field = haz
-        cell_cost = 1.0 + KAPPA * haz
+        cell_cost = 1.0 + kappa * haz
     else:
         clear = clearance(grid, param)
         circ = circle_radius(car) - clear      # <= 0 keeps each circle clear
@@ -58,7 +63,7 @@ def run_episode(grid, start, goal, mode, param, car=Car(), t_max=20.0, goal_tol=
     spent = 0.0
     x = np.array(start, float)
     poses, times, fails, slacks, over = [x[:3].copy()], [], 0, [], 0
-    plans, spent_log = [], []
+    plans, spent_log, solve_log = [], [], []
     t, still, reached, plan = 0.0, 0.0, False, None
     while t < t_max:
         if np.hypot(*(center(x, car) - goal)) < goal_tol:
@@ -66,7 +71,10 @@ def run_episode(grid, start, goal, mode, param, car=Car(), t_max=20.0, goal_tol=
             break
         guess = guess_along(route(grid, pred, center(x, car), goal), x, mpc.N, mpc.dt,
                             x[3], car.rear_to_center)
-        out = mpc.solve(x, max(total - spent, 0.0), guess)
+        left = max(total - spent, 0.0)
+        out = mpc.solve(x, left, guess)
+        if log_solves:
+            solve_log.append((left, out["plan_risk"], out["lam"], out["ok"]))
         if record:
             plans.append(out["X"][:3].T.copy() if out["ok"] else None)
             spent_log.append(spent)
@@ -93,6 +101,8 @@ def run_episode(grid, start, goal, mode, param, car=Car(), t_max=20.0, goal_tol=
         if still >= 3.0:
             break
     extra = dict(plans=plans, spent_log=spent_log) if record else {}
+    if log_solves:
+        extra["solves"] = np.array(solve_log, float).reshape(-1, 4)
     return dict(**extra, poses=np.array(poses), reached=reached, time=t, fails=fails, over=over,
                 max_slack=float(max(slacks, default=0.0)), solve_time=float(np.mean(times or [0])),
                 spent=spent, budget=total, pred_risk=float(-np.expm1(-spent)))

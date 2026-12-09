@@ -41,7 +41,16 @@
 
 <section id="method">
   <h2>Four planners share one MPC and differ only in the collision rule</h2>
-  <p>All four planners use the same kinematic-bicycle MPC (CasADi&nbsp;<a class="cite" href="#ref-5">[5]</a> and IPOPT&nbsp;<a class="cite" href="#ref-6">[6]</a>, 0.2 s steps, 4 s horizon) on the same occupancy map. Two baselines check a thresholded map: SPARROWS-style&nbsp;<a class="cite" href="#ref-7">[7]</a> with circles and ARMTD-style&nbsp;<a class="cite" href="#ref-8">[8]</a> with swept boxes. A third baseline uses a chance constraint that treats every cell as its own obstacle&nbsp;<a class="cite" href="#ref-9">[9]</a><a class="cite" href="#ref-10">[10]</a>. Our risk budget turns the map into a hazard per meter and caps the hazard of the whole drive.</p>
+  <p>All four planners use the same kinematic-bicycle MPC (CasADi&nbsp;<a class="cite" href="#ref-5">[5]</a> and IPOPT&nbsp;<a class="cite" href="#ref-6">[6]</a>, 0.2 s steps, 4 s horizon) on the same occupancy map. Two baselines check a thresholded map: SPAR      <tr><td>0.01</td><td>72%</td><td>49%</td><td>0.0%</td><td>91%</td><td>46%</td><td>0.6%</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+      <tr><td>0.02</td><td>57%</td><td>62%</td><td>0.2%</td><td>91%</td><td>50%</td><td>1.4%</td><td>67%</td><td>2%</td><td>0.0%</td></tr>
+      <tr><td>0.05</td><td>34%</td><td>78%</td><td>1.1%</td><td>91%</td><td>66%</td><td>2.3%</td><td>60%</td><td>16%</td><td>0.0%</td></tr>
+      <tr><td>0.1</td><td>16%</td><td>86%</td><td>1.5%</td><td>88%</td><td>81%</td><td>6.8%</td><td>67%</td><td>43%</td><td>1.0%</td></tr>
+      <tr><td>0.15</td><td>10%</td><td>92%</td><td>2.6%</td><td>82%</td><td>86%</td><td>12.1%</td><td>63%</td><td>66%</td><td>1.6%</td></tr>
+      <tr><td>0.2</td><td>7%</td><td>96%</td><td>3.5%</td><td>77%</td><td>90%</td><td>18.2%</td><td>53%</td><td>70%</td><td>3.6%</td></tr>
+      <tr><td>0.3</td><td>3%</td><td>98%</td><td>4.6%</td><td>67%</td><td>96%</td><td>28.2%</td><td>45%</td><td>81%</td><td>7.8%</td></tr>
+      <tr><td>0.5</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>32%</td><td>88%</td><td>9.9%</td></tr>
+      <tr><td>none</td><td>&ndash;</td><td>100%</td><td>5.2%</td><td>&ndash;</td><td>100%</td><td>46.4%</td><td>&ndash;</td><td>99%</td><td>21.4%</td></tr>
+-style&nbsp;<a class="cite" href="#ref-7">[7]</a> with circles and ARMTD-style&nbsp;<a class="cite" href="#ref-8">[8]</a> with swept boxes. A third baseline uses a chance constraint that treats every cell as its own obstacle&nbsp;<a class="cite" href="#ref-9">[9]</a><a class="cite" href="#ref-10">[10]</a>. Our risk budget turns the map into a hazard per meter and caps the hazard of the whole drive.</p>
   <p>A threshold planner treats every cell above &tau; as a wall and every other cell as open road. In Fig. 2, the faint obstacle is at most 35% likely to be there. At &tau; = 0.5 the planner drives straight through it; at &tau; = 0.3 it detours around it. Neither plan reports the risk it took.</p>
   <figure class="threshold-demo" aria-label="Threshold demonstration">
     <svg id="thr-svg" viewBox="0 0 320 200" role="img" aria-label="A grid of occupancy probabilities with a faint obstacle and a solid obstacle, and the path a threshold planner takes"></svg>
@@ -50,8 +59,26 @@
     <figcaption><b>Fig. 2.</b> Drag &tau;: cells above it turn into black walls, and the blue path detours once the faint obstacle becomes a wall. Made-up probabilities.</figcaption>
   </figure>
   <figure class="wide narrow">
-    <div class="pan"><img src="img/baselines.png" alt="SPARROWS-style circles and the ARMTD-style swept box along the same plan" loading="lazy"></div><p class="swipe-hint">Swipe sideways to see the whole figure.</p>
-    <figcaption><b>Fig. 3.</b> The baselines treat cells with p &gt; &tau; as walls and keep circles (SPARROWS-style) or swept boxes (ARMTD-style) clear of them.</figcaption>
+    <div class="pan"><img src="img/baselines.png" alt="SPAR      <tr><td>0.01</td><td>72%</td><td>49%</td><td>0.0%</td><td>91%</td><td>46%</td><td>0.6%</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+      <tr><td>0.02</td><td>57%</td><td>62%</td><td>0.2%</td><td>91%</td><td>50%</td><td>1.4%</td><td>67%</td><td>2%</td><td>0.0%</td></tr>
+      <tr><td>0.05</td><td>34%</td><td>78%</td><td>1.1%</td><td>91%</td><td>66%</td><td>2.3%</td><td>60%</td><td>16%</td><td>0.0%</td></tr>
+      <tr><td>0.1</td><td>16%</td><td>86%</td><td>1.5%</td><td>88%</td><td>81%</td><td>6.8%</td><td>67%</td><td>43%</td><td>1.0%</td></tr>
+      <tr><td>0.15</td><td>10%</td><td>92%</td><td>2.6%</td><td>82%</td><td>86%</td><td>12.1%</td><td>63%</td><td>66%</td><td>1.6%</td></tr>
+      <tr><td>0.2</td><td>7%</td><td>96%</td><td>3.5%</td><td>77%</td><td>90%</td><td>18.2%</td><td>53%</td><td>70%</td><td>3.6%</td></tr>
+      <tr><td>0.3</td><td>3%</td><td>98%</td><td>4.6%</td><td>67%</td><td>96%</td><td>28.2%</td><td>45%</td><td>81%</td><td>7.8%</td></tr>
+      <tr><td>0.5</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>32%</td><td>88%</td><td>9.9%</td></tr>
+      <tr><td>none</td><td>&ndash;</td><td>100%</td><td>5.2%</td><td>&ndash;</td><td>100%</td><td>46.4%</td><td>&ndash;</td><td>99%</td><td>21.4%</td></tr>
+-style circles and the ARMTD-style swept box along the same plan" loading="lazy"></div><p class="swipe-hint">Swipe sideways to see the whole figure.</p>
+    <figcaption><b>Fig. 3.</b> The baselines treat cells with p &gt; &tau; as walls and keep circles (SPAR      <tr><td>0.01</td><td>72%</td><td>49%</td><td>0.0%</td><td>91%</td><td>46%</td><td>0.6%</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+      <tr><td>0.02</td><td>57%</td><td>62%</td><td>0.2%</td><td>91%</td><td>50%</td><td>1.4%</td><td>67%</td><td>2%</td><td>0.0%</td></tr>
+      <tr><td>0.05</td><td>34%</td><td>78%</td><td>1.1%</td><td>91%</td><td>66%</td><td>2.3%</td><td>60%</td><td>16%</td><td>0.0%</td></tr>
+      <tr><td>0.1</td><td>16%</td><td>86%</td><td>1.5%</td><td>88%</td><td>81%</td><td>6.8%</td><td>67%</td><td>43%</td><td>1.0%</td></tr>
+      <tr><td>0.15</td><td>10%</td><td>92%</td><td>2.6%</td><td>82%</td><td>86%</td><td>12.1%</td><td>63%</td><td>66%</td><td>1.6%</td></tr>
+      <tr><td>0.2</td><td>7%</td><td>96%</td><td>3.5%</td><td>77%</td><td>90%</td><td>18.2%</td><td>53%</td><td>70%</td><td>3.6%</td></tr>
+      <tr><td>0.3</td><td>3%</td><td>98%</td><td>4.6%</td><td>67%</td><td>96%</td><td>28.2%</td><td>45%</td><td>81%</td><td>7.8%</td></tr>
+      <tr><td>0.5</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>32%</td><td>88%</td><td>9.9%</td></tr>
+      <tr><td>none</td><td>&ndash;</td><td>100%</td><td>5.2%</td><td>&ndash;</td><td>100%</td><td>46.4%</td><td>&ndash;</td><td>99%</td><td>21.4%</td></tr>
+-style) or swept boxes (ARMTD-style) clear of them.</figcaption>
   </figure>
   <p>The risk MPC replaces the threshold with one constraint on the whole drive. Tap a term to see what it means.</p>
   <figure class="eqx" id="eqx">
@@ -106,7 +133,7 @@
 <section id="results" class="results">
   <h2>The risk MPC stays within its budget and reaches more goals</h2>
   <div class="cards">
-    <div class="card"><div class="big">&le; &delta;</div><p>The risk MPC's collision rate stayed under its budget at every setting, on synthetic roads and on real nuScenes scenes.</p></div>
+    <div class="card"><div class="big">&le; &delta;</div><p>The risk MPC's collision rate stayed under its budget at every setting, on synthetic roads and on real nuScenes scenes. Over budget would be a failure; how far under it lands is set by the route cost (see <a href="#active">below</a>).</p></div>
     <div class="card"><div class="big">52% vs 27&ndash;32%</div><p>Goals reached at the same 3% collision rate on 110 held-out scenes: risk MPC against the two threshold planners.</p></div>
     <div class="card"><div class="big">1% &rarr; 35%</div><p>True risk of the threshold planners as &tau; goes from 0.05 to 0.5, with nothing in &tau; that predicts it.</p></div>
   </div>
@@ -132,13 +159,42 @@
   <div class="chart-pair">
   <figure class="chart-fig">
     <div id="chart-dial" class="chart" role="img" aria-label="Each planner's setting against its true collision probability"></div>
-    <figcaption><b>Fig. 7.</b> The risk MPC stays under the dotted line at every &delta;; the baselines' risk changes with &tau; by no stated rule. At 1% true risk the baselines still reached the goal more often on these roads.</figcaption>
+    <figcaption><b>Fig. 7.</b> The risk MPC stays under the dotted line at every &delta;, and well under it at large &delta;, because its route cost also avoids hazard (Table 1). The baselines' risk changes with &tau; by no stated rule. At 1% true risk the baselines still reached the goal more often on these roads.</figcaption>
   </figure>
   <figure class="chart-fig">
     <div class="pan"><img class="png-chart" src="img/compare_miscalibration.png" alt="True risk of each planner on overconfident, calibrated and underconfident maps" loading="lazy"></div><p class="swipe-hint">Swipe sideways to see the whole figure.</p>
     <figcaption><b>Fig. 8.</b> On an overconfident map, &tau; = 0.1 rises from 1.9% to 10.5% true risk; the risk MPC at &delta; = 0.05 rises to 4.7% and stays under its budget.</figcaption>
   </figure>
   </div>
+  <h3 id="active">Is the budget used?</h3>
+  <p>The budget is an inequality, so staying under it shows only that the bound held. To see whether it binds, we logged every solve and called the constraint active when a plan used at least 98% of the remaining budget. The route the MPC tracks charges hazard too (&kappa; = 100), so we also ran it with &kappa; = 0, where only the constraint keeps the car away from hazard.</p>
+  <ul>
+    <li>With the route cost, the constraint binds mostly at small &delta;: the first plan is active in 72% of runs at &delta; = 0.01 and 7% at &delta; = 0.2. With no constraint at all, the true risk is only 5.2%.</li>
+    <li>Without the route cost, the constraint binds in most runs and the true risk sits just under &delta;: 18.2% at &delta; = 0.2 (95% interval 15.8 to 20.5%), against 46% with no constraint. The planner's own estimate, 17.7%, matches it.</li>
+    <li>The route cost buys progress: near 2.5% true risk, &kappa; = 100 reaches 93% of goals and &kappa; = 0 reaches 66%.</li>
+    <li>On real nuScenes maps (LiDAR network, mini) the constraint binds in about half of runs (53% at &delta; = 0.2), and removing it raises collisions from 3.6% to 21%.</li>
+  </ul>
+  <div class="pan">
+  <table class="activity">
+    <caption><b>Table 1.</b> First active: share of runs with a feasible first solve whose first plan uses at least 98% of the budget. Row &ldquo;none&rdquo; is &delta; = 0.999, which removes the constraint. Synthetic: 200 maps. nuScenes: LiDAR network, 192 goals near obstacles on mini.</caption>
+    <thead>
+      <tr><th rowspan="2">&delta;</th><th colspan="3">Synthetic, &kappa; = 100</th><th colspan="3">Synthetic, &kappa; = 0</th><th colspan="3">nuScenes mini, &kappa; = 100</th></tr>
+      <tr><th>First active</th><th>Reach</th><th>True risk</th><th>First active</th><th>Reach</th><th>True risk</th><th>First active</th><th>Reach</th><th>Collide</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>0.01</td><td>72%</td><td>49%</td><td>0.0%</td><td>91%</td><td>46%</td><td>0.6%</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+      <tr><td>0.02</td><td>57%</td><td>62%</td><td>0.2%</td><td>91%</td><td>50%</td><td>1.4%</td><td>67%</td><td>2%</td><td>0.0%</td></tr>
+      <tr><td>0.05</td><td>34%</td><td>78%</td><td>1.1%</td><td>91%</td><td>66%</td><td>2.3%</td><td>60%</td><td>16%</td><td>0.0%</td></tr>
+      <tr><td>0.1</td><td>16%</td><td>86%</td><td>1.5%</td><td>88%</td><td>81%</td><td>6.8%</td><td>67%</td><td>43%</td><td>1.0%</td></tr>
+      <tr><td>0.15</td><td>10%</td><td>92%</td><td>2.6%</td><td>82%</td><td>86%</td><td>12.1%</td><td>63%</td><td>66%</td><td>1.6%</td></tr>
+      <tr><td>0.2</td><td>7%</td><td>96%</td><td>3.5%</td><td>77%</td><td>90%</td><td>18.2%</td><td>53%</td><td>70%</td><td>3.6%</td></tr>
+      <tr><td>0.3</td><td>3%</td><td>98%</td><td>4.6%</td><td>67%</td><td>96%</td><td>28.2%</td><td>45%</td><td>81%</td><td>7.8%</td></tr>
+      <tr><td>0.5</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>32%</td><td>88%</td><td>9.9%</td></tr>
+      <tr><td>none</td><td>&ndash;</td><td>100%</td><td>5.2%</td><td>&ndash;</td><td>100%</td><td>46.4%</td><td>&ndash;</td><td>99%</td><td>21.4%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Going over &delta; is a failure; landing at &delta; is the intended outcome. With the route cost the car took less risk than &delta; allowed and still reached more goals at the same true risk, so the gap below &delta; came from the route, not from the budget.</p>
   <h3 id="calibration">Calibrate the path, not just the cell</h3>
   <p>The budget holds only if the planner's path risk is calibrated. Temperature scaling&nbsp;<a class="cite" href="#ref-13">[13]</a> fixes each cell; fitting the hazard model's correlation length on held-out scenes fixes the path (Fig. 9).</p>
   <figure class="chart-fig single">
@@ -153,7 +209,17 @@
   <ul class="limits">
     <li>Each scene is one frozen frame, and unobserved cells count as free when scoring collisions.</li>
     <li>The goals near obstacles are chosen to be hard, so their collision rates are higher than lane following would give.</li>
-    <li>SPARROWS and ARMTD are manipulator planners; we borrow their collision checks for a car. We did not implement RTD&nbsp;<a class="cite" href="#ref-14">[14]</a>, their car counterpart.</li>
+    <li>SPAR      <tr><td>0.01</td><td>72%</td><td>49%</td><td>0.0%</td><td>91%</td><td>46%</td><td>0.6%</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+      <tr><td>0.02</td><td>57%</td><td>62%</td><td>0.2%</td><td>91%</td><td>50%</td><td>1.4%</td><td>67%</td><td>2%</td><td>0.0%</td></tr>
+      <tr><td>0.05</td><td>34%</td><td>78%</td><td>1.1%</td><td>91%</td><td>66%</td><td>2.3%</td><td>60%</td><td>16%</td><td>0.0%</td></tr>
+      <tr><td>0.1</td><td>16%</td><td>86%</td><td>1.5%</td><td>88%</td><td>81%</td><td>6.8%</td><td>67%</td><td>43%</td><td>1.0%</td></tr>
+      <tr><td>0.15</td><td>10%</td><td>92%</td><td>2.6%</td><td>82%</td><td>86%</td><td>12.1%</td><td>63%</td><td>66%</td><td>1.6%</td></tr>
+      <tr><td>0.2</td><td>7%</td><td>96%</td><td>3.5%</td><td>77%</td><td>90%</td><td>18.2%</td><td>53%</td><td>70%</td><td>3.6%</td></tr>
+      <tr><td>0.3</td><td>3%</td><td>98%</td><td>4.6%</td><td>67%</td><td>96%</td><td>28.2%</td><td>45%</td><td>81%</td><td>7.8%</td></tr>
+      <tr><td>0.5</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>32%</td><td>88%</td><td>9.9%</td></tr>
+      <tr><td>none</td><td>&ndash;</td><td>100%</td><td>5.2%</td><td>&ndash;</td><td>100%</td><td>46.4%</td><td>&ndash;</td><td>99%</td><td>21.4%</td></tr>
+ and ARMTD are manipulator planners; we borrow their collision checks for a car. We did not implement RTD&nbsp;<a class="cite" href="#ref-14">[14]</a>, their car counterpart.</li>
+    <li>When no plan meets the budget from the recorded start speed, the car brakes and can end over &delta; by its own estimate (864 of 1,536 held-out runs at &delta; = 0.02). Its observed collision rate still stays under &delta;.</li>
     <li>FB-OCC trained on 6 of the 10 mini scenes; the 110 validation scenes remove that overlap. We drop one-voxel label specks, which had caused every earlier recorded-goal collision.</li>
   </ul>
 </section>

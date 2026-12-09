@@ -263,3 +263,8 @@ main, .hero, footer { padding-left: max(20px, env(safe-area-inset-left)); paddin
 .refs li { position: relative; padding-left: 2.6em; margin: 0 0 8px; overflow-wrap: anywhere; scroll-margin-top: 16px; }
 .refs .ref-n { position: absolute; left: 0; }
 .refs li:target { background: color-mix(in srgb, var(--risk) 10%, transparent); }
+
+table.activity { border-collapse: collapse; font-size: 0.9em; margin: 0.5em 0 1em; }
+table.activity caption { caption-side: bottom; text-align: left; padding-top: 0.5em; }
+table.activity th, table.activity td { padding: 0.25em 0.6em; text-align: right; border-bottom: 1px solid #ddd; }
+table.activity th { text-align: center; }
